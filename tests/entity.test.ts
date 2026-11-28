@@ -1,6 +1,12 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cardEntity, commentEntity, currentContext, entityKey } from '../src/content/entity';
-import { ACTIVE_REEL_SELECTOR, METADATA_SELECTOR } from '../src/content/entity-selectors';
+import {
+  ACTIVE_REEL_SELECTOR,
+  CARD_SELECTOR,
+  END_SCREEN_AUTHOR_SELECTOR,
+  END_SCREEN_TITLE_SELECTOR,
+  METADATA_SELECTOR,
+} from '../src/content/entity-selectors';
 
 // The extractors only need the few Element members they read; a plain stub
 // keeps these tests free of a DOM implementation.
@@ -38,6 +44,11 @@ function anchor(href: string, text = ''): Element {
 }
 
 describe('cardEntity', () => {
+  it('includes both end-screen layouts in the card selector', () => {
+    expect(CARD_SELECTOR).toContain('.ytp-videowall-still');
+    expect(CARD_SELECTOR).toContain('.ytp-modern-videowall-still');
+  });
+
   it('reads the video, channel and title from the card DOM', () => {
     const card = stub({
       selectors: {
@@ -66,6 +77,38 @@ describe('cardEntity', () => {
     expect(entity.videoId).toBe('abcdefghijk');
     expect(entity.isShorts).toBe(true);
     expect(entity.title).toBe('A short');
+  });
+
+  it('reads an end-screen recommendation tile', () => {
+    const card = stub({
+      attributes: { href: '/watch?v=yPYZpwSpKmA' },
+      selectors: {
+        [END_SCREEN_TITLE_SELECTOR]: stub({ text: 'Together Forever' }),
+        [END_SCREEN_AUTHOR_SELECTOR]: stub({ text: 'Rick Astley • 209M views' }),
+      },
+    });
+
+    expect(cardEntity(card)).toEqual({
+      videoId: 'yPYZpwSpKmA',
+      channelName: 'Rick Astley',
+      title: 'Together Forever',
+    });
+  });
+
+  it('reads an end-screen handle when the tile shows one', () => {
+    const card = stub({
+      attributes: { href: '/watch?v=yPYZpwSpKmA' },
+      selectors: {
+        [END_SCREEN_TITLE_SELECTOR]: stub({ text: 'Together Forever' }),
+        [END_SCREEN_AUTHOR_SELECTOR]: stub({ text: '@gazm_vlogger • 1.2K views' }),
+      },
+    });
+
+    expect(cardEntity(card)).toEqual({
+      videoId: 'yPYZpwSpKmA',
+      handle: 'gazm_vlogger',
+      title: 'Together Forever',
+    });
   });
 
   it('falls back to the first metadata text that is not a view count or date', () => {

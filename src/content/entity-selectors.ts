@@ -1,3 +1,9 @@
+export const END_SCREEN_SELECTOR = '.ytp-videowall-still, .ytp-modern-videowall-still';
+export const END_SCREEN_TITLE_SELECTOR =
+  '.ytp-videowall-still-info-title, .ytp-modern-videowall-still-info-title';
+export const END_SCREEN_AUTHOR_SELECTOR =
+  '.ytp-videowall-still-info-author, .ytp-modern-videowall-still-info-author';
+
 const ITEM_SELECTORS = [
   'ytd-rich-item-renderer',
   'ytd-video-renderer',
@@ -27,6 +33,7 @@ const ITEM_SELECTORS = [
   'ytm-channel-renderer',
   'ytm-compact-channel-renderer',
   'ytm-compact-playlist-renderer',
+  END_SCREEN_SELECTOR,
 ];
 
 export const NESTED_CARD_SELECTOR = [
@@ -51,6 +58,7 @@ export const TITLE_SELECTORS = [
   '.yt-lockup-metadata-view-model__title',
   '.ytLockupMetadataViewModelTitle',
   '.shortsLockupViewModelHostMetadataTitle',
+  END_SCREEN_TITLE_SELECTOR,
   'a[href*="/watch"]',
   'h3 a',
 ];

@@ -7,6 +7,7 @@ import { cardEntity, commentEntity, entityKey } from './entity';
 import {
   CARD_SELECTOR,
   COMMENT_SELECTOR,
+  END_SCREEN_SELECTOR,
   HIDDEN_CLASS,
   NESTED_CARD_SELECTOR,
   REEL_SELECTOR,
@@ -70,7 +71,10 @@ export function createFilterEngine(deps: {
   }
 
   function requestChannel(card: Element, entity: Entity, compiled: CompiledRules): void {
-    if (!entity.videoId || !entity.isShorts || entity.channelId || entity.handle) return;
+    if (!entity.videoId || entity.channelId || entity.handle) return;
+    // Shorts lockups and end-screen stills name only the video; their channel
+    // needs an oEmbed lookup.
+    if (!entity.isShorts && !card.matches(END_SCREEN_SELECTOR)) return;
     if (!hasChannelRules(compiled)) return;
     const pending = channelCache.request(entity.videoId);
     if (!pending) return;

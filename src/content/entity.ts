@@ -6,6 +6,7 @@ import {
   CHANNEL_HEADER_SELECTORS,
   CHANNEL_LINK_SELECTORS,
   CHANNEL_PAGE_NAME_SELECTORS,
+  END_SCREEN_AUTHOR_SELECTOR,
   METADATA_SELECTOR,
   OWNER_SCOPE_SELECTOR,
   OWNER_SCOPES,
@@ -68,6 +69,14 @@ function metadataValue(root: ParentNode): string {
 function lockupChannelName(card: Element): string {
   const model = card.querySelector('yt-content-metadata-view-model');
   return model ? metadataValue(model) : '';
+}
+
+// The end-screen still names the channel as "Channel • views"; some channels
+// show their @handle instead of a display name.
+function endScreenChannel(card: Element): { name: string; handle: string } {
+  const author = textOf(card.querySelector(END_SCREEN_AUTHOR_SELECTOR)).split('•')[0]?.trim() ?? '';
+  if (author.startsWith('@')) return { name: '', handle: normalizeHandle(author) };
+  return { name: author, handle: '' };
 }
 
 function titleOf(card: Element, roots: () => ShadowRoot[]): string {
@@ -153,12 +162,18 @@ export function cardEntity(card: Element): Entity {
   let roots: ShadowRoot[] | undefined;
   const cardRoots = (): ShadowRoot[] => (roots ??= shadowRootsWithin(card));
 
+  // End-screen stills are the anchor itself, so it never appears in the subtree.
+  const ownHref = card.getAttribute('href');
+  if (ownHref) applyAnchor(entity, card as HTMLAnchorElement);
+
   applyAnchors(entity, card.querySelectorAll<HTMLAnchorElement>('a[href]'));
 
   if (!hasChannelIdentity(entity)) applyShadowAnchors(entity, cardRoots());
 
   entity.title = titleOf(card, cardRoots);
-  const channelName = entity.channelName || lockupChannelName(card);
+  const still = hasChannelIdentity(entity) ? null : endScreenChannel(card);
+  if (still?.handle) entity.handle = still.handle;
+  const channelName = entity.channelName || lockupChannelName(card) || still?.name;
   if (channelName) entity.channelName = channelName;
 
   return entity;
