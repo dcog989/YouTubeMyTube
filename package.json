@@ -9,8 +9,8 @@
     "build": "node esbuild.config.mjs all",
     "build:chrome": "node esbuild.config.mjs chrome",
     "build:firefox": "node esbuild.config.mjs firefox",
-    "check": "biome check . && bun run typecheck && bun run test:coverage && bun run build:firefox",
-    "clean": "rm -rf dist node_modules bun.lock",
+    "clean": "rm -rf dist node_modules",
+    "dev": "node esbuild.config.mjs all --watch",
     "fix": "biome check --write .",
     "hooks:install": "node scripts/install-hooks.mjs",
     "icons": "node scripts/gen-icons.mjs",
@@ -20,8 +20,7 @@
     "test:coverage": "vitest run --coverage",
     "typecheck": "bun --check",
     "typecheck:watch": "bun --watch --check",
-    "update": "bun update --latest",
-    "watch": "node esbuild.config.mjs all --watch"
+    "update": "bun update --latest"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",

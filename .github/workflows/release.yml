@@ -2,7 +2,7 @@ name: Release
 
 on:
   push:
-    tags: ["v*", "[0-9]*"]
+    tags: ["v[0-9]*"]
   # Re-run a tag whose release run failed, without deleting and re-pushing it.
   workflow_dispatch:
     inputs:
@@ -10,61 +10,66 @@ on:
         description: Tag to publish
         required: true
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build:
-    name: Build
+  release:
+    name: Publish release
+    permissions:
+      contents: write # gh release create/upload needs it
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.tag || github.ref_name }}
           fetch-depth: 0
-      - uses: oven-sh/setup-bun@v2
+          persist-credentials: false
+      - name: Install cocogitto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(gh api repos/cocogitto/cocogitto/releases/latest --jq .tag_name)"
+          curl -fsSL "https://github.com/cocogitto/cocogitto/releases/download/${version}/cocogitto-${version}-x86_64-unknown-linux-musl.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin --strip-components=1 x86_64-unknown-linux-musl/cog
+      - name: Check CHANGELOG.md is committed
+        run: |
+          if ! git cat-file -e "${TAG}:CHANGELOG.md"; then
+            echo "CHANGELOG.md is missing at ${TAG}: run 'cog bump' before tagging" >&2
+            exit 1
+          fi
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version-file: package.json
-      - run: bun install --frozen-lockfile
-      - uses: taiki-e/install-action@v2
+          no-cache: true
+      - name: Install dependencies
+        run: |
+          if [ -f bun.lock ] || [ -f bun.lockb ]; then
+            bun install --frozen-lockfile
+          else
+            bun install
+          fi
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: just
-      - run: just check
-      - run: just lint-webext
-      - run: SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) just build
-      - uses: actions/upload-artifact@v7
-        with:
-          name: release-archives
-          path: dist/*.zip
-          if-no-files-found: error
-
-  # No dependency install runs with the write token granted to this job.
-  publish:
-    name: Publish release
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ inputs.tag || github.ref_name }}
-          fetch-depth: 0
-      - uses: actions/download-artifact@v8
-        with:
-          name: release-archives
-          path: release-archives
-
+      - name: Check and build
+        run: SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) just check-release
+      - name: Validate the extension
+        run: just lint-webext
       - name: Generate release notes
-        id: cog
-        uses: cocogitto/cocogitto-action@52d0023b4396897f1815648e553db2ab8d782f3a # v4.2.0
-        with:
-          command: changelog
-          args: --at ${{ inputs.tag || github.ref_name }}
-
-      - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
-        with:
-          # On a manual run the ref is the branch, so the tag must be explicit.
-          tag_name: ${{ inputs.tag || github.ref_name }}
-          files: release-archives/*.zip
-          body: ${{ steps.cog.outputs.stdout }}
+        run: just changelog "$TAG" > "$RUNNER_TEMP/notes.md"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" \
+            dist/*.zip \
+            CHANGELOG.md \
+            --title "$TAG" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            --verify-tag

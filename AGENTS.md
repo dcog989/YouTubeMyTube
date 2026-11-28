@@ -68,22 +68,22 @@ URL parsing (`url.ts`), pattern utilities (`patterns.ts`), rule matching/area ro
 - `scripts/sync-version.mjs` — writes cog's target version into `package.json` (the build's version source).
 - `scripts/gen-icons.mjs` — generates the PNG icons from a vector description.
 - `tests/` — Vitest suites for the pure logic (`vitest.config.ts` limits the run to this directory).
-- `.github/workflows/ci.yml` — CI: install, check, typecheck, unit tests with coverage thresholds, build, `web-ext lint`, `bun audit`, artifacts.
-- `.github/workflows/release.yml` — tag-triggered GitHub Release (archives attached).
+- `.github/workflows/ci.yml` — CI: install, `just check-release`, `just lint-webext`, `bun audit`, artifacts; a second job runs `just workflows` (actionlint + zizmor).
+- `.github/workflows/release.yml` — tag-triggered GitHub Release: checks `CHANGELOG.md`, rebuilds, generates notes with `just changelog` and publishes the archives with `gh release create`.
 - `.github/dependabot.yml` — GitHub Actions version updates (npm/Bun deps are updated locally).
 
 ### Workflow
 
-- Install: `npm install` (or `bun install`); runs `prepare` → installs Lefthook git hooks.
-- Check: `just check` (Biome, typecheck, tests, build:firefox); `just lint-webext` runs `web-ext lint` (downloads web-ext).
+- Install: `npm install` (or `just init` → `bun install`); runs `prepare` → installs Lefthook git hooks.
+- Check: `just check` (lint, format check, conventions, typecheck, coverage tests, both builds, workflow lint); `just lint-webext` runs `web-ext lint` (downloads web-ext).
 - Dev: `just dev` (rebuilds bundles and re-copies HTML/CSS/manifests on change).
-- Test: `just test` (Vitest; `npm run test:coverage` for the thresholds CI enforces).
+- Test: `just test` (Vitest with the coverage thresholds CI enforces).
 - Typecheck: `npm run typecheck` (`bun --check`) or `npm run typecheck:watch` alongside `just dev`; `checkJs` covers the `.mjs` build scripts too.
 - Lint: `just lint` (Biome, HTML included).
 - Format: `just format` (Biome lint + format, writing fixes). Config: `biome.json`. Firefox validation: `just lint-webext` (`web-ext lint`).
 - Build: `just build` (or `npm run build:firefox` / `npm run build:chrome`); writes the store zips plus the AMO source archive to `dist/`. Set `SOURCE_DATE_EPOCH` for reproducible archives.
-- Clean: `just clean` (removes `dist`, `node_modules` and `bun.lock`).
-- Release: `npm run release` (`cog bump --auto`); `cog.toml` runs `scripts/sync-version.mjs` so `package.json` is bumped with the tag before the version commit, then builds (`esbuild.config.mjs all`) and pushes. Pushing the tag publishes via `release.yml`; AMO upload is manual.
+- Clean: `just clean` (removes `dist` and `node_modules`).
+- Release: `just release` (`cog bump --auto`, tags are `vX.Y.Z`); `cog.toml` runs `just check` and `scripts/sync-version.mjs` so `package.json` is bumped with the tag before the version commit, then builds (`esbuild.config.mjs all`) and pushes. Pushing the tag publishes via `release.yml`; AMO upload is manual.
 - Commit messages: Conventional Commits, enforced by Lefthook + Cocogitto (`cog.toml`). Cocogitto is a system binary, not an npm dependency.
 
 ### Common Patterns
@@ -137,6 +137,7 @@ One entry per line. Keywords match case-insensitively as substrings; `/pattern/f
 - Do not create documentation files unless explicitly requested.
 - Adhere to <https://develop.kde.org/hig/>.
 - Use APCA rather than WCAG for color contrast.
+- Use international spelling, 'color', etc.
 
 ### Author Environment
 
@@ -161,10 +162,8 @@ One entry per line. Keywords match case-insensitively as substrings; `/pattern/f
 
 ### Communication Style
 
-- Short declarative sentences, one idea per line.
-- Instructions: numbered steps, one action each (exact command, path, or code); no prose recap.
-- Explanations: essential context only. End question answers with `TL;DR:`, one sentence; omit for status updates and completed work.
-- Tone: no preamble, restating, hedging, disclaimers, emotional framing, or closing offers.
+- One idea per sentence and line. Answer first; two lines of support max.
+- Instructions: numbered, one action each; no recap.
+- Explanations: essential facts only. Questions end with a one-sentence `TL;DR:`.
+- No preamble, restating, hedging, disclaimers, self-reference, closing offers, or unrequested extras (alternatives, footers, skipped-item notes).
 - Ask when requirements are ambiguous.
-- Answer only what was asked; omit skipped items, asides, and optional suggestions unless requested.
-- Do not append a "skipped / risk" footer.
