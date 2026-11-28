@@ -3,6 +3,16 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.21.0 - 2026-11-28
+#### Bug Fixes
+- (**content**) filter end-screen recommendations from blocked channels - (16dd024) - dcog989
+#### CI
+- (**deps**) bump actions/download-artifact from 7 to 8 - (bca88dc) - dependabot[bot]
+#### Chores
+- (**ci**) align workflows, justfile and release config with scaffold - (ff41ff5) - dcog989
+
+- - -
+
 ## 0.20.0 - 2026-11-27
 #### Features
 - (**options**) add source link and version to the sidebar - (bc66a49) - dcog989
