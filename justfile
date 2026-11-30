@@ -64,11 +64,16 @@ commits range="origin/main..HEAD":
     cog check {{ range }}
 
 #----------------------------------------------------------------------
-# Fail if the recipes are unsorted or lack a divider.
+# Fail if the conventions header, recipe order or dividers differ.
 conventions:
     #!/bin/sh
     set -eu
-    awk '/^[a-z][a-z0-9-]*( |:)/ { sub(/[ :].*/, ""); if ($0 != "default") print }' justfile | LC_ALL=C sort -c || {
+    head -15 justfile | grep -qx '# --- end just conventions -----------------------------------------------------------' || {
+        echo "conventions header missing or moved" >&2
+        exit 1
+    }
+    recipes=$(awk '/^[a-z][a-z0-9-]*( |:)/ { sub(/[ :].*/, ""); if ($0 != "default") print }' justfile)
+    printf '%s\n' "$recipes" | LC_ALL=C sort -c || {
         echo "justfile recipes are not sorted" >&2
         exit 1
     }
@@ -131,7 +136,13 @@ init:
 #----------------------------------------------------------------------
 # Biome lint.
 lint:
+    typos .
     bunx biome lint .
+
+#----------------------------------------------------------------------
+# typos over a file list, as the pre-commit hook passes it (--force-exclude keeps the _typos.toml exclusions).
+lint-typos-staged *files:
+    typos --force-exclude {{ files }}
 
 #----------------------------------------------------------------------
 # Validate the built Firefox extension (downloads web-ext on a cold cache).

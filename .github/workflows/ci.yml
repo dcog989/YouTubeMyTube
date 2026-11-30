@@ -31,7 +31,7 @@ jobs:
           fi
       - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
-          tool: just
+          tool: just,typos
       - name: Check
         run: SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) just check-release
       - name: Validate the extension
@@ -44,6 +44,30 @@ jobs:
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 14
+
+  commits:
+    name: Commit messages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: just,cocogitto
+      - name: Check conventional commits (PR)
+        if: github.event_name == 'pull_request'
+        env:
+          RANGE: ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
+        run: just commits "$RANGE"
+      # A tag push has an all-zero "before", so there is no range to check.
+      - name: Check conventional commits (push)
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        env:
+          RANGE: ${{ github.event.before }}..${{ github.event.after }}
+        run: just commits "$RANGE"
 
   workflows:
     name: Workflow lint

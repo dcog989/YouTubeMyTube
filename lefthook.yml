@@ -9,6 +9,8 @@ pre-commit:
     - name: typescript
       glob: "*.{js,mjs,cjs,ts,tsx,json,jsonc}"
       run: just typecheck
+    - name: typos
+      run: just lint-typos-staged {staged_files}
 
 commit-msg:
   jobs:

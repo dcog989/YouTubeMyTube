@@ -1,0 +1,10 @@
+#
+# typos configuration. CHANGELOG.md is generated from commit history by cocogitto and
+# embeds short commit hashes, which the spell checker reads as words (e.g. "ba").
+# assets/ and _locales/ hold screenshots and translated UI strings.
+[files]
+extend-exclude = ["CHANGELOG.md", "assets/", "_locales/"]
+
+# Test fixture video ID.
+[default.extend-identifiers]
+"3iSKQWwbOtA" = "3iSKQWwbOtA"
