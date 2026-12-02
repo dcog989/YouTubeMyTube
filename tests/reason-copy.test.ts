@@ -16,6 +16,9 @@ describe('reasonLabel', () => {
     expect(reasonLabel({ kind: 'area', value: 'homePage' }, 'fallback')).toBe(
       'This page is blocked.',
     );
+    expect(reasonLabel({ kind: 'mix', value: 'x' }, 'fallback')).toBe(
+      'This mix playlist is blocked.',
+    );
     expect(reasonLabel({ kind: 'title', value: 'x' }, 'fallback')).toBe('fallback');
     expect(reasonLabel(null, 'fallback')).toBe('fallback');
   });
@@ -32,7 +35,11 @@ describe('reasonDetail', () => {
     expect(reasonDetail({ kind: 'channelNameRule', value: 'x' })).toBe('Blocked channel name: x');
     expect(reasonDetail({ kind: 'comment', value: 'x' })).toBe('Blocked comment: x');
     expect(reasonDetail({ kind: 'area', value: 'shortsPage' })).toBe('Blocked page: Shorts pages');
+    expect(reasonDetail({ kind: 'area', value: 'mixPlaylists' })).toBe('Blocked page: Mix content');
     expect(reasonDetail({ kind: 'area', value: 'notAnArea' })).toBe('Blocked page: notAnArea');
+    expect(reasonDetail({ kind: 'mix', value: 'abc' })).toBe(
+      'This video was opened from an auto-generated mix.',
+    );
   });
 
   it('does not look up Object prototype keys as area labels', () => {

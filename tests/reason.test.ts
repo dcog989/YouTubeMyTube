@@ -12,6 +12,7 @@ describe('formatReason / parseReason', () => {
       { kind: 'channelNameRule', value: 'Drama Daily' },
       { kind: 'comment', value: 'free crypto' },
       { kind: 'area', value: 'shortsPage' },
+      { kind: 'mix', value: 'dQw4w9WgXcQ' },
     ];
     for (const reason of reasons) {
       expect(parseReason(formatReason(reason))).toEqual(reason);
@@ -36,6 +37,7 @@ describe('formatReason / parseReason', () => {
     );
     expect(formatReason({ kind: 'title', value: 'x' })).toBe('title filter "x"');
     expect(formatReason({ kind: 'area', value: 'shortsPage' })).toBe('area shortsPage');
+    expect(formatReason({ kind: 'mix', value: 'abc' })).toBe('mix video abc');
   });
 
   it('returns null for malformed input', () => {

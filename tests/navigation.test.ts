@@ -15,6 +15,9 @@ describe('entityUrlForReason', () => {
     expect(entityUrlForReason({ kind: 'handle', value: '@Foo' })).toBe(
       'https://www.youtube.com/@foo',
     );
+    expect(entityUrlForReason({ kind: 'mix', value: 'abc' })).toBe(
+      'https://www.youtube.com/watch?v=abc',
+    );
   });
 
   it('returns null otherwise', () => {

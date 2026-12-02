@@ -11,7 +11,6 @@ const FILTER_LIST_KEYS = ['videoId', 'channelId', 'channelName', 'title', 'comme
 
 const UNSUPPORTED_OPTIONS: ReadonlyArray<readonly [string, string]> = [
   ['autoplay', 'autoplay blocking'],
-  ['mixes', 'mix blocking'],
   ['movies', 'movie blocking'],
   ['suggestions_only', 'suggestions-only mode'],
   ['disable_db_normalize', 'title normalization'],
@@ -128,6 +127,7 @@ export function parseBlockTubeBackup(value: unknown): BlockTubeImport | null {
     areas.shortsPage = true;
     areas.shortsShelf = true;
   }
+  if (optionData.mixes === true) areas.mixPlaylists = true;
 
   const videoIds = sanitizeList(filterData.videoId, VIDEO_ID);
   const channelIds = sanitizeList(filterData.channelId, CHANNEL_ID);

@@ -121,6 +121,8 @@
   "areaShortsPageSub": { "message": "/shorts 및 직접 Short 링크로 리디렉션합니다." },
   "areaShortsShelfTitle": { "message": "Shorts 선반" },
   "areaShortsShelfSub": { "message": "사이트 전체에서 Shorts 캐러셀을 숨깁니다." },
+  "areaMixPlaylistsTitle": { "message": "믹스 콘텐츠" },
+  "areaMixPlaylistsSub": { "message": "믹스 카드를 숨기고 믹스 재생목록을 차단합니다." },
   "areaCommentsSectionTitle": { "message": "댓글 섹션" },
   "areaCommentsSectionSub": { "message": "시청 페이지의 댓글 영역을 숨깁니다." },
   "areaLiveChatTitle": { "message": "실시간 채팅" },
@@ -139,6 +141,7 @@
   "reasonVideoBlocked": { "message": "이 동영상은 차단되었습니다." },
   "reasonChannelBlocked": { "message": "이 채널은 차단되었습니다." },
   "reasonAreaBlocked": { "message": "이 페이지는 차단되었습니다." },
+  "reasonMixBlocked": { "message": "이 믹스 재생목록은 차단되었습니다." },
   "reasonDetailVideoId": { "message": "차단된 동영상 ID: $1" },
   "reasonDetailChannelId": { "message": "차단된 채널 ID: $1" },
   "reasonDetailHandle": { "message": "차단된 채널: @$1" },
@@ -150,6 +153,7 @@
   "reasonDetailComment": { "message": "차단된 댓글: $1" },
   "reasonDetailCommentEmpty": { "message": "댓글 필터로 차단됨." },
   "reasonDetailArea": { "message": "차단된 페이지: $1" },
+  "reasonDetailMix": { "message": "이 동영상은 자동 생성된 믹스에서 열렸습니다." },
   "blockedFallback": { "message": "이 콘텐츠는 차단되었습니다." },
 
   "overlayTitle": { "message": "YouTubeMyTube에 의해 차단됨" },
@@ -157,6 +161,7 @@
     "message": "필터에 의해 차단되었습니다. 설정에서 필터를 편집하거나 삭제하세요."
   },
   "removeFromBlocklist": { "message": "차단 목록에서 제거" },
+  "playWithoutMix": { "message": "믹스 없이 동영상 재생" },
   "youtubeHome": { "message": "YouTube 홈" },
   "manageBlocklist": { "message": "차단 목록 관리" },
 

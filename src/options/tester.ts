@@ -5,7 +5,13 @@ import { parseBlockInput } from '../shared/resolve';
 import { compileRules } from '../shared/rules';
 import type { BlockerState, Entity, MatchResult, ParsedUrl } from '../shared/types';
 import { byId } from '../shared/ui';
-import { parseYouTubeUrl, pathnameFrom } from '../shared/url';
+import {
+  isMixPlaylistUrl,
+  isMixWatchUrl,
+  mixPlaylistId,
+  parseYouTubeUrl,
+  pathnameFrom,
+} from '../shared/url';
 import { setStatus } from './dom';
 import { getDraft } from './state';
 
@@ -31,6 +37,15 @@ function targetFromInput(value: string): ParsedUrl {
 }
 
 export function evaluateUrl(value: string, state: BlockerState): MatchResult {
+  if (state.areas.mixPlaylists && mixPlaylistId(value)) {
+    const parsed = targetFromInput(value);
+    if (isMixWatchUrl(value) && parsed.videoId) {
+      return { blocked: true, reason: { kind: 'mix', value: parsed.videoId } };
+    }
+    if (isMixPlaylistUrl(value)) {
+      return { blocked: true, reason: { kind: 'area', value: 'mixPlaylists' } };
+    }
+  }
   return matchDirectNavigation(
     targetFromInput(value),
     pathnameFrom(value),

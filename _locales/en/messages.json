@@ -121,6 +121,8 @@
   "areaShortsPageSub": { "message": "Redirect /shorts and direct Short links." },
   "areaShortsShelfTitle": { "message": "Shorts shelves" },
   "areaShortsShelfSub": { "message": "Hide Shorts carousels across the site." },
+  "areaMixPlaylistsTitle": { "message": "Mix content" },
+  "areaMixPlaylistsSub": { "message": "Hide Mix cards and block Mix playlists." },
   "areaCommentsSectionTitle": { "message": "Comments section" },
   "areaCommentsSectionSub": { "message": "Hide the comments area on watch pages." },
   "areaLiveChatTitle": { "message": "Live chat" },
@@ -139,6 +141,7 @@
   "reasonVideoBlocked": { "message": "This video is blocked." },
   "reasonChannelBlocked": { "message": "This channel is blocked." },
   "reasonAreaBlocked": { "message": "This page is blocked." },
+  "reasonMixBlocked": { "message": "This mix playlist is blocked." },
   "reasonDetailVideoId": { "message": "Blocked video ID: $1" },
   "reasonDetailChannelId": { "message": "Blocked channel ID: $1" },
   "reasonDetailHandle": { "message": "Blocked channel: @$1" },
@@ -150,6 +153,7 @@
   "reasonDetailComment": { "message": "Blocked comment: $1" },
   "reasonDetailCommentEmpty": { "message": "Blocked by a comment filter." },
   "reasonDetailArea": { "message": "Blocked page: $1" },
+  "reasonDetailMix": { "message": "This video was opened from an auto-generated mix." },
   "blockedFallback": { "message": "This content is blocked." },
 
   "overlayTitle": { "message": "Blocked by YouTubeMyTube" },
@@ -157,6 +161,7 @@
     "message": "Blocked by a filter. Edit or remove the filter in Settings."
   },
   "removeFromBlocklist": { "message": "Remove from blocklist" },
+  "playWithoutMix": { "message": "Play video without mix" },
   "youtubeHome": { "message": "YouTube home" },
   "manageBlocklist": { "message": "Manage blocklist" },
 

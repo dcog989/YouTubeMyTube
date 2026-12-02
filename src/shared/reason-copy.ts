@@ -10,6 +10,7 @@ const AREA_LABEL_KEYS: Record<AreaKey, MessageKey> = {
   subscriptionsPage: 'areaSubscriptionsPageTitle',
   shortsPage: 'areaShortsPageTitle',
   shortsShelf: 'areaShortsShelfTitle',
+  mixPlaylists: 'areaMixPlaylistsTitle',
   commentsSection: 'areaCommentsSectionTitle',
   liveChat: 'areaLiveChatTitle',
   relatedVideos: 'areaRelatedVideosTitle',
@@ -24,6 +25,7 @@ const LABELS: Partial<Record<ReasonKind, MessageKey>> = {
   channelName: 'reasonChannelBlocked',
   channelNameRule: 'reasonChannelBlocked',
   area: 'reasonAreaBlocked',
+  mix: 'reasonMixBlocked',
 };
 
 type Detail = { key: MessageKey; substitute: (value: string) => string | undefined };
@@ -43,6 +45,7 @@ const DETAILS: Record<ReasonKind, Detail> = {
   },
   comment: { key: 'reasonDetailComment', substitute: (value) => value },
   area: { key: 'reasonDetailArea', substitute: (value) => value },
+  mix: { key: 'reasonDetailMix', substitute: () => undefined },
 };
 
 const EMPTY_DETAILS: Partial<Record<ReasonKind, MessageKey>> = {

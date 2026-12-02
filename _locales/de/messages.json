@@ -125,6 +125,8 @@
   "areaShortsPageSub": { "message": "Leitet /shorts und direkte Short-Links um." },
   "areaShortsShelfTitle": { "message": "Shorts-Regale" },
   "areaShortsShelfSub": { "message": "Blendet Shorts-Karussells auf der ganzen Website aus." },
+  "areaMixPlaylistsTitle": { "message": "Mix-Inhalte" },
+  "areaMixPlaylistsSub": { "message": "Mix-Karten ausblenden und Mix-Playlists blockieren." },
   "areaCommentsSectionTitle": { "message": "Kommentarbereich" },
   "areaCommentsSectionSub": { "message": "Blendet den Kommentarbereich auf Watch-Seiten aus." },
   "areaLiveChatTitle": { "message": "Livechat" },
@@ -143,6 +145,7 @@
   "reasonVideoBlocked": { "message": "Dieses Video ist blockiert." },
   "reasonChannelBlocked": { "message": "Dieser Kanal ist blockiert." },
   "reasonAreaBlocked": { "message": "Diese Seite ist blockiert." },
+  "reasonMixBlocked": { "message": "Diese Mix-Playlist ist blockiert." },
   "reasonDetailVideoId": { "message": "Blockierte Video-ID: $1" },
   "reasonDetailChannelId": { "message": "Blockierte Kanal-ID: $1" },
   "reasonDetailHandle": { "message": "Blockierter Kanal: @$1" },
@@ -154,6 +157,9 @@
   "reasonDetailComment": { "message": "Blockierter Kommentar: $1" },
   "reasonDetailCommentEmpty": { "message": "Durch einen Kommentarfilter blockiert." },
   "reasonDetailArea": { "message": "Blockierte Seite: $1" },
+  "reasonDetailMix": {
+    "message": "Dieses Video wurde über einen automatisch erzeugten Mix geöffnet."
+  },
   "blockedFallback": { "message": "Dieser Inhalt ist blockiert." },
 
   "overlayTitle": { "message": "Von YouTubeMyTube blockiert" },
@@ -161,6 +167,7 @@
     "message": "Von einem Filter blockiert. Bearbeite oder entferne den Filter in den Einstellungen."
   },
   "removeFromBlocklist": { "message": "Aus der Blockliste entfernen" },
+  "playWithoutMix": { "message": "Video ohne Mix abspielen" },
   "youtubeHome": { "message": "YouTube-Startseite" },
   "manageBlocklist": { "message": "Blockliste verwalten" },
 

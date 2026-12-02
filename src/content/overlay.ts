@@ -1,5 +1,6 @@
 import { YOUTUBE_HOME } from '../shared/constants';
 import { t } from '../shared/i18n';
+import { entityUrlForReason } from '../shared/navigation';
 import type { Reason } from '../shared/reason';
 import { reasonDetail } from '../shared/reason-copy';
 import { unblockReason } from '../shared/rules-service';
@@ -86,6 +87,7 @@ function buildActions(reason: Reason, feedback: Feedback): HTMLElement {
   const actions = h('div', { className: 'ytb-block-actions' });
 
   const ref = ruleRefForReason(reason);
+  const standaloneUrl = reason.kind === 'mix' ? entityUrlForReason(reason) : null;
 
   if (ref) {
     const remove = h('button', {
@@ -105,6 +107,16 @@ function buildActions(reason: Reason, feedback: Feedback): HTMLElement {
       })();
     });
     actions.append(remove);
+  } else if (standaloneUrl) {
+    const play = h('button', {
+      type: 'button',
+      className: 'ytb-block-btn ytb-block-btn-primary ytb-block-play',
+      text: t('playWithoutMix'),
+    });
+    play.addEventListener('click', () => {
+      window.location.href = standaloneUrl;
+    });
+    actions.append(play);
   } else {
     // A filter match carries no removable rule: the matched value is not the
     // filter line. Point the user at the settings that own the filter.

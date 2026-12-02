@@ -123,6 +123,8 @@
   "areaShortsPageSub": { "message": "Verwijs door naar /shorts en directe Short-links." },
   "areaShortsShelfTitle": { "message": "Shorts-schappen" },
   "areaShortsShelfSub": { "message": "Verberg Shorts-carrousels op de hele site." },
+  "areaMixPlaylistsTitle": { "message": "Mix-inhoud" },
+  "areaMixPlaylistsSub": { "message": "Verberg Mix-kaarten en blokkeer Mix-afspeellijsten." },
   "areaCommentsSectionTitle": { "message": "Reactiesectie" },
   "areaCommentsSectionSub": { "message": "Verberg het reactiegebied op watchpagina's." },
   "areaLiveChatTitle": { "message": "Livechat" },
@@ -141,6 +143,7 @@
   "reasonVideoBlocked": { "message": "Deze video is geblokkeerd." },
   "reasonChannelBlocked": { "message": "Dit kanaal is geblokkeerd." },
   "reasonAreaBlocked": { "message": "Deze pagina is geblokkeerd." },
+  "reasonMixBlocked": { "message": "Deze Mix-afspeellijst is geblokkeerd." },
   "reasonDetailVideoId": { "message": "Geblokkeerde video-ID: $1" },
   "reasonDetailChannelId": { "message": "Geblokkeerde kanaal-ID: $1" },
   "reasonDetailHandle": { "message": "Geblokkeerd kanaal: @$1" },
@@ -152,6 +155,9 @@
   "reasonDetailComment": { "message": "Geblokkeerde reactie: $1" },
   "reasonDetailCommentEmpty": { "message": "Geblokkeerd door een reactiefilter." },
   "reasonDetailArea": { "message": "Geblokkeerde pagina: $1" },
+  "reasonDetailMix": {
+    "message": "Deze video is geopend vanuit een automatisch gegenereerde mix."
+  },
   "blockedFallback": { "message": "Deze inhoud is geblokkeerd." },
 
   "overlayTitle": { "message": "Geblokkeerd door YouTubeMyTube" },
@@ -159,6 +165,7 @@
     "message": "Geblokkeerd door een filter. Bewerk of verwijder het filter in Instellingen."
   },
   "removeFromBlocklist": { "message": "Uit blokkeerlijst verwijderen" },
+  "playWithoutMix": { "message": "Video zonder mix afspelen" },
   "youtubeHome": { "message": "YouTube-startpagina" },
   "manageBlocklist": { "message": "Blokkeerlijst beheren" },
 

@@ -64,6 +64,12 @@ const REASONS = {
     pattern: /^area ([\s\S]+)$/,
     format: (value) => `area ${value}`,
   },
+  mix: {
+    // The value is the video id, so the cover can rebuild the standalone URL.
+    pattern: /^mix video ([\s\S]+)$/,
+    format: (value) => `mix video ${value}`,
+    url: (value) => `${YOUTUBE_ORIGIN}/watch?v=${encodeURIComponent(value)}`,
+  },
 } as const satisfies Record<string, ReasonSpec>;
 
 export type ReasonKind = keyof typeof REASONS;

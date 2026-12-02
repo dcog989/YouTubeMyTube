@@ -31,4 +31,26 @@ describe('evaluateUrl', () => {
 
     expect(evaluateUrl('@SomeHandle', state).blocked).toBe(true);
   });
+
+  it('reports mix watch and playlist URLs when the area is enabled', () => {
+    const state = defaultState();
+    state.areas.mixPlaylists = true;
+
+    expect(
+      evaluateUrl(
+        'https://www.youtube.com/watch?v=5VUX2v0C1E8&list=RD5VUX2v0C1E8&start_radio=1',
+        state,
+      ),
+    ).toEqual({
+      blocked: true,
+      reason: { kind: 'mix', value: '5VUX2v0C1E8' },
+    });
+    expect(evaluateUrl('https://www.youtube.com/playlist?list=RDabc', state)).toEqual({
+      blocked: true,
+      reason: { kind: 'area', value: 'mixPlaylists' },
+    });
+    expect(
+      evaluateUrl('https://www.youtube.com/watch?v=5VUX2v0C1E8&list=PL5VUX2v0C1E8', state).blocked,
+    ).toBe(false);
+  });
 });

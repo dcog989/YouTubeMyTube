@@ -86,13 +86,14 @@ describe('parseBlockTubeBackup', () => {
 
   it('maps supported options', () => {
     const result = parseBlockTubeBackup(
-      backup({}, { trending: true, shorts: true, block_message: ' Blocked! ' }),
+      backup({}, { trending: true, shorts: true, mixes: true, block_message: ' Blocked! ' }),
     );
     expect(result).not.toBeNull();
     if (!result) return;
     expect(result.areas.trendingPage).toBe(true);
     expect(result.areas.shortsPage).toBe(true);
     expect(result.areas.shortsShelf).toBe(true);
+    expect(result.areas.mixPlaylists).toBe(true);
     expect(result.skipped).toContain('block message');
   });
 
@@ -103,7 +104,7 @@ describe('parseBlockTubeBackup', () => {
           javascript: 'return video.title === "x";',
           vidLength: [10, 60],
         },
-        { autoplay: true, mixes: true, percent_watched_hide: 90 },
+        { autoplay: true, percent_watched_hide: 90 },
       ),
     );
     expect(result).not.toBeNull();
@@ -113,7 +114,6 @@ describe('parseBlockTubeBackup', () => {
         'advanced JavaScript blocking',
         'video length filters',
         'autoplay blocking',
-        'mix blocking',
         'watched-percentage hiding',
       ]),
     );

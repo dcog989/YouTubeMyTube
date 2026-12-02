@@ -1,7 +1,7 @@
 import { YOUTUBE_HOME } from '../shared/constants';
 import { matchAreaRedirect, matchEntity } from '../shared/match';
 import type { CompiledRules, Entity, ParsedUrl } from '../shared/types';
-import { parseYouTubeUrl } from '../shared/url';
+import { isMixPlaylistUrl, isMixWatchUrl, parseYouTubeUrl } from '../shared/url';
 import { createCoalescer } from './batch';
 import { currentContext, entityKey, isInOwnerScope, isInPageTitleScope } from './entity';
 import type { OverlayFeedback } from './overlay';
@@ -85,6 +85,12 @@ export function createEvaluator(deps: { store: Store; overlay: OverlayFeedback }
       return;
     }
 
+    // The full mix page has no player to cover, so it redirects like an area.
+    if (state.areas.mixPlaylists && isMixPlaylistUrl(window.location.href)) {
+      window.location.replace(YOUTUBE_HOME);
+      return;
+    }
+
     if (!isSupportedPage(parsed)) {
       lastIdentity = null;
       deps.overlay.clear();
@@ -106,6 +112,13 @@ export function createEvaluator(deps: { store: Store; overlay: OverlayFeedback }
         name: entity.channelName,
         id: entity.channelId ?? (entity.handle ? `@${entity.handle}` : undefined),
       });
+      return;
+    }
+
+    // Block the mix context, not the video: the cover offers the standalone URL.
+    if (state.areas.mixPlaylists && isMixWatchUrl(window.location.href) && parsed.videoId) {
+      deps.overlay.clearChannel();
+      deps.overlay.requestBlank(true, { kind: 'mix', value: parsed.videoId });
       return;
     }
 

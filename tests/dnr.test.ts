@@ -143,6 +143,20 @@ describe('buildDnrRules', () => {
     expect(rules[0]?.priority).toBe(1);
   });
 
+  it('redirects full mix playlists but leaves watch pages to the player cover', () => {
+    const state = defaultState();
+    state.areas.mixPlaylists = true;
+
+    const { rules } = buildDnrRules(state);
+    expect(rules).toHaveLength(1);
+    const rule = rules[0];
+    expect(rule?.action.redirect?.url).toBe('https://www.youtube.com/');
+    expect(rule?.condition.regexFilter).toContain('/playlist');
+    expect(rule?.condition.regexFilter).toContain('list=RD');
+    expect(rule?.condition.regexFilter).not.toContain('/watch');
+    expect(rule?.priority).toBe(1);
+  });
+
   it('never emits a home-page redirect rule (would loop)', () => {
     const state = defaultState();
     state.areas.homePage = true;

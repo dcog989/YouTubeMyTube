@@ -119,6 +119,8 @@
   "areaShortsPageSub": { "message": "重定向 /shorts 和直接 Short 链接。" },
   "areaShortsShelfTitle": { "message": "Shorts 货架" },
   "areaShortsShelfSub": { "message": "隐藏全站的 Shorts 轮播。" },
+  "areaMixPlaylistsTitle": { "message": "Mix 内容" },
+  "areaMixPlaylistsSub": { "message": "隐藏 Mix 卡片并屏蔽 Mix 播放列表。" },
   "areaCommentsSectionTitle": { "message": "评论区" },
   "areaCommentsSectionSub": { "message": "隐藏观看页面的评论区。" },
   "areaLiveChatTitle": { "message": "实时聊天" },
@@ -137,6 +139,7 @@
   "reasonVideoBlocked": { "message": "此视频已被屏蔽。" },
   "reasonChannelBlocked": { "message": "此频道已被屏蔽。" },
   "reasonAreaBlocked": { "message": "此页面已被屏蔽。" },
+  "reasonMixBlocked": { "message": "此 Mix 播放列表已被屏蔽。" },
   "reasonDetailVideoId": { "message": "已屏蔽的视频 ID：$1" },
   "reasonDetailChannelId": { "message": "已屏蔽的频道 ID：$1" },
   "reasonDetailHandle": { "message": "已屏蔽的频道：@$1" },
@@ -148,6 +151,7 @@
   "reasonDetailComment": { "message": "已屏蔽的评论：$1" },
   "reasonDetailCommentEmpty": { "message": "被评论过滤器屏蔽。" },
   "reasonDetailArea": { "message": "已屏蔽的页面：$1" },
+  "reasonDetailMix": { "message": "此视频是从自动生成的 Mix 打开的。" },
   "blockedFallback": { "message": "此内容已被屏蔽。" },
 
   "overlayTitle": { "message": "已被 YouTubeMyTube 屏蔽" },
@@ -155,6 +159,7 @@
     "message": "已被筛选条件屏蔽。请在设置中编辑或删除该筛选条件。"
   },
   "removeFromBlocklist": { "message": "从屏蔽列表中移除" },
+  "playWithoutMix": { "message": "在不播放 Mix 的情况下播放视频" },
   "youtubeHome": { "message": "YouTube 首页" },
   "manageBlocklist": { "message": "管理屏蔽列表" },
 

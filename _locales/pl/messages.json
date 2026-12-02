@@ -121,6 +121,8 @@
   "areaShortsPageSub": { "message": "Przekieruj /shorts i bezpośrednie linki Shorts." },
   "areaShortsShelfTitle": { "message": "Półki Shorts" },
   "areaShortsShelfSub": { "message": "Ukryj karuzele Shorts w całej witrynie." },
+  "areaMixPlaylistsTitle": { "message": "Treści Mix" },
+  "areaMixPlaylistsSub": { "message": "Ukrywa karty Mix i blokuje playlisty Mix." },
   "areaCommentsSectionTitle": { "message": "Sekcja komentarzy" },
   "areaCommentsSectionSub": { "message": "Ukryj obszar komentarzy na stronach oglądania." },
   "areaLiveChatTitle": { "message": "Czat na żywo" },
@@ -139,6 +141,7 @@
   "reasonVideoBlocked": { "message": "Ten film jest zablokowany." },
   "reasonChannelBlocked": { "message": "Ten kanał jest zablokowany." },
   "reasonAreaBlocked": { "message": "Ta strona jest zablokowana." },
+  "reasonMixBlocked": { "message": "Ta playlista Mix jest zablokowana." },
   "reasonDetailVideoId": { "message": "Zablokowany identyfikator filmu: $1" },
   "reasonDetailChannelId": { "message": "Zablokowany identyfikator kanału: $1" },
   "reasonDetailHandle": { "message": "Zablokowany kanał: @$1" },
@@ -150,6 +153,7 @@
   "reasonDetailComment": { "message": "Zablokowany komentarz: $1" },
   "reasonDetailCommentEmpty": { "message": "Zablokowano przez filtr komentarzy." },
   "reasonDetailArea": { "message": "Zablokowana strona: $1" },
+  "reasonDetailMix": { "message": "Ten film został otwarty z automatycznie generowanego miksu." },
   "blockedFallback": { "message": "Ta treść jest zablokowana." },
 
   "overlayTitle": { "message": "Zablokowane przez YouTubeMyTube" },
@@ -157,6 +161,7 @@
     "message": "Zablokowane przez filtr. Edytuj lub usuń filtr w Ustawieniach."
   },
   "removeFromBlocklist": { "message": "Usuń z listy blokowanych" },
+  "playWithoutMix": { "message": "Odtwórz film bez miksu" },
   "youtubeHome": { "message": "Strona główna YouTube" },
   "manageBlocklist": { "message": "Zarządzaj listą blokowanych" },
 

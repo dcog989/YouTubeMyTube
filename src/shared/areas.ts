@@ -21,6 +21,7 @@ export const AREA_DEFINITIONS = [
   { key: 'subscriptionsPage', mode: 'redirect', path: '/feed/subscriptions' },
   { key: 'shortsPage', mode: 'redirect', path: '/shorts' },
   { key: 'shortsShelf', mode: 'hide', className: 'ytb-hide-shorts-shelf' },
+  { key: 'mixPlaylists', mode: 'hide', className: 'ytb-hide-mixes' },
   { key: 'commentsSection', mode: 'hide', className: 'ytb-hide-comments' },
   { key: 'liveChat', mode: 'hide', className: 'ytb-hide-live-chat' },
   { key: 'relatedVideos', mode: 'hide', className: 'ytb-hide-related' },

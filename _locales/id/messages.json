@@ -121,6 +121,8 @@
   "areaShortsPageSub": { "message": "Alihkan /shorts dan tautan Short langsung." },
   "areaShortsShelfTitle": { "message": "Rak Shorts" },
   "areaShortsShelfSub": { "message": "Sembunyikan korsel Shorts di seluruh situs." },
+  "areaMixPlaylistsTitle": { "message": "Konten Mix" },
+  "areaMixPlaylistsSub": { "message": "Sembunyikan kartu Mix dan blokir playlist Mix." },
   "areaCommentsSectionTitle": { "message": "Bagian komentar" },
   "areaCommentsSectionSub": { "message": "Sembunyikan area komentar di halaman tonton." },
   "areaLiveChatTitle": { "message": "Obrolan langsung" },
@@ -139,6 +141,7 @@
   "reasonVideoBlocked": { "message": "Video ini diblokir." },
   "reasonChannelBlocked": { "message": "Saluran ini diblokir." },
   "reasonAreaBlocked": { "message": "Halaman ini diblokir." },
+  "reasonMixBlocked": { "message": "Playlist Mix ini diblokir." },
   "reasonDetailVideoId": { "message": "ID video yang diblokir: $1" },
   "reasonDetailChannelId": { "message": "ID saluran yang diblokir: $1" },
   "reasonDetailHandle": { "message": "Saluran yang diblokir: @$1" },
@@ -150,6 +153,7 @@
   "reasonDetailComment": { "message": "Komentar yang diblokir: $1" },
   "reasonDetailCommentEmpty": { "message": "Diblokir oleh filter komentar." },
   "reasonDetailArea": { "message": "Halaman yang diblokir: $1" },
+  "reasonDetailMix": { "message": "Video ini dibuka dari mix yang dibuat otomatis." },
   "blockedFallback": { "message": "Konten ini diblokir." },
 
   "overlayTitle": { "message": "Diblokir oleh YouTubeMyTube" },
@@ -157,6 +161,7 @@
     "message": "Diblokir oleh filter. Edit atau hapus filter di Pengaturan."
   },
   "removeFromBlocklist": { "message": "Hapus dari daftar blokir" },
+  "playWithoutMix": { "message": "Putar video tanpa mix" },
   "youtubeHome": { "message": "Beranda YouTube" },
   "manageBlocklist": { "message": "Kelola daftar blokir" },
 

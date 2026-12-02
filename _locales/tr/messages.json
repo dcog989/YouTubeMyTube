@@ -119,6 +119,10 @@
   "areaShortsPageSub": { "message": "/shorts ve doğrudan Short bağlantılarına yönlendir." },
   "areaShortsShelfTitle": { "message": "Shorts rafları" },
   "areaShortsShelfSub": { "message": "Site genelinde Shorts karusellerini gizle." },
+  "areaMixPlaylistsTitle": { "message": "Mix içeriği" },
+  "areaMixPlaylistsSub": {
+    "message": "Mix kartlarını gizler ve Mix oynatma listelerini engeller."
+  },
   "areaCommentsSectionTitle": { "message": "Yorumlar bölümü" },
   "areaCommentsSectionSub": { "message": "İzleme sayfalarındaki yorum alanını gizle." },
   "areaLiveChatTitle": { "message": "Canlı sohbet" },
@@ -137,6 +141,7 @@
   "reasonVideoBlocked": { "message": "Bu video engellendi." },
   "reasonChannelBlocked": { "message": "Bu kanal engellendi." },
   "reasonAreaBlocked": { "message": "Bu sayfa engellendi." },
+  "reasonMixBlocked": { "message": "Bu Mix oynatma listesi engellendi." },
   "reasonDetailVideoId": { "message": "Engellenen video kimliği: $1" },
   "reasonDetailChannelId": { "message": "Engellenen kanal kimliği: $1" },
   "reasonDetailHandle": { "message": "Engellenen kanal: @$1" },
@@ -148,6 +153,7 @@
   "reasonDetailComment": { "message": "Engellenen yorum: $1" },
   "reasonDetailCommentEmpty": { "message": "Bir yorum filtresiyle engellendi." },
   "reasonDetailArea": { "message": "Engellenen sayfa: $1" },
+  "reasonDetailMix": { "message": "Bu video otomatik oluşturulan bir mixten açıldı." },
   "blockedFallback": { "message": "Bu içerik engellendi." },
 
   "overlayTitle": { "message": "YouTubeMyTube tarafından engellendi" },
@@ -155,6 +161,7 @@
     "message": "Bir filtre tarafından engellendi. Filtreyi Ayarlar'dan düzenleyin veya kaldırın."
   },
   "removeFromBlocklist": { "message": "Engel listesinden kaldır" },
+  "playWithoutMix": { "message": "Videoyu mix olmadan oynat" },
   "youtubeHome": { "message": "YouTube ana sayfası" },
   "manageBlocklist": { "message": "Engel listesini yönet" },
 

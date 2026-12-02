@@ -226,6 +226,32 @@ html.ytb-hide-shorts-shelf ytd-guide-entry-renderer a[title="Shorts"] {
   display: none !important;
 }
 
+html.ytb-hide-mixes ytd-radio-renderer,
+html.ytb-hide-mixes ytd-compact-radio-renderer,
+html.ytb-hide-mixes ytm-radio-renderer,
+html.ytb-hide-mixes ytm-compact-radio-renderer,
+html.ytb-hide-mixes
+  :is(ytd-rich-item-renderer, ytm-rich-item-renderer):has(
+    ytd-radio-renderer,
+    ytd-compact-radio-renderer,
+    ytm-radio-renderer,
+    ytm-compact-radio-renderer,
+    a[href*="list=RD"]
+  ),
+html.ytb-hide-mixes
+  :is(
+    yt-lockup-view-model,
+    ytd-video-renderer,
+    ytd-grid-video-renderer,
+    ytd-compact-video-renderer,
+    ytd-playlist-video-renderer,
+    ytm-video-with-context-renderer
+  ):has(a[href*="list=RD"]),
+html.ytb-hide-mixes .ytp-videowall-still[data-is-mix="true"],
+html.ytb-hide-mixes a[data-is-list="true"] {
+  display: none !important;
+}
+
 html.ytb-hide-comments #comments,
 html.ytb-hide-comments ytd-comments#comments,
 html.ytb-hide-comments ytd-item-section-renderer#comments-section,

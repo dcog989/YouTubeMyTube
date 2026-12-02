@@ -121,6 +121,10 @@
   "areaShortsPageSub": { "message": "/shorts と直接の Short リンクにリダイレクトします。" },
   "areaShortsShelfTitle": { "message": "Shorts シェルフ" },
   "areaShortsShelfSub": { "message": "サイト全体で Shorts のカルーセルを非表示にします。" },
+  "areaMixPlaylistsTitle": { "message": "ミックスコンテンツ" },
+  "areaMixPlaylistsSub": {
+    "message": "ミックスのカードを非表示にし、ミックスの再生リストをブロックします。"
+  },
   "areaCommentsSectionTitle": { "message": "コメントセクション" },
   "areaCommentsSectionSub": { "message": "視聴ページのコメント欄を非表示にします。" },
   "areaLiveChatTitle": { "message": "ライブチャット" },
@@ -139,6 +143,7 @@
   "reasonVideoBlocked": { "message": "この動画はブロックされています。" },
   "reasonChannelBlocked": { "message": "このチャンネルはブロックされています。" },
   "reasonAreaBlocked": { "message": "このページはブロックされています。" },
+  "reasonMixBlocked": { "message": "このミックスの再生リストはブロックされています。" },
   "reasonDetailVideoId": { "message": "ブロックされた動画 ID: $1" },
   "reasonDetailChannelId": { "message": "ブロックされたチャンネル ID: $1" },
   "reasonDetailHandle": { "message": "ブロックされたチャンネル: @$1" },
@@ -150,6 +155,7 @@
   "reasonDetailComment": { "message": "ブロックされたコメント: $1" },
   "reasonDetailCommentEmpty": { "message": "コメントフィルターによりブロック。" },
   "reasonDetailArea": { "message": "ブロックされたページ: $1" },
+  "reasonDetailMix": { "message": "この動画は自動生成されたミックスから開かれました。" },
   "blockedFallback": { "message": "このコンテンツはブロックされています。" },
 
   "overlayTitle": { "message": "YouTubeMyTube によりブロック" },
@@ -157,6 +163,7 @@
     "message": "フィルターによってブロックされています。設定でフィルターを編集または削除してください。"
   },
   "removeFromBlocklist": { "message": "ブロックリストから削除" },
+  "playWithoutMix": { "message": "ミックスなしで動画を再生" },
   "youtubeHome": { "message": "YouTube ホーム" },
   "manageBlocklist": { "message": "ブロックリストを管理" },
 

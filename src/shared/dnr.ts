@@ -9,7 +9,7 @@ import {
 import { escapeRegExp, isActiveEntry } from './patterns';
 import { formatReason } from './reason';
 import type { BlockerState } from './types';
-import { CHANNEL_ID, HANDLE, VIDEO_ID } from './url';
+import { CHANNEL_ID, HANDLE, MIX_LIST_PREFIX, VIDEO_ID } from './url';
 
 export type DnrRule = browser.declarativeNetRequest.Rule;
 
@@ -108,6 +108,17 @@ function planDnrRules(state: BlockerState): DnrPlanEntry[] {
     if (area.mode !== 'redirect' || !state.areas[area.key]) continue;
     plan.push({
       regexFilter: `${YOUTUBE_HOST_PATTERN}${area.path}(?:[/?#]|$)`,
+      target: { url: YOUTUBE_HOME },
+      caseSensitive: true,
+      priority: AREA_RULE_PRIORITY,
+    });
+  }
+
+  // The watch page is covered in-page so it can offer the standalone video;
+  // only the full mix page has nowhere to render that choice.
+  if (state.areas.mixPlaylists) {
+    plan.push({
+      regexFilter: `${YOUTUBE_HOST_PATTERN}/playlist\\?(?:[^#]*&)?list=${MIX_LIST_PREFIX}`,
       target: { url: YOUTUBE_HOME },
       caseSensitive: true,
       priority: AREA_RULE_PRIORITY,

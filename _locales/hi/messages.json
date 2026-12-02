@@ -119,6 +119,8 @@
   "areaShortsPageSub": { "message": "/shorts और सीधे Short लिंक पर रीडायरेक्ट करें।" },
   "areaShortsShelfTitle": { "message": "Shorts शेल्फ़" },
   "areaShortsShelfSub": { "message": "पूरी साइट पर Shorts कैरोसेल छिपाएँ।" },
+  "areaMixPlaylistsTitle": { "message": "मिक्स सामग्री" },
+  "areaMixPlaylistsSub": { "message": "मिक्स कार्ड छिपाएँ और मिक्स प्लेलिस्ट ब्लॉक करें।" },
   "areaCommentsSectionTitle": { "message": "टिप्पणी अनुभाग" },
   "areaCommentsSectionSub": { "message": "वॉच पेजों पर टिप्पणी क्षेत्र छिपाएँ।" },
   "areaLiveChatTitle": { "message": "लाइव चैट" },
@@ -137,6 +139,7 @@
   "reasonVideoBlocked": { "message": "यह वीडियो ब्लॉक है।" },
   "reasonChannelBlocked": { "message": "यह चैनल ब्लॉक है।" },
   "reasonAreaBlocked": { "message": "यह पेज ब्लॉक है।" },
+  "reasonMixBlocked": { "message": "यह मिक्स प्लेलिस्ट ब्लॉक है।" },
   "reasonDetailVideoId": { "message": "ब्लॉक की गई वीडियो ID: $1" },
   "reasonDetailChannelId": { "message": "ब्लॉक की गई चैनल ID: $1" },
   "reasonDetailHandle": { "message": "ब्लॉक किया गया चैनल: @$1" },
@@ -148,6 +151,7 @@
   "reasonDetailComment": { "message": "ब्लॉक की गई टिप्पणी: $1" },
   "reasonDetailCommentEmpty": { "message": "टिप्पणी फ़िल्टर से ब्लॉक।" },
   "reasonDetailArea": { "message": "ब्लॉक किया गया पेज: $1" },
+  "reasonDetailMix": { "message": "यह वीडियो एक स्वचालित रूप से बनाए गए मिक्स से खोला गया था।" },
   "blockedFallback": { "message": "यह सामग्री ब्लॉक है।" },
 
   "overlayTitle": { "message": "YouTubeMyTube द्वारा ब्लॉक" },
@@ -155,6 +159,7 @@
     "message": "किसी फ़िल्टर ने ब्लॉक किया है। फ़िल्टर को सेटिंग्स में बदलें या हटाएँ।"
   },
   "removeFromBlocklist": { "message": "ब्लॉकलिस्ट से हटाएँ" },
+  "playWithoutMix": { "message": "मिक्स के बिना वीडियो चलाएँ" },
   "youtubeHome": { "message": "YouTube होम" },
   "manageBlocklist": { "message": "ब्लॉकलिस्ट प्रबंधित करें" },
 

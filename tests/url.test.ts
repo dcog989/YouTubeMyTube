@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { parseYouTubeUrl, splitChannelLabel } from '../src/shared/url';
+import {
+  isMixPlaylistUrl,
+  isMixWatchUrl,
+  mixPlaylistId,
+  parseYouTubeUrl,
+  splitChannelLabel,
+} from '../src/shared/url';
 
 describe('splitChannelLabel', () => {
   it('splits a trailing handle from a channel label', () => {
@@ -105,5 +111,42 @@ describe('parseYouTubeUrl', () => {
 
   it('ignores non-YouTube hosts', () => {
     expect(parseYouTubeUrl('https://example.com/watch?v=abc').kind).toBe('other');
+  });
+});
+
+describe('mix playlists', () => {
+  it('reads the RD list from a watch URL', () => {
+    const url = 'https://www.youtube.com/watch?v=5VUX2v0C1E8&list=RD5VUX2v0C1E8&start_radio=1';
+
+    expect(mixPlaylistId(url)).toBe('RD5VUX2v0C1E8');
+    expect(isMixWatchUrl(url)).toBe(true);
+  });
+
+  it('recognises the Google Music mix prefix', () => {
+    const list = 'RDGMEM6ijAnFTG9nX1G-kbWBUCJAVMxr2m9z0qnqk';
+    const url = `https://www.youtube.com/watch?v=xr2m9z0qnqk&list=${list}&start_radio=1&pp=abc`;
+
+    expect(mixPlaylistId(url)).toBe(list);
+    expect(isMixWatchUrl(url)).toBe(true);
+  });
+
+  it('ignores user playlists and URLs without a list', () => {
+    expect(isMixWatchUrl('https://www.youtube.com/watch?v=5VUX2v0C1E8&list=PL5VUX2v0C1E8')).toBe(
+      false,
+    );
+    expect(isMixWatchUrl('https://www.youtube.com/watch?v=5VUX2v0C1E8&start_radio=1')).toBe(false);
+    expect(mixPlaylistId('https://www.youtube.com/watch?v=5VUX2v0C1E8')).toBeNull();
+  });
+
+  it('distinguishes full mix pages from user playlists', () => {
+    expect(isMixPlaylistUrl('https://www.youtube.com/playlist?list=RDabc')).toBe(true);
+    expect(isMixPlaylistUrl('https://www.youtube.com/playlist/?list=RDabc')).toBe(true);
+    expect(isMixPlaylistUrl('https://www.youtube.com/playlist?list=PLabc')).toBe(false);
+    expect(isMixPlaylistUrl('https://www.youtube.com/watch?v=abc&list=RDabc')).toBe(false);
+  });
+
+  it('ignores non-YouTube hosts', () => {
+    expect(mixPlaylistId('https://example.com/watch?v=abc&list=RDabc')).toBeNull();
+    expect(isMixWatchUrl('https://example.com/watch?v=abc&list=RDabc')).toBe(false);
   });
 });

@@ -4,6 +4,8 @@ import type { ParsedUrl } from './types';
 export const CHANNEL_ID = /^UC[A-Za-z0-9_-]{20,}$/;
 export const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 export const HANDLE = /^[A-Za-z0-9._-]{3,30}$/;
+// YouTube reserves the RD prefix for auto-generated radio and mix lists.
+export const MIX_LIST_PREFIX = 'RD';
 
 const SCHEME_LESS_YOUTUBE = /^(?:[\w-]+\.)?youtube\.com\/|^youtu\.be\//i;
 
@@ -93,6 +95,30 @@ export function parseYouTubeUrl(href: string): ParsedUrl {
   }
 
   return { kind: 'other' };
+}
+
+function mixUrl(href: string): { url: URL; listId: string } | null {
+  const url = toUrl(href);
+  if (!url || !isYouTubeHost(url.hostname)) return null;
+  const listId = url.searchParams.get('list')?.trim() ?? '';
+  if (!listId.startsWith(MIX_LIST_PREFIX)) return null;
+  return { url, listId };
+}
+
+export function mixPlaylistId(href: string): string | null {
+  return mixUrl(href)?.listId ?? null;
+}
+
+export function isMixWatchUrl(href: string): boolean {
+  const match = mixUrl(href);
+  if (!match) return false;
+  return match.url.pathname === '/watch' || match.url.pathname === '/watch/';
+}
+
+export function isMixPlaylistUrl(href: string): boolean {
+  const match = mixUrl(href);
+  if (!match) return false;
+  return match.url.pathname === '/playlist' || match.url.pathname === '/playlist/';
 }
 
 // Legacy /c/Name and /user/Name pages redirect to the canonical /@handle page.

@@ -119,6 +119,8 @@
   "areaShortsPageSub": { "message": "إعادة توجيه /shorts وروابط Shorts المباشرة." },
   "areaShortsShelfTitle": { "message": "أرفف Shorts" },
   "areaShortsShelfSub": { "message": "إخفاء دوارات Shorts في كل الموقع." },
+  "areaMixPlaylistsTitle": { "message": "محتوى Mix" },
+  "areaMixPlaylistsSub": { "message": "إخفاء بطاقات Mix وحظر قوائم تشغيل Mix." },
   "areaCommentsSectionTitle": { "message": "قسم التعليقات" },
   "areaCommentsSectionSub": { "message": "إخفاء منطقة التعليقات في صفحات المشاهدة." },
   "areaLiveChatTitle": { "message": "الدردشة المباشرة" },
@@ -137,6 +139,7 @@
   "reasonVideoBlocked": { "message": "هذا الفيديو محظور." },
   "reasonChannelBlocked": { "message": "هذه القناة محظورة." },
   "reasonAreaBlocked": { "message": "هذه الصفحة محظورة." },
+  "reasonMixBlocked": { "message": "قائمة تشغيل Mix هذه محظورة." },
   "reasonDetailVideoId": { "message": "معرّف الفيديو المحظور: $1" },
   "reasonDetailChannelId": { "message": "معرّف القناة المحظور: $1" },
   "reasonDetailHandle": { "message": "القناة المحظورة: @$1" },
@@ -148,6 +151,7 @@
   "reasonDetailComment": { "message": "التعليق المحظور: $1" },
   "reasonDetailCommentEmpty": { "message": "محظور بواسطة فلتر تعليقات." },
   "reasonDetailArea": { "message": "الصفحة المحظورة: $1" },
+  "reasonDetailMix": { "message": "تم فتح هذا الفيديو من قائمة Mix تم إنشاؤها تلقائيًا." },
   "blockedFallback": { "message": "هذا المحتوى محظور." },
 
   "overlayTitle": { "message": "محظور بواسطة YouTubeMyTube" },
@@ -155,6 +159,7 @@
     "message": "محظور بواسطة عامل تصفية. عدّل عامل التصفية أو احذفه في الإعدادات."
   },
   "removeFromBlocklist": { "message": "إزالة من قائمة الحظر" },
+  "playWithoutMix": { "message": "تشغيل الفيديو بدون Mix" },
   "youtubeHome": { "message": "الصفحة الرئيسية لـ YouTube" },
   "manageBlocklist": { "message": "إدارة قائمة الحظر" },
 
