@@ -3,6 +3,17 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.22.0 - 2026-12-02
+#### Features
+- (**mixes**) block auto-generated mix playlists - (7e940f9) - dcog989
+#### CI
+- (**deps**) bump actions/setup-go from 7.0.0 to 7.1.0 - (afbed8a) - dependabot[bot]
+- disable setup-go module cache - (b99425a) - dcog989
+- remove cargo+bun from dependabot - (386afd5) - dcog989
+- finish the scaffold workflow and hook alignment - (560aa4a) - dcog989
+
+- - -
+
 ## v0.21.0 - 2026-11-28
 #### Bug Fixes
 - (**content**) filter end-screen recommendations from blocked channels - (16dd024) - dcog989
