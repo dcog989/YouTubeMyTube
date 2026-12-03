@@ -23,7 +23,7 @@ const sorter = createTableSorter<VideoEntry>('id', VIDEO_COLUMNS, videoValue);
 const panel = createEntityPanel<VideoEntry>({
   bodyId: 'video-rows',
   addId: 'video-add',
-  placeholder: '11-character ID',
+  idLabel: t('thVideoId'),
   fields: (video) => [video.id, video.title],
   items: () => getDraft().rules.videos,
   idOf: (video) => video.id,

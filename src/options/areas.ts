@@ -13,7 +13,9 @@ export function buildAreas(): void {
     a.title.localeCompare(b.title),
   );
   for (const { key, title, sub } of rows) {
-    const input = h('input', { type: 'checkbox', id: `area-${key}` });
+    // The title and sub sit outside the switch label, so the input needs its
+    // own name for assistive tech.
+    const input = h('input', { type: 'checkbox', id: `area-${key}`, 'aria-label': title });
     input.addEventListener('change', () => {
       getDraft().areas[key] = input.checked;
       setDirty(true);

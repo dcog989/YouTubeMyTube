@@ -26,7 +26,7 @@ const sorter = createTableSorter<ChannelEntry>('id', CHANNEL_COLUMNS, channelVal
 const panel = createEntityPanel<ChannelEntry>({
   bodyId: 'channel-rows',
   addId: 'channel-add',
-  placeholder: 'UC…',
+  idLabel: t('thChannelId'),
   fields: (channel) => [channel.id, channel.name, channel.handle],
   items: () => getDraft().rules.channels,
   idOf: (channel) => channel.id,

@@ -8,7 +8,7 @@ export interface EntityTableOptions<T> {
   items: T[];
   idOf: (item: T) => string;
   setId: (item: T, value: string) => void;
-  placeholder: string;
+  idLabel: string;
   columns: Array<(item: T) => string>;
   removeLabel: (item: T) => string;
   onRemove: (item: T, index: number) => void;
@@ -17,7 +17,7 @@ export interface EntityTableOptions<T> {
 export interface EntityPanelOptions<T> {
   bodyId: string;
   addId: string;
-  placeholder: string;
+  idLabel: string;
   fields: (item: T) => string[];
   items: () => T[];
   idOf: (item: T) => string;
@@ -52,7 +52,10 @@ export function renderEntityTable<T>(options: EntityTableOptions<T>): void {
     const idInput = h('input', {
       className: 'input entity-input',
       value: options.idOf(item),
-      placeholder: options.placeholder,
+      // The column header names the cell; the placeholder only repeats it once
+      // the value is cleared.
+      placeholder: options.idLabel,
+      'aria-label': options.idLabel,
       autocomplete: 'off',
     });
     idInput.addEventListener('input', () => options.setId(item, idInput.value.trim()));
@@ -106,7 +109,7 @@ export function createEntityPanel<T>(panel: EntityPanelOptions<T>): EntityPanel 
       setId: (item, value) => {
         if (panel.editId(item, value)) setDirty(true);
       },
-      placeholder: panel.placeholder,
+      idLabel: panel.idLabel,
       columns: panel.columns,
       removeLabel: panel.removeLabel,
       onRemove: (item, index) => {
