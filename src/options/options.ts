@@ -52,7 +52,7 @@ function populate(): void {
   syncAreas();
   renderChannels();
   renderVideos();
-  updateCounts();
+  void renderBackup();
 }
 
 function syncOnboarding(): void {
@@ -96,6 +96,7 @@ function wireStatic(): void {
   byId<HTMLInputElement>('enabled').addEventListener('change', (event) => {
     getDraft().settings.enabled = (event.target as HTMLInputElement).checked;
     setDirty(true);
+    updateCounts();
   });
 
   byId('onboarding-dismiss').addEventListener('click', dismissOnboarding);
@@ -136,7 +137,6 @@ function wireStatic(): void {
       setStatus('save-status', '', true);
       setDirty(!finishSave(saved));
       populate();
-      void renderBackup();
     })();
   });
 
@@ -213,7 +213,6 @@ async function init(): Promise<void> {
   void backfillMissing().catch((error) => {
     console.error('Backfill failed', error);
   });
-  void renderBackup();
   void syncPermissionWarning();
 }
 
