@@ -1,4 +1,4 @@
-import { isActiveEntry } from './patterns';
+import { isActiveEntry, patternKey } from './patterns';
 import { mergeChannelEntries } from './rules';
 import type { AreaFlags, AreaKey, BlockerState, ChannelEntry } from './types';
 import { CHANNEL_ID, normalizeHandle, splitChannelLabel, VIDEO_ID } from './url';
@@ -40,7 +40,12 @@ interface SanitizedList {
   rejected: number;
 }
 
-function sanitizeList(value: unknown, validate?: RegExp): SanitizedList {
+// IDs are case-sensitive, so only pattern lists pass `patternKey` as their key.
+function sanitizeList(
+  value: unknown,
+  validate?: RegExp,
+  keyOf: (entry: string) => string = (entry) => entry,
+): SanitizedList {
   if (!Array.isArray(value)) return { entries: [], rejected: 0 };
   const seen = new Set<string>();
   const entries: string[] = [];
@@ -56,8 +61,9 @@ function sanitizeList(value: unknown, validate?: RegExp): SanitizedList {
       rejected += 1;
       continue;
     }
-    if (seen.has(entry)) continue;
-    seen.add(entry);
+    const key = keyOf(entry);
+    if (seen.has(key)) continue;
+    seen.add(key);
     entries.push(entry);
   }
   return { entries, rejected };
@@ -131,7 +137,7 @@ export function parseBlockTubeBackup(value: unknown): BlockTubeImport | null {
 
   const videoIds = sanitizeList(filterData.videoId, VIDEO_ID);
   const channelIds = sanitizeList(filterData.channelId, CHANNEL_ID);
-  const channelNames = sanitizeList(filterData.channelName);
+  const channelNames = sanitizeList(filterData.channelName, undefined, patternKey);
 
   const skipped = new Set<string>();
   if (videoIds.rejected > 0) skipped.add('invalid video IDs');
@@ -165,8 +171,8 @@ export function parseBlockTubeBackup(value: unknown): BlockTubeImport | null {
     channelIds: channelIds.entries,
     channelRefs,
     channelNameFilters,
-    titleFilters: sanitizeList(filterData.title).entries,
-    commentFilters: sanitizeList(filterData.comment).entries,
+    titleFilters: sanitizeList(filterData.title, undefined, patternKey).entries,
+    commentFilters: sanitizeList(filterData.comment, undefined, patternKey).entries,
     areas,
     skipped: [...skipped],
   };
@@ -176,12 +182,13 @@ function mergePatternList(
   existing: string[],
   incoming: string[],
 ): { list: string[]; added: number } {
-  const seen = new Set(existing);
+  const seen = new Set(existing.map(patternKey));
   const list = [...existing];
   let added = 0;
   for (const entry of incoming) {
-    if (seen.has(entry)) continue;
-    seen.add(entry);
+    const key = patternKey(entry);
+    if (seen.has(key)) continue;
+    seen.add(key);
     list.push(entry);
     added += 1;
   }

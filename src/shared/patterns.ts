@@ -11,6 +11,15 @@ export function countActiveEntries(entries: string[]): number {
   return entries.filter((entry) => isActiveEntry(entry)).length;
 }
 
+const REGEX_ENTRY = /^\/(.*)\/([a-z]*)$/i;
+
+// Keyword entries match case-insensitively, regex entries do not: `Drama` and
+// `drama` are one filter, `/Drama/` and `/drama/` are two.
+export function patternKey(value: string): string {
+  const trimmed = value.trim();
+  return REGEX_ENTRY.test(trimmed) ? trimmed : trimmed.toLowerCase();
+}
+
 function compareEntries(a: string, b: string): number {
   const lowerA = a.toLowerCase();
   const lowerB = b.toLowerCase();
@@ -112,7 +121,7 @@ export function parsePattern(raw: string): RegExp | null {
   const trimmed = raw.trim();
   if (!isActiveEntry(trimmed)) return null;
 
-  const regexForm = /^\/(.*)\/([a-z]*)$/i.exec(trimmed);
+  const regexForm = REGEX_ENTRY.exec(trimmed);
   if (regexForm) {
     const source = regexForm[1] ?? '';
     // `g`/`y` are stateful with reused `test()` calls; drop them.

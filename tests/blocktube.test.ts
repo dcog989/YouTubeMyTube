@@ -152,6 +152,26 @@ describe('mergeBlockTubeImport', () => {
     expect(state.rules.videos).toEqual([{ id: VIDEO_A, title: '' }]);
   });
 
+  it('collapses case-only keyword duplicates but keeps regex entries distinct', () => {
+    const state = defaultState();
+    state.rules.titleFilters = ['Spoiler', '/spoil(er)/i'];
+    const parsed = parseBlockTubeBackup(
+      backup({
+        videoId: [],
+        channelId: [],
+        channelName: [],
+        comment: [],
+        title: ['spoiler', 'SPOILER', '/spoil(er)/i', '/Spoiler/'],
+      }),
+    );
+    if (!parsed) throw new Error('expected parse success');
+
+    expect(parsed.titleFilters).toEqual(['spoiler', '/Spoiler/']);
+    const { state: merged, added } = mergeBlockTubeImport(state, parsed);
+    expect(merged.rules.titleFilters).toEqual(['Spoiler', '/spoil(er)/i', '/Spoiler/']);
+    expect(added).toBe(1);
+  });
+
   it('adds channel handles and names as channel rows', () => {
     const state = defaultState();
     const parsed = parseBlockTubeBackup(
