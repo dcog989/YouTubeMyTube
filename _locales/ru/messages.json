@@ -95,6 +95,7 @@
   "testTextBtn": { "message": "Проверить текст" },
   "notBlocked": { "message": "Не заблокировано" },
 
+  "dataFunctionsLabel": { "message": "Функции" },
   "importBtn": { "message": "Импорт" },
   "exportBtn": { "message": "Экспорт" },
   "importTooltip": { "message": "Импорт фильтров и настроек." },

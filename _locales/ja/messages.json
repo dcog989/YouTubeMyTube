@@ -93,6 +93,7 @@
   "testTextBtn": { "message": "テキストをテスト" },
   "notBlocked": { "message": "ブロックされていません" },
 
+  "dataFunctionsLabel": { "message": "機能" },
   "importBtn": { "message": "インポート" },
   "exportBtn": { "message": "エクスポート" },
   "importTooltip": { "message": "フィルターと設定をインポート。" },

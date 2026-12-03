@@ -97,6 +97,7 @@
   "testTextBtn": { "message": "Testar texto" },
   "notBlocked": { "message": "Não bloqueado" },
 
+  "dataFunctionsLabel": { "message": "Funções" },
   "importBtn": { "message": "Importar" },
   "exportBtn": { "message": "Exportar" },
   "importTooltip": { "message": "Importar filtros e configurações." },

@@ -93,6 +93,7 @@
   "testTextBtn": { "message": "Uji teks" },
   "notBlocked": { "message": "Tidak diblokir" },
 
+  "dataFunctionsLabel": { "message": "Fungsi" },
   "importBtn": { "message": "Impor" },
   "exportBtn": { "message": "Ekspor" },
   "importTooltip": { "message": "Impor filter dan pengaturan." },

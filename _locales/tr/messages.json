@@ -91,6 +91,7 @@
   "testTextBtn": { "message": "Metni test et" },
   "notBlocked": { "message": "Engellenmedi" },
 
+  "dataFunctionsLabel": { "message": "İşlevler" },
   "importBtn": { "message": "İçe aktar" },
   "exportBtn": { "message": "Dışa aktar" },
   "importTooltip": { "message": "Filtreleri ve ayarları içe aktar." },

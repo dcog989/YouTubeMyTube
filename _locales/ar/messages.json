@@ -91,6 +91,7 @@
   "testTextBtn": { "message": "اختبار النص" },
   "notBlocked": { "message": "غير محظور" },
 
+  "dataFunctionsLabel": { "message": "الوظائف" },
   "importBtn": { "message": "استيراد" },
   "exportBtn": { "message": "تصدير" },
   "importTooltip": { "message": "استيراد عوامل التصفية والإعدادات." },

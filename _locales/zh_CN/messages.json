@@ -91,6 +91,7 @@
   "testTextBtn": { "message": "测试文本" },
   "notBlocked": { "message": "未屏蔽" },
 
+  "dataFunctionsLabel": { "message": "功能" },
   "importBtn": { "message": "导入" },
   "exportBtn": { "message": "导出" },
   "importTooltip": { "message": "导入过滤条件和设置。" },

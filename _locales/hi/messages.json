@@ -91,6 +91,7 @@
   "testTextBtn": { "message": "टेक्स्ट जाँचें" },
   "notBlocked": { "message": "ब्लॉक नहीं है" },
 
+  "dataFunctionsLabel": { "message": "फ़ंक्शन" },
   "importBtn": { "message": "आयात" },
   "exportBtn": { "message": "निर्यात" },
   "importTooltip": { "message": "फ़िल्टर और सेटिंग्स आयात करें।" },

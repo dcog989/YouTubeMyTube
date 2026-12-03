@@ -93,6 +93,7 @@
   "testTextBtn": { "message": "텍스트 테스트" },
   "notBlocked": { "message": "차단되지 않음" },
 
+  "dataFunctionsLabel": { "message": "기능" },
   "importBtn": { "message": "가져오기" },
   "exportBtn": { "message": "내보내기" },
   "importTooltip": { "message": "필터와 설정을 가져옵니다." },
