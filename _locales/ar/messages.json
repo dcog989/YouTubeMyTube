@@ -79,7 +79,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "testerSub": { "message": "تحقق من قاعدة مقابل عنوان URL أو نص قبل الحفظ." },
   "urlLabel": { "message": "URL" },
   "testUrlBtn": { "message": "اختبار URL" },
   "textLabel": { "message": "نص" },

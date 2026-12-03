@@ -81,7 +81,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "testerSub": { "message": "Periksa aturan terhadap URL atau teks sebelum menyimpan." },
   "urlLabel": { "message": "URL" },
   "testUrlBtn": { "message": "Uji URL" },
   "textLabel": { "message": "Teks" },

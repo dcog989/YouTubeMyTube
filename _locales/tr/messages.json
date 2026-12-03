@@ -79,7 +79,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "testerSub": { "message": "Kaydetmeden önce bir kuralı URL veya metinle test edin." },
   "urlLabel": { "message": "URL" },
   "testUrlBtn": { "message": "URL'yi test et" },
   "textLabel": { "message": "Metin" },

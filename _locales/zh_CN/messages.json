@@ -79,7 +79,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "testerSub": { "message": "在保存前对照 URL 或文本检查规则。" },
   "urlLabel": { "message": "URL" },
   "testUrlBtn": { "message": "测试 URL" },
   "textLabel": { "message": "文本" },

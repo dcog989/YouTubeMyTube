@@ -79,7 +79,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "testerSub": { "message": "सहेजने से पहले किसी नियम को URL या टेक्स्ट से जाँचें।" },
   "urlLabel": { "message": "URL" },
   "testUrlBtn": { "message": "URL जाँचें" },
   "textLabel": { "message": "टेक्स्ट" },

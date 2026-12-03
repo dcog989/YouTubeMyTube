@@ -79,9 +79,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "testerSub": {
-    "message": "Check a rule against a URL or a piece of text before saving."
-  },
   "urlLabel": { "message": "URL" },
   "testUrlBtn": { "message": "Test URL" },
   "textLabel": { "message": "Text" },

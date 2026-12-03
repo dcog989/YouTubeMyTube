@@ -83,7 +83,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "testerSub": { "message": "Проверьте правило по URL или тексту перед сохранением." },
   "urlLabel": { "message": "URL" },
   "testUrlBtn": { "message": "Проверить URL" },
   "textLabel": { "message": "Текст" },
