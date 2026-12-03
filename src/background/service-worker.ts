@@ -5,7 +5,7 @@ import {
   shouldSnapshot,
   writeBackup,
 } from '../shared/backup';
-import { MUTATE_REQUEST, SYNC_REQUEST } from '../shared/constants';
+import { MUTATE_REQUEST } from '../shared/constants';
 import { defaultState } from '../shared/defaults';
 import { applyDnrRules, buildDnrRules, getDynamicRules, sameRules } from '../shared/dnr';
 import { applyMutation, isMutation } from '../shared/mutations';
@@ -99,10 +99,6 @@ onRuntimeMessage((message, sender, sendResponse) => {
   if (sender.id !== browser.runtime.id) return;
   if (!message || typeof message !== 'object') return;
   const type = (message as { type?: unknown }).type;
-  if (type === SYNC_REQUEST) {
-    void syncDynamicRules().then(() => sendResponse());
-    return true;
-  }
   if (type === MUTATE_REQUEST) {
     void handleMutation((message as { mutation?: unknown }).mutation).then((state) =>
       sendResponse(state),

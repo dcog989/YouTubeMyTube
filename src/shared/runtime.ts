@@ -1,4 +1,4 @@
-import { MUTATE_REQUEST, SYNC_REQUEST } from './constants';
+import { MUTATE_REQUEST } from './constants';
 import type { Mutation } from './mutations';
 import type { BlockerState } from './types';
 
@@ -8,10 +8,6 @@ export function getRuntimeUrl(path: string): string {
 
 export function openOptionsPage(): void {
   void browser.runtime.openOptionsPage();
-}
-
-export function requestSync(): Promise<void> {
-  return browser.runtime.sendMessage({ type: SYNC_REQUEST }).then(() => undefined);
 }
 
 // Routes a mutation to the service worker, the single writer of stored state.
