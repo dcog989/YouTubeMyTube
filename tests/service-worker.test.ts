@@ -18,11 +18,14 @@ type MessageListener = (
   sendResponse: (response?: unknown) => void,
 ) => unknown;
 
+type InstalledListener = (details: { reason: string }) => void;
+
 interface MockBrowser {
   dynamicRules: Rule[];
   stateWrites: string[][];
   updates: Array<{ removeRuleIds?: number[]; addRules?: Rule[] }>;
   listeners: MessageListener[];
+  installedListeners: InstalledListener[];
   set: ReturnType<typeof vi.fn>;
   updateDynamicRules: ReturnType<typeof vi.fn>;
 }
@@ -40,6 +43,7 @@ function installBrowser(options: {
   const stateWrites: string[][] = [];
   const updates: MockBrowser['updates'] = [];
   const listeners: MessageListener[] = [];
+  const installedListeners: InstalledListener[] = [];
 
   const get = vi.fn(async (key: string) => (key in store ? { [key]: store[key] } : {}));
   const set = vi.fn(async (values: Record<string, unknown>) => {
@@ -69,12 +73,22 @@ function installBrowser(options: {
     runtime: {
       id: 'test-extension',
       onMessage: { addListener: (listener: MessageListener) => listeners.push(listener) },
-      onInstalled: { addListener: vi.fn() },
+      onInstalled: {
+        addListener: (listener: InstalledListener) => installedListeners.push(listener),
+      },
       openOptionsPage: vi.fn(),
     },
   });
 
-  return { dynamicRules, stateWrites, updates, listeners, set, updateDynamicRules };
+  return {
+    dynamicRules,
+    stateWrites,
+    updates,
+    listeners,
+    installedListeners,
+    set,
+    updateDynamicRules,
+  };
 }
 
 function stateWith(ids: string[]): BlockerState {
@@ -174,5 +188,45 @@ describe('service worker', () => {
     await sendMutation(mock, { kind: 'blockVideo', entry: { id: VIDEO_C, title: '' } });
     expect(JSON.stringify(mock.updates)).not.toContain(VIDEO_A);
     expect(JSON.stringify(mock.dynamicRules)).toContain(VIDEO_C);
+  });
+
+  it('ignores a mutation from another extension', async () => {
+    const mock = installBrowser({ state: stateWith([VIDEO_A]) });
+
+    await startWorker();
+    await waitFor(() => expect(mock.updateDynamicRules).toHaveBeenCalled());
+    const listener = mock.listeners[0];
+    if (!listener) throw new Error('worker did not register a message listener');
+
+    const respond = vi.fn();
+    listener(
+      { type: MUTATE_REQUEST, mutation: { kind: 'blockVideo', entry: { id: VIDEO_B, title: '' } } },
+      { id: 'other-extension' },
+      respond,
+    );
+    await Promise.resolve();
+
+    expect(respond).not.toHaveBeenCalled();
+    expect(mock.set).not.toHaveBeenCalled();
+    expect(JSON.stringify(mock.dynamicRules)).not.toContain(VIDEO_B);
+  });
+
+  it('does not seed defaults on update', async () => {
+    const mock = installBrowser({});
+    await startWorker();
+
+    mock.installedListeners[0]?.({ reason: 'update' });
+    await Promise.resolve();
+
+    expect(mock.set).not.toHaveBeenCalled();
+  });
+
+  it('seeds defaults on install', async () => {
+    const mock = installBrowser({});
+    await startWorker();
+
+    mock.installedListeners[0]?.({ reason: 'install' });
+
+    await waitFor(() => expect(mock.set).toHaveBeenCalledWith({ state: defaultState() }));
   });
 });

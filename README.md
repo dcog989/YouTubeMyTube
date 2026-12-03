@@ -60,7 +60,7 @@ just                # verify the repo: lint, format check and tests CI runs.
 just dev            # rebuild JS and copy static assets on change
 just format         # Biome lint + format, writing fixes
 just release        # bump version and push
-just update         # latest allowed versions; just outdated to preview
+just update         # latest allowed versions; bun outdated to preview
 ```
 
 [Conventional Commit](https://www.conventionalcommits.org) with `cog bump --auto`; bumps version and creates the tag.

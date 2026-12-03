@@ -3,11 +3,16 @@ import {
   beginSave,
   commit,
   discardChanges,
+  failSave,
   finishSave,
   getDraft,
   handleExternalChange,
   isDirty,
+  isSaving,
+  notify,
+  reloadExternal,
   setDirty,
+  subscribe,
 } from '../src/options/state';
 import { defaultState } from '../src/shared/defaults';
 import type { BlockerState } from '../src/shared/types';
@@ -119,5 +124,68 @@ describe('options draft saving', () => {
     expect(getDraft().rules.videos).toHaveLength(1);
     expect(isDirty()).toBe(true);
     expect(mocks.elements.get('conflict-warning')?.hidden).toBe(true);
+  });
+
+  it('shows the conflict when a save fails after another tab wrote', () => {
+    commit(defaultState());
+    getDraft().rules.videos.push({ id: 'aaaaaaaaaaa', title: '' });
+    setDirty(true);
+
+    beginSave();
+    handleExternalChange(withVideo(defaultState(), 'zzzzzzzzzzz'));
+    failSave();
+
+    expect(isSaving()).toBe(false);
+    expect(mocks.elements.get('conflict-warning')?.hidden).toBe(false);
+    expect(getDraft().rules.videos).toHaveLength(1);
+  });
+
+  it('keeps the saved draft and shows the conflict when another tab wrote during the save', () => {
+    commit(defaultState());
+    getDraft().rules.videos.push({ id: 'aaaaaaaaaaa', title: '' });
+    setDirty(true);
+    const sent = structuredClone(getDraft());
+
+    beginSave();
+    handleExternalChange(withVideo(defaultState(), 'zzzzzzzzzzz'));
+
+    expect(finishSave(sent)).toBe(true);
+    expect(mocks.elements.get('conflict-warning')?.hidden).toBe(false);
+    expect(getDraft()).toEqual(sent);
+  });
+
+  it('reloads the external write and hides the banner when there is none', () => {
+    commit(defaultState());
+    getDraft().rules.videos.push({ id: 'aaaaaaaaaaa', title: '' });
+    setDirty(true);
+
+    handleExternalChange(withVideo(defaultState(), 'zzzzzzzzzzz'));
+    expect(mocks.elements.get('conflict-warning')?.hidden).toBe(false);
+
+    reloadExternal();
+    expect(getDraft().rules.videos).toEqual([{ id: 'zzzzzzzzzzz', title: '' }]);
+    expect(mocks.elements.get('conflict-warning')?.hidden).toBe(true);
+
+    reloadExternal();
+    expect(mocks.elements.get('conflict-warning')?.hidden).toBe(true);
+  });
+
+  it('ignores a write that matches the saved snapshot', () => {
+    commit(defaultState());
+
+    handleExternalChange(defaultState());
+
+    expect(isDirty()).toBe(false);
+    expect(mocks.elements.get('conflict-warning')?.hidden).toBe(true);
+    expect(getDraft()).toEqual(defaultState());
+  });
+
+  it('notifies subscribers', () => {
+    const listener = vi.fn();
+    subscribe(listener);
+
+    notify();
+
+    expect(listener).toHaveBeenCalledOnce();
   });
 });

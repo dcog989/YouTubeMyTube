@@ -93,7 +93,7 @@ doctor:
     #!/bin/sh
     set -u
     missing=0
-    for tool in git cog actionlint zizmor just bun node; do
+    for tool in git cog actionlint zizmor just bun node typos; do
         if command -v "$tool" >/dev/null 2>&1; then
             printf 'ok      %s\n' "$tool"
         else

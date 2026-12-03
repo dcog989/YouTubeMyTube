@@ -1,35 +1,16 @@
-import enMessages from '../../_locales/en/messages.json';
-
-type MessageEntry = { message: string };
-
-const EN: Record<string, MessageEntry> = enMessages;
-
-// The shipped right-to-left locales.
-const RTL_LANGUAGES = new Set(['ar', 'fa', 'he', 'ur']);
+import type enMessages from '../../_locales/en/messages.json';
 
 export type MessageKey = keyof typeof enMessages;
 
-function applySubstitutions(message: string, substitutions?: string[]): string {
-  if (!substitutions || substitutions.length === 0) return message;
-  return message.replace(/\$(\d+)/g, (match, index: string) => {
-    const value = substitutions[Number(index) - 1];
-    return value ?? match;
-  });
+// The browser resolves the message from the user's locale and falls back to the
+// default locale. Return the key on a miss so a typo is visible, not empty.
+export function t(key: MessageKey, substitutions?: string | string[]): string {
+  const api = typeof browser === 'undefined' ? undefined : browser.i18n;
+  return api?.getMessage?.(key, substitutions) || key;
 }
 
-export function t(key: MessageKey, substitutions?: string | string[]): string {
-  const subs =
-    substitutions === undefined
-      ? undefined
-      : Array.isArray(substitutions)
-        ? substitutions
-        : [substitutions];
-  const api = typeof browser === 'undefined' ? undefined : browser.i18n;
-  const localized = api?.getMessage?.(key, subs);
-  if (localized) return localized;
-  const message = EN[key]?.message ?? key;
-  return applySubstitutions(message, subs);
-}
+// The shipped right-to-left locales.
+const RTL_LANGUAGES = new Set(['ar', 'fa', 'he', 'ur']);
 
 export function localizeDocument(root: ParentNode = document): void {
   if (root === document) {

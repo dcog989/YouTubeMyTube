@@ -31,8 +31,10 @@ URL parsing (`url.ts`), pattern utilities (`patterns.ts`), rule matching/area ro
 - `src/shared/areas.ts` — content-area behavior as a `mode: 'redirect' | 'hide'` union (redirect paths vs hide CSS classes); display copy lives in `src/options/copy.ts`.
 - `src/shared/reason.ts` — per-kind reason registry (`REASONS`): wire format (format/parse), rule refs and entity URLs.
 - `src/shared/reason-copy.ts` — UI copy for reasons (label/detail) keyed by `ReasonKind`, resolved through `t()`.
-- `src/shared/i18n.ts` — `t(key, subs?)` (`browser.i18n` with an English `_locales/en` fallback) and `localizeDocument()` for `data-i18n` / `data-i18n-attr` markup.
+- `src/shared/i18n.ts` — `t(key, subs?)` (resolves through `browser.i18n`, returns the key on a miss) and `localizeDocument()` for `data-i18n` / `data-i18n-attr` markup.
 - `_locales/<lang>/messages.json` — per-locale message catalogs; `en` is `default_locale` and the source of truth for keys/placeholders.
+- `src/shared/constants.ts` — shared state keys, hosts, DNR rule limits and message types.
+- `src/shared/theme.ts` — theme preference resolution and applying it to the document.
 - `src/shared/dnr.ts` — generates declarativeNetRequest rules from state and wraps the dynamic-rule API.
 - `src/shared/defaults.ts` — default rules, areas, settings and state.
 - `src/shared/normalize.ts` — state normalization and `ruleCount` (entity rows, pattern lists and enabled areas, deduplicated).
@@ -69,7 +71,7 @@ URL parsing (`url.ts`), pattern utilities (`patterns.ts`), rule matching/area ro
 - `src/popup/popup.ts` + `src/popup/` — toolbar popup: active-tab context, block/unblock of the current video or channel, blocking toggle.
 - `src/blocked/blocked.ts` + `src/blocked/` — DNR redirect target: renders the block reason and offers unblock, back, home and options.
 - `src/background/service-worker.ts` — the single writer: applies `MUTATE_REQUEST` mutations to storage and keeps DNR rules in sync.
-- `src/options/options.ts` + `src/options/` — settings UI, split into entry point, state store, panel modules (channels/videos/areas/patterns), shared table (`entity-table.ts`), sorter (`sort.ts`), counters (`counts.ts`), status/panel plumbing (`dom.ts`), lookup guards (`lookup.ts`), external-change classification (`conflict.ts`), tester, import/export and metadata backfill.
+- `src/options/options.ts` + `src/options/` — settings UI, split into entry point, state store, panel modules (channels/videos/areas/patterns), shared table (`entity-table.ts`), sorter (`sort.ts`), counters (`counts.ts`), status/panel plumbing (`dom.ts`), lookup guards (`lookup.ts`), external-change classification (`conflict.ts`), destructive-action confirmations (`confirm.ts`), tester, import/export and metadata backfill.
 - `esbuild.config.mjs` — build/packaging for Firefox and Chrome (bundles entries, copies HTML/CSS/manifests and `_locales/`).
 - `scripts/zip.mjs` — dependency-free ZIP writer for the store archives (`createZip`).
 - `scripts/source-zip.mjs` — packages git-tracked files into the AMO review source archive (`createSourceZip`).

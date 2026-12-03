@@ -3,6 +3,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
+    setupFiles: ['./tests/setup.ts'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov'],
@@ -14,6 +15,7 @@ export default defineConfig({
         'src/options/conflict.ts',
         'src/options/data.ts',
         'src/options/lookup.ts',
+        'src/options/state.ts',
         'src/options/tester.ts',
       ],
       exclude: ['src/**/*.d.ts'],

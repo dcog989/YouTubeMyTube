@@ -161,16 +161,19 @@ function renderIcon(size) {
       for (let sy = 0; sy < SUPERSAMPLE; sy += 1) {
         for (let sx = 0; sx < SUPERSAMPLE; sx += 1) {
           const offset = ((y * SUPERSAMPLE + sy) * hi + (x * SUPERSAMPLE + sx)) * 4;
-          r += hiBuf[offset] ?? 0;
-          g += hiBuf[offset + 1] ?? 0;
-          b += hiBuf[offset + 2] ?? 0;
-          a += hiBuf[offset + 3] ?? 0;
+          const alpha = hiBuf[offset + 3] ?? 0;
+          // Weight colour by alpha: transparent samples are black and would
+          // otherwise leave a dark rim around the badge.
+          r += (hiBuf[offset] ?? 0) * alpha;
+          g += (hiBuf[offset + 1] ?? 0) * alpha;
+          b += (hiBuf[offset + 2] ?? 0) * alpha;
+          a += alpha;
         }
       }
       const outOffset = (y * size + x) * 4;
-      out[outOffset] = Math.round(r / samples);
-      out[outOffset + 1] = Math.round(g / samples);
-      out[outOffset + 2] = Math.round(b / samples);
+      out[outOffset] = a > 0 ? Math.round(r / a) : 0;
+      out[outOffset + 1] = a > 0 ? Math.round(g / a) : 0;
+      out[outOffset + 2] = a > 0 ? Math.round(b / a) : 0;
       out[outOffset + 3] = Math.round(a / samples);
     }
   }
