@@ -70,6 +70,8 @@ describe('parsePattern', () => {
     expect(parsePattern('/(a+)?/')).not.toBeNull();
     expect(parsePattern('/(\\d+){2}/')).not.toBeNull();
     expect(parsePattern('/[(a+)+]/')).not.toBeNull();
+    expect(parsePattern('/^(\\d{2})+$/')).not.toBeNull();
+    expect(parsePattern('/(a{2})+/')).not.toBeNull();
   });
 
   it('returns null for malformed or inactive entries', () => {

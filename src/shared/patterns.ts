@@ -57,6 +57,14 @@ function isUnboundedBrace(source: string, index: number): boolean {
   return /^\{\d*,\s*\}$/.test(source.slice(index, end + 1));
 }
 
+// A fixed repetition consumes the same text every time, so repeating it cannot
+// introduce the ambiguous splits that make a nested quantifier dangerous.
+function isExactBrace(source: string, index: number): boolean {
+  const end = source.indexOf('}', index);
+  if (end === -1) return false;
+  return /^\{\d+\}$/.test(source.slice(index, end + 1));
+}
+
 // Reject a quantified group that repeats a quantifier, e.g. `(a+)+`. A user or
 // imported regex like that backtracks for seconds and freezes the page, and
 // JavaScript gives no way to time out a running match. This is a heuristic: it
@@ -109,6 +117,12 @@ function hasNestedQuantifier(source: string): boolean {
       // `?` right after `(` marks a group modifier (`?:`, `?=`, `?<name>`), not
       // a quantifier.
       if (groupStart && char === '?') {
+        groupStart = false;
+        continue;
+      }
+      // An exact `{n}` repeats a fixed amount, so it is not a nested quantifier
+      // when the group itself is repeated.
+      if (char === '{' && isExactBrace(source, i)) {
         groupStart = false;
         continue;
       }
