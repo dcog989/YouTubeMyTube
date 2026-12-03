@@ -59,8 +59,11 @@ URL parsing (`url.ts`), pattern utilities (`patterns.ts`), rule matching/area ro
 - `src/content/entity-selectors.ts` — YouTube DOM selector data (`CARD_SELECTOR`, `COMMENT_SELECTOR`, `HIDDEN_CLASS`).
 - `src/content/entity.ts` — entity extraction from cards, comments and the current page.
 - `src/content/filter.ts` — `createFilterEngine`: card/comment DOM filtering.
-- `src/content/evaluate.ts` — `createEvaluator`: block routing and overlay/blank decisions.
-- `src/content/overlay.ts` — `createBlankCover` / `createChannelOverlay` / `createOverlayFeedback`.
+- `src/content/evaluate.ts` — `createEvaluator` (block routing, identity wait, re-evaluation) plus the pure `decidePage` ordering.
+- `src/content/overlay.ts` — `createOverlayFeedback`: threads the playback guard and the state callback into both surfaces.
+- `src/content/blank-cover.ts` — `createBlankCover` and `VIDEO_BLANK_CLASS`: player box placement, thumbnail backdrop, passive Shorts mode.
+- `src/content/channel-overlay.ts` — `createChannelOverlay`: full-page takeover with the app made `inert`.
+- `src/content/overlay-actions.ts` — shared action row, logo and reason key for both surfaces.
 - `src/content/menu/index.ts` + `src/content/menu/` — `createMenuInjector`: in-page menu injection.
 - `src/content/menu/channel-cache.ts` — capped oEmbed channel cache (100 entries, 4 concurrent lookups, 60 s retry on empty) that fills a card's missing channel identity.
 - `src/popup/popup.ts` + `src/popup/` — toolbar popup: active-tab context, block/unblock of the current video or channel, blocking toggle.

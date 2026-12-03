@@ -6,6 +6,7 @@ import { onLocalStorageChanged, readState, readStateConfirmed } from '../shared/
 import type { BlockerState } from '../shared/types';
 import { parseYouTubeUrl } from '../shared/url';
 import { applyAreas } from './apply-areas';
+import { VIDEO_BLANK_CLASS } from './blank-cover';
 import { forEachShadowRoot, hasAncestorIn } from './dom';
 import { currentContext } from './entity';
 import { createEvaluator, PENDING_KINDS } from './evaluate';
@@ -13,7 +14,7 @@ import { createFilterEngine } from './filter';
 import { createMenuInjector } from './menu';
 import { createChannelCache } from './menu/channel-cache';
 import { type ElementChange, onElementChanges } from './observer';
-import { createOverlayFeedback, VIDEO_BLANK_CLASS } from './overlay';
+import { createOverlayFeedback } from './overlay';
 import { createPlaybackGuard } from './playback';
 import { applyDecision, store } from './store';
 

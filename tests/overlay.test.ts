@@ -146,7 +146,7 @@ describe('player selectors', () => {
   const read = (path: string): string => readFileSync(new URL(path, import.meta.url), 'utf8');
 
   it('keeps the cover list in sync with the CSS hide list', () => {
-    const source = read('../src/content/overlay.ts');
+    const source = read('../src/content/blank-cover.ts');
     const css = read('../src/content/content.css');
     const array = /const PLAYER_BOX_SELECTORS = \[([\s\S]*?)\n\];/.exec(source)?.[1] ?? '';
     const inSource = new Set(array.match(/'[^']+'/g)?.map((value) => value.slice(1, -1)) ?? []);

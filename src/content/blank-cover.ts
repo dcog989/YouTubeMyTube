@@ -1,0 +1,209 @@
+import { t } from '../shared/i18n';
+import type { Reason } from '../shared/reason';
+import { reasonDetail } from '../shared/reason-copy';
+import { h } from '../shared/ui';
+import { parseYouTubeUrl } from '../shared/url';
+import { deepQuery } from './dom';
+import { buildActions, buildLogo, type Feedback, reasonKey } from './overlay-actions';
+import type { PlaybackGuard, PlaybackLease } from './playback';
+
+export const VIDEO_BLANK_CLASS = 'ytb-blank-player';
+const PASSIVE_COVER_CLASS = 'ytb-blank-cover-passive';
+const THUMBNAIL_ORIGIN = 'https://i.ytimg.com/vi';
+
+const PLAYER_BOX_SELECTORS = [
+  '#movie_player',
+  '.html5-video-player',
+  'video',
+  '#player-container-inner',
+  '#shorts-player',
+  'ytd-shorts ytd-player',
+  'ytd-reel-video-renderer[is-active] #player',
+  '#shorts-container',
+  '#player',
+  'ytd-player',
+];
+
+export interface BlankCover {
+  set(blanked: boolean, reason?: Reason): void;
+  clear(): void;
+}
+
+function findPlayerBox(): HTMLElement | null {
+  let fallback: HTMLElement | null = null;
+  const consider = (found: HTMLElement | null): HTMLElement | null => {
+    if (!found) return null;
+    const rect = found.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) return found;
+    fallback ??= found;
+    return null;
+  };
+
+  for (const selector of PLAYER_BOX_SELECTORS) {
+    const found = consider(document.querySelector<HTMLElement>(selector));
+    if (found) return found;
+  }
+
+  for (const selector of PLAYER_BOX_SELECTORS) {
+    const found = consider(deepQuery<HTMLElement>(selector));
+    if (found) return found;
+  }
+
+  return fallback;
+}
+
+export function createBlankCover(options: {
+  guard: PlaybackGuard;
+  feedback: Feedback;
+}): BlankCover {
+  const { guard, feedback } = options;
+
+  let cover: HTMLElement | null = null;
+  let observer: ResizeObserver | null = null;
+  let placeFrame = 0;
+  let bodyFrame = 0;
+  let playerBox: HTMLElement | null = null;
+  let currentKey: string | null = null;
+  let lease: PlaybackLease | null = null;
+
+  function thumbnailForPage(): string {
+    const videoId = parseYouTubeUrl(window.location.href).videoId;
+    return videoId ? `url("${THUMBNAIL_ORIGIN}/${videoId}/hqdefault.jpg")` : 'none';
+  }
+
+  function resolvePlayerBox(): HTMLElement | null {
+    if (playerBox?.isConnected) return playerBox;
+    const found = findPlayerBox();
+    playerBox = found && found.getBoundingClientRect().width > 0 ? found : null;
+    return found;
+  }
+
+  function place(): void {
+    if (!cover) return;
+    const box = resolvePlayerBox();
+    if (!box) return;
+    const rect = box.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    // Document coordinates: the cover scrolls with the player instead of
+    // staying fixed over the content below it.
+    cover.style.left = `${rect.left + window.scrollX}px`;
+    cover.style.top = `${rect.top + window.scrollY}px`;
+    cover.style.width = `${rect.width}px`;
+    cover.style.height = `${rect.height}px`;
+  }
+
+  function schedulePlace(): void {
+    if (placeFrame !== 0) return;
+    placeFrame = requestAnimationFrame(() => {
+      placeFrame = 0;
+      place();
+    });
+  }
+
+  function retryPlace(attempts: number): void {
+    if (!cover) return;
+    const box = resolvePlayerBox();
+    if (box) place();
+    if (box && box.getBoundingClientRect().width > 0) return;
+    if (attempts <= 0) return;
+    requestAnimationFrame(() => retryPlace(attempts - 1));
+  }
+
+  function watchBox(): void {
+    observer?.disconnect();
+    observer = null;
+    const box = resolvePlayerBox();
+    if (!box || typeof ResizeObserver === 'undefined') return;
+    observer = new ResizeObserver(() => place());
+    observer.observe(box);
+  }
+
+  function clear(): void {
+    document.documentElement.classList.remove(VIDEO_BLANK_CLASS);
+    lease?.release();
+    lease = null;
+    window.removeEventListener('resize', schedulePlace, true);
+    window.removeEventListener('scroll', schedulePlace, true);
+    if (bodyFrame !== 0) {
+      cancelAnimationFrame(bodyFrame);
+      bodyFrame = 0;
+    }
+    if (placeFrame !== 0) {
+      cancelAnimationFrame(placeFrame);
+      placeFrame = 0;
+    }
+    observer?.disconnect();
+    observer = null;
+    playerBox = null;
+    currentKey = null;
+    cover?.remove();
+    cover = null;
+  }
+
+  function renderContent(reason: Reason): void {
+    cover?.replaceChildren(
+      buildLogo('ytb-blank-logo'),
+      h('h2', { className: 'ytb-blank-title', text: t('overlayTitle') }),
+      h('p', { className: 'ytb-blank-detail', text: reasonDetail(reason) }),
+      buildActions(reason, feedback),
+    );
+  }
+
+  // document_start can run before <body> exists; the class already hides the
+  // video, so retry until the cover has a host instead of waiting for `load`.
+  function retryWhenBody(reason?: Reason): void {
+    if (bodyFrame !== 0) return;
+    bodyFrame = requestAnimationFrame(() => {
+      bodyFrame = 0;
+      if (document.body) set(true, reason);
+      else retryWhenBody(reason);
+    });
+  }
+
+  function set(blanked: boolean, reason?: Reason): void {
+    document.documentElement.classList.toggle(VIDEO_BLANK_CLASS, blanked);
+
+    if (!blanked) {
+      clear();
+      return;
+    }
+
+    const key = reason ? reasonKey(reason) : null;
+    const passive = parseYouTubeUrl(window.location.href).kind === 'shorts';
+    if (cover) cover.classList.toggle(PASSIVE_COVER_CLASS, passive);
+    if (cover?.isConnected && key !== null && currentKey === key) {
+      // The player can appear after the first placement attempt; keep following it.
+      watchBox();
+      place();
+      return;
+    }
+
+    lease ??= guard.acquire();
+
+    if (!document.body) {
+      retryWhenBody(reason);
+      return;
+    }
+
+    if (!cover?.isConnected) {
+      cover = h('div', { className: 'ytb-blank-cover' });
+      // The cover is the whole player, not the whole page; it is the first body
+      // child so its buttons come before YouTube's controls in the tab order.
+      cover.setAttribute('role', 'dialog');
+      cover.setAttribute('aria-label', t('overlayTitle'));
+      cover.classList.toggle(PASSIVE_COVER_CLASS, passive);
+      document.body.prepend(cover);
+      window.addEventListener('resize', schedulePlace, true);
+      window.addEventListener('scroll', schedulePlace, true);
+      retryPlace(10);
+    }
+
+    cover?.style.setProperty('--ytb-thumbnail', thumbnailForPage());
+    if (reason) renderContent(reason);
+    currentKey = key;
+    watchBox();
+    place();
+  }
+
+  return { set, clear };
+}
