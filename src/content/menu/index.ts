@@ -1,3 +1,4 @@
+import type { BlockerState } from '../../shared/types';
 import { createBatcher } from '../batch';
 import { closestAcrossShadow, eventTarget } from '../dom';
 import type { FilterEngine } from '../filter';
@@ -24,6 +25,7 @@ export function createMenuInjector(deps: {
   filter: FilterEngine;
   overlay: OverlayFeedback;
   channelCache: ChannelCache;
+  applyState(state: BlockerState): void;
 }): MenuInjector {
   const owners = createOwnerTracker();
   const injector = createInjector({ ...deps, owners });

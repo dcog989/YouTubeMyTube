@@ -7,7 +7,7 @@ import { cardEntity, currentContext } from '../entity';
 import { CARD_SELECTOR, COMMENT_SELECTOR } from '../entity-selectors';
 import type { FilterEngine } from '../filter';
 import type { OverlayFeedback } from '../overlay';
-import { applyDecision, type Store } from '../store';
+import type { Store } from '../store';
 import { actionsFor, type MenuAction } from './actions';
 import { type ChannelCache, withCachedChannel } from './channel-cache';
 import {
@@ -58,6 +58,7 @@ export function createInjector(deps: {
   overlay: OverlayFeedback;
   owners: OwnerTracker;
   channelCache: ChannelCache;
+  applyState(state: BlockerState): void;
 }): Injector {
   const itemState = new WeakMap<Element, ItemState>();
   const { channelCache } = deps;
@@ -278,11 +279,9 @@ export function createInjector(deps: {
       close();
       return;
     }
-    const applied = currentState();
-    deps.store.setState(persisted);
-    // The storage echo may already have applied this state and rescanned; the
-    // page still needs one refilter when it did not.
-    if (!applied || applyDecision(applied, persisted).refilter) deps.filter.rescan();
+    // Route the worker's state through the same path as the storage echo: it
+    // updates the store, applies the area classes and refilters when needed.
+    deps.applyState(persisted);
     close();
   }
 
