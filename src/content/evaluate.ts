@@ -9,7 +9,9 @@ import type { Store } from './store';
 
 const HYDRATION_EVALUATE_MS = 500;
 // Cap on waiting for the page's channel/title before releasing a preemptively
-// hidden player; without it a markup change would blank every video.
+// hidden player; without it a markup change would blank every video. It is timed
+// from the first evaluation of the video the tab shows, not from the page load,
+// because the player is hidden again on every SPA navigation.
 const IDENTITY_WAIT_MS = 3000;
 
 const SUPPORTED_KINDS: ReadonlySet<ParsedUrl['kind']> = new Set([
@@ -63,6 +65,8 @@ export interface Evaluator {
 
 export function createEvaluator(deps: { store: Store; overlay: OverlayFeedback }): Evaluator {
   let lastIdentity: string | null = null;
+  let watchedVideoId: string | null = null;
+  let identityWaitStart = 0;
 
   function evaluateBlocking(): void {
     const snapshot = deps.store.getSnapshot();
@@ -78,6 +82,12 @@ export function createEvaluator(deps: { store: Store; overlay: OverlayFeedback }
 
     const path = window.location.pathname;
     const parsed = parseYouTubeUrl(window.location.href);
+
+    // A new video starts a new identity wait; the same video keeps its deadline.
+    if ((parsed.videoId ?? null) !== watchedVideoId) {
+      watchedVideoId = parsed.videoId ?? null;
+      identityWaitStart = performance.now();
+    }
 
     const area = matchAreaRedirect(path, state.areas);
     if (area.blocked) {
@@ -122,13 +132,13 @@ export function createEvaluator(deps: { store: Store; overlay: OverlayFeedback }
       return;
     }
 
-    // Keep the player hide that content.ts applied at document_start until the
+    // Keep the player hide that content.ts applied before the decision until the
     // channel/title rules can actually be checked against the page.
     if (
       PENDING_KINDS.has(parsed.kind) &&
       needsIdentity(compiled) &&
       !hasPageIdentity(entity) &&
-      performance.now() < IDENTITY_WAIT_MS
+      performance.now() - identityWaitStart < IDENTITY_WAIT_MS
     ) {
       recheck.schedule();
       return;

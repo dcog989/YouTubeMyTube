@@ -1,7 +1,8 @@
 import { CONTEXT_REQUEST } from '../shared/constants';
+import { defaultState } from '../shared/defaults';
 import { normalizeState } from '../shared/normalize';
 import { onRuntimeMessage } from '../shared/runtime';
-import { loadState, onLocalStorageChanged, readState } from '../shared/state';
+import { onLocalStorageChanged, readState, readStateConfirmed } from '../shared/state';
 import type { BlockerState } from '../shared/types';
 import { parseYouTubeUrl } from '../shared/url';
 import { applyAreas } from './apply-areas';
@@ -16,18 +17,28 @@ import { createOverlayFeedback, VIDEO_BLANK_CLASS } from './overlay';
 import { createPlaybackGuard } from './playback';
 import { applyDecision, store } from './store';
 
-// Delay re-reads after startup so a slow storage backend that returned an empty
-// read at init self-corrects without needing a navigation or a storage write.
+// Delay re-reads after startup so a backend that answered with defaults at init
+// (a read that stayed empty, or a seed that has not landed yet) self-corrects
+// without needing a navigation or a storage write.
 const SETTLE_REFRESH_MS = [3000, 10000];
 
 async function init(): Promise<void> {
-  // Hide the player before storage responds; the evaluator releases it once a
-  // final decision is possible, so a blocked video never reaches the screen.
-  // Music has no player microdata to decide from, so it would stay hidden.
+  // Hide the player before storage responds and again on SPA navigation; the
+  // evaluator releases it once a final decision is possible, so a blocked video
+  // never reaches the screen. Music has no player microdata to decide from, so
+  // it would stay hidden.
   const onMusic = window.location.hostname === 'music.youtube.com';
-  if (!onMusic && PENDING_KINDS.has(parseYouTubeUrl(window.location.href).kind)) {
+
+  function hidePendingPlayer(): void {
+    if (onMusic) return;
+    const snapshot = store.getSnapshot();
+    // Before storage answers there is no snapshot yet, so the cover is applied.
+    if (snapshot && !snapshot.state.settings.enabled) return;
+    if (!PENDING_KINDS.has(parseYouTubeUrl(window.location.href).kind)) return;
     document.documentElement.classList.add(VIDEO_BLANK_CLASS);
   }
+
+  hidePendingPlayer();
 
   const guard = createPlaybackGuard();
   const overlay = createOverlayFeedback(guard, (state) => applyState(state));
@@ -90,8 +101,15 @@ async function init(): Promise<void> {
     applyState(normalizeState(value));
   });
 
+  // Firefox can resolve the first read empty while the storage backend is still
+  // starting, and taking that as defaults would release the startup cover.
   const start = changeCount;
-  const initial = await loadState();
+  let initial = defaultState();
+  try {
+    initial = (await readStateConfirmed()) ?? initial;
+  } catch {
+    // The storage API can be unavailable during startup; the settle reads retry.
+  }
   if (changeCount === start) applyState(initial);
 
   menu.init();
@@ -99,6 +117,9 @@ async function init(): Promise<void> {
   window.addEventListener('load', () => {
     void refresh();
   });
+  // Start hiding before YouTube swaps the player for the new page, so a blocked
+  // video reached in-app never plays into the first evaluation.
+  window.addEventListener('yt-navigate-start', hidePendingPlayer);
   window.addEventListener('yt-navigate-finish', () => {
     // SPA navigation changes the page identity without a network request, so
     // neither DNR nor the mutation observer re-decides the block.
@@ -108,7 +129,10 @@ async function init(): Promise<void> {
   window.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') void refresh();
   });
-  window.addEventListener('popstate', () => filter.rescan());
+  window.addEventListener('popstate', () => {
+    hidePendingPlayer();
+    filter.rescan();
+  });
 }
 
 void init();
