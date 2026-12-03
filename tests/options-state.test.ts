@@ -1,0 +1,123 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  beginSave,
+  commit,
+  discardChanges,
+  finishSave,
+  getDraft,
+  handleExternalChange,
+  isDirty,
+  setDirty,
+} from '../src/options/state';
+import { defaultState } from '../src/shared/defaults';
+import type { BlockerState } from '../src/shared/types';
+
+interface StubElement {
+  hidden: boolean;
+  disabled: boolean;
+  offsetWidth: number;
+  classList: { add: () => void; remove: () => void; toggle: () => void };
+}
+
+const mocks = vi.hoisted(() => {
+  const elements = new Map<string, StubElement>();
+  return {
+    elements,
+    byId: (id: string): StubElement => {
+      const existing = elements.get(id);
+      if (existing) return existing;
+      const element: StubElement = {
+        hidden: false,
+        disabled: false,
+        offsetWidth: 0,
+        classList: { add: vi.fn(), remove: vi.fn(), toggle: vi.fn() },
+      };
+      elements.set(id, element);
+      return element;
+    },
+  };
+});
+
+vi.mock('../src/shared/ui', () => ({ byId: mocks.byId }));
+
+function withVideo(state: BlockerState, id: string): BlockerState {
+  state.rules.videos.push({ id, title: '' });
+  return state;
+}
+
+describe('options draft saving', () => {
+  beforeEach(() => {
+    mocks.elements.clear();
+    commit(defaultState());
+    setDirty(false);
+  });
+
+  it('lets the caller clear the dirty flag when the draft matches the worker write', () => {
+    commit(defaultState());
+    getDraft().rules.videos.push({ id: 'aaaaaaaaaaa', title: '' });
+    setDirty(true);
+    const sent = structuredClone(getDraft());
+
+    beginSave();
+    handleExternalChange(structuredClone(sent));
+
+    expect(finishSave(sent)).toBe(true);
+    expect(getDraft().rules.videos).toHaveLength(1);
+    expect(mocks.elements.get('conflict-warning')?.hidden).toBe(true);
+  });
+
+  it('keeps the draft when it changes during the save', () => {
+    commit(defaultState());
+    getDraft().rules.videos.push({ id: 'aaaaaaaaaaa', title: '' });
+    setDirty(true);
+    const sent = structuredClone(getDraft());
+
+    beginSave();
+    handleExternalChange(structuredClone(sent));
+    getDraft().rules.videos.push({ id: 'bbbbbbbbbbb', title: '' });
+
+    expect(finishSave(sent)).toBe(false);
+    expect(getDraft().rules.videos).toHaveLength(2);
+  });
+
+  it('discards to another tab write when the draft conflicted with it', () => {
+    commit(defaultState());
+    getDraft().rules.videos.push({ id: 'aaaaaaaaaaa', title: 'mine' });
+    setDirty(true);
+
+    handleExternalChange(withVideo(defaultState(), 'zzzzzzzzzzz'));
+    expect(mocks.elements.get('conflict-warning')?.hidden).toBe(false);
+
+    discardChanges();
+
+    expect(getDraft().rules.videos).toEqual([{ id: 'zzzzzzzzzzz', title: '' }]);
+    expect(isDirty()).toBe(false);
+    expect(mocks.elements.get('conflict-warning')?.hidden).toBe(true);
+  });
+
+  it('discards to the saved snapshot when no external write arrived', () => {
+    commit(defaultState());
+    getDraft().rules.videos.push({ id: 'aaaaaaaaaaa', title: '' });
+    setDirty(true);
+
+    discardChanges();
+
+    expect(getDraft().rules.videos).toEqual([]);
+    expect(isDirty()).toBe(false);
+  });
+
+  it('absorbs an onboarding-only write and keeps unsaved edits', () => {
+    commit(defaultState());
+    getDraft().rules.videos.push({ id: 'ccccccccccc', title: '' });
+    setDirty(true);
+    const incoming = defaultState();
+    incoming.settings.onboardingComplete = true;
+
+    handleExternalChange(incoming);
+
+    expect(getDraft().settings.onboardingComplete).toBe(true);
+    expect(getDraft().rules.videos).toHaveLength(1);
+    expect(isDirty()).toBe(true);
+    expect(mocks.elements.get('conflict-warning')?.hidden).toBe(true);
+  });
+});
