@@ -46,7 +46,7 @@ async function init(): Promise<void> {
   const channelCache = createChannelCache();
   const evaluator = createEvaluator({ store, overlay });
   const filter = createFilterEngine({ store, channelCache, evaluate: () => evaluator.schedule() });
-  const menu = createMenuInjector({ store, filter, overlay, channelCache, applyState });
+  const menu = createMenuInjector({ store, filter, overlay, channelCache });
 
   let changeCount = 0;
 

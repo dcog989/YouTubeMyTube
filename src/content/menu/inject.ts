@@ -58,7 +58,6 @@ export function createInjector(deps: {
   overlay: OverlayFeedback;
   owners: OwnerTracker;
   channelCache: ChannelCache;
-  applyState(state: BlockerState): void;
 }): Injector {
   const itemState = new WeakMap<Element, ItemState>();
   const { channelCache } = deps;
@@ -294,16 +293,10 @@ export function createInjector(deps: {
 
   async function applyAction(action: MenuAction, owner: Element | undefined): Promise<void> {
     applyVisibility(action, owner);
-    const persisted = await persistAction(action);
-    if (!persisted) {
-      // The optimistic hide must be reverted when the worker rejected the write.
-      deps.filter.rescan();
-      close();
-      return;
-    }
-    // Route the worker's state through the same path as the storage echo: it
-    // updates the store, applies the area classes and refilters when needed.
-    deps.applyState(persisted);
+    // The storage echo applies the new state to the store, the area classes and
+    // the page. Applying the worker's response here could overwrite a newer
+    // state another tab wrote in between.
+    if (!(await persistAction(action))) deps.filter.rescan();
     close();
   }
 
