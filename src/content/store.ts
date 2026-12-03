@@ -1,5 +1,5 @@
 import { compileRules } from '../shared/rules';
-import type { BlockerState, CompiledRules } from '../shared/types';
+import type { BlockerState, CompiledRules, FilterRules } from '../shared/types';
 
 export interface Snapshot {
   state: BlockerState;
@@ -35,7 +35,7 @@ export interface ApplyDecision {
 // Theme and onboarding changes cannot change what is hidden or where a page redirects.
 export function applyDecision(previous: BlockerState | null, next: BlockerState): ApplyDecision {
   if (!previous) return { rescans: true, refilter: true, rulesEqual: false };
-  const rulesEqual = JSON.stringify(previous.rules) === JSON.stringify(next.rules);
+  const rulesEqual = rulesKey(previous.rules) === rulesKey(next.rules);
   const enabledChanged = previous.settings.enabled !== next.settings.enabled;
   const areasChanged = JSON.stringify(previous.areas) !== JSON.stringify(next.areas);
   return {
@@ -43,4 +43,19 @@ export function applyDecision(previous: BlockerState | null, next: BlockerState)
     refilter: !rulesEqual || enabledChanged,
     rescans: !rulesEqual || enabledChanged || areasChanged,
   };
+}
+
+// Only the fields `compileRules` reads take part in the comparison: a metadata
+// backfill that fills a title or clears `lookupFailed` changes nothing visible,
+// and stringifying the raw rows made every open tab rescan for it. The key is
+// conservative (trimmed values and list order still count), so it can only
+// rescan too often, never too rarely.
+function rulesKey(rules: FilterRules): string {
+  return JSON.stringify({
+    videos: rules.videos.map((video) => video.id),
+    channels: rules.channels.map((channel) => [channel.id, channel.handle, channel.name]),
+    channelFilters: rules.channelFilters,
+    titleFilters: rules.titleFilters,
+    commentFilters: rules.commentFilters,
+  });
 }

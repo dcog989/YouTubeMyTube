@@ -40,6 +40,18 @@ describe('applyDecision', () => {
     });
   });
 
+  it('skips the rescan when only metadata changes', () => {
+    const previous = defaultState();
+    previous.rules.videos.push({ id: 'abcdefghijk', title: '', lookupFailed: true });
+    const next = structuredClone(previous);
+    next.rules.videos = [{ id: 'abcdefghijk', title: 'A title' }];
+    expect(applyDecision(previous, next)).toEqual({
+      rescans: false,
+      refilter: false,
+      rulesEqual: true,
+    });
+  });
+
   it('re-evaluates without refiltering when only an area changes', () => {
     const previous = defaultState();
     const areas = structuredClone(previous);
