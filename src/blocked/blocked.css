@@ -7,6 +7,7 @@
   --border: light-dark(#e0e2e7, #333844);
   --accent: #d10028;
   --accent-text: light-dark(#b70024, #ff7b8a);
+  --accent-hover: light-dark(#b80024, #e6002b);
   --panel: light-dark(#ffffff, #1f2229);
 }
 
@@ -81,6 +82,11 @@ h1 {
   cursor: pointer;
 }
 
+/* The `hidden` attribute loses to `display` in the .btn rule above. */
+.btn[hidden] {
+  display: none;
+}
+
 /* Variants override the hover border, never the base rule. */
 .btn:hover:not(:disabled) {
   border-color: var(--btn-hover-border);
@@ -91,4 +97,9 @@ h1 {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
