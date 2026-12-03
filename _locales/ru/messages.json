@@ -108,6 +108,7 @@
     "message": "Настройки хранятся локально в браузере. Импорт принимает настройки YouTubeMyTube или резервную копию BlockTube — формат определяется автоматически, а записи BlockTube объединяются с вашими существующими фильтрами."
   },
 
+  "areasBlockLabel": { "message": "Блокировать разделы" },
   "areaHomePageTitle": { "message": "Главная страница" },
   "areaHomePageSub": { "message": "Скрывает ленту на главной странице YouTube." },
   "areaTrendingPageTitle": { "message": "Страница «В тренде»" },

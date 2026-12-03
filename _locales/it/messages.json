@@ -110,6 +110,7 @@
     "message": "Le impostazioni sono memorizzate localmente nel browser. L'importazione accetta impostazioni YouTubeMyTube o un backup di BlockTube: il formato viene rilevato automaticamente e le voci di BlockTube vengono unite ai filtri esistenti."
   },
 
+  "areasBlockLabel": { "message": "Blocca sezioni" },
   "areaHomePageTitle": { "message": "Home page" },
   "areaHomePageSub": { "message": "Nasconde il feed della home di YouTube." },
   "areaTrendingPageTitle": { "message": "Pagina Tendenze" },

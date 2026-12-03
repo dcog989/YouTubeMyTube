@@ -104,6 +104,7 @@
     "message": "Ayarlar tarayıcınızda yerel olarak saklanır. İçe aktarma, YouTubeMyTube ayarlarını veya bir BlockTube yedeğini kabul eder — biçim otomatik algılanır ve BlockTube girdileri mevcut filtrelerinizle birleştirilir."
   },
 
+  "areasBlockLabel": { "message": "Bölümleri engelle" },
   "areaHomePageTitle": { "message": "Ana sayfa" },
   "areaHomePageSub": { "message": "YouTube ana akışını gizle." },
   "areaTrendingPageTitle": { "message": "Trendler sayfası" },

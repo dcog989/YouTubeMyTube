@@ -106,6 +106,7 @@
     "message": "Pengaturan disimpan secara lokal di browser Anda. Impor menerima pengaturan YouTubeMyTube atau cadangan BlockTube — formatnya dideteksi secara otomatis, dan entri BlockTube digabungkan ke filter yang sudah ada."
   },
 
+  "areasBlockLabel": { "message": "Blokir bagian" },
   "areaHomePageTitle": { "message": "Halaman beranda" },
   "areaHomePageSub": { "message": "Sembunyikan feed beranda YouTube." },
   "areaTrendingPageTitle": { "message": "Halaman trending" },

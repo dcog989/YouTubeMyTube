@@ -110,6 +110,7 @@
     "message": "Les paramètres sont stockés localement dans votre navigateur. L'import accepte les paramètres YouTubeMyTube ou une sauvegarde BlockTube — le format est détecté automatiquement, et les entrées BlockTube sont fusionnées dans vos filtres existants."
   },
 
+  "areasBlockLabel": { "message": "Bloquer des sections" },
   "areaHomePageTitle": { "message": "Page d'accueil" },
   "areaHomePageSub": { "message": "Masque le fil d'accueil de YouTube." },
   "areaTrendingPageTitle": { "message": "Page Tendances" },

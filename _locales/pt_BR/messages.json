@@ -110,6 +110,7 @@
     "message": "As configurações são armazenadas localmente no navegador. A importação aceita configurações do YouTubeMyTube ou um backup do BlockTube — o formato é detectado automaticamente, e as entradas do BlockTube são mescladas aos seus filtros existentes."
   },
 
+  "areasBlockLabel": { "message": "Bloquear seções" },
   "areaHomePageTitle": { "message": "Página inicial" },
   "areaHomePageSub": { "message": "Oculta o feed da página inicial do YouTube." },
   "areaTrendingPageTitle": { "message": "Página de tendências" },

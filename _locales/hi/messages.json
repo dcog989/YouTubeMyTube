@@ -104,6 +104,7 @@
     "message": "सेटिंग्स आपके ब्राउज़र में स्थानीय रूप से संग्रहीत होती हैं। आयात YouTubeMyTube सेटिंग्स या BlockTube बैकअप स्वीकार करता है — प्रारूप स्वतः पहचाना जाता है, और BlockTube प्रविष्टियाँ आपके मौजूदा फ़िल्टर में मिला दी जाती हैं।"
   },
 
+  "areasBlockLabel": { "message": "अनुभाग ब्लॉक करें" },
   "areaHomePageTitle": { "message": "होम पेज" },
   "areaHomePageSub": { "message": "YouTube होम फ़ीड छिपाएँ।" },
   "areaTrendingPageTitle": { "message": "ट्रेंडिंग पेज" },

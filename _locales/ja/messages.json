@@ -106,6 +106,7 @@
     "message": "設定はブラウザーにローカル保存されます。インポートは YouTubeMyTube 設定または BlockTube バックアップに対応しています。形式は自動的に判別され、BlockTube のエントリは既存のフィルターにマージされます。"
   },
 
+  "areasBlockLabel": { "message": "セクションをブロック" },
   "areaHomePageTitle": { "message": "ホームページ" },
   "areaHomePageSub": { "message": "YouTube のホームフィードを非表示にします。" },
   "areaTrendingPageTitle": { "message": "トレンドページ" },

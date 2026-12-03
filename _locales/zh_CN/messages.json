@@ -104,6 +104,7 @@
     "message": "设置存储在浏览器本地。导入支持 YouTubeMyTube 设置或 BlockTube 备份——格式会自动检测，BlockTube 条目会合并到现有过滤器中。"
   },
 
+  "areasBlockLabel": { "message": "屏蔽区块" },
   "areaHomePageTitle": { "message": "首页" },
   "areaHomePageSub": { "message": "隐藏 YouTube 首页信息流。" },
   "areaTrendingPageTitle": { "message": "热门页面" },

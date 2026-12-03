@@ -106,6 +106,7 @@
     "message": "Note: Import also accepts BlockTube backups. Filters are deduplicated and merged."
   },
 
+  "areasBlockLabel": { "message": "Block areas" },
   "areaHomePageTitle": { "message": "Home page" },
   "areaHomePageSub": { "message": "Hide the YouTube home feed." },
   "areaTrendingPageTitle": { "message": "Trending page" },

@@ -108,6 +108,7 @@
     "message": "Instellingen worden lokaal in je browser opgeslagen. Importeren accepteert YouTubeMyTube-instellingen of een BlockTube-back-up — het formaat wordt automatisch herkend en BlockTube-items worden samengevoegd met je bestaande filters."
   },
 
+  "areasBlockLabel": { "message": "Secties blokkeren" },
   "areaHomePageTitle": { "message": "Startpagina" },
   "areaHomePageSub": { "message": "Verberg de YouTube-startfeed." },
   "areaTrendingPageTitle": { "message": "Trendingpagina" },

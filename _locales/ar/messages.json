@@ -104,6 +104,7 @@
     "message": "تُخزَّن الإعدادات محليًا في متصفحك. يقبل الاستيراد إعدادات YouTubeMyTube أو نسخة احتياطية من BlockTube — يتم اكتشاف التنسيق تلقائيًا، وتُدمج إدخالات BlockTube في فلاترك الحالية."
   },
 
+  "areasBlockLabel": { "message": "حظر الأقسام" },
   "areaHomePageTitle": { "message": "الصفحة الرئيسية" },
   "areaHomePageSub": { "message": "إخفاء موجز الصفحة الرئيسية لـ YouTube." },
   "areaTrendingPageTitle": { "message": "صفحة الرائج" },

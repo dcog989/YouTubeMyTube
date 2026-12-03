@@ -106,6 +106,7 @@
     "message": "설정은 브라우저에 로컬로 저장됩니다. 가져오기는 YouTubeMyTube 설정 또는 BlockTube 백업을 지원하며, 형식이 자동으로 감지되고 BlockTube 항목이 기존 필터에 병합됩니다."
   },
 
+  "areasBlockLabel": { "message": "섹션 차단" },
   "areaHomePageTitle": { "message": "홈페이지" },
   "areaHomePageSub": { "message": "YouTube 홈 피드를 숨깁니다." },
   "areaTrendingPageTitle": { "message": "인기 페이지" },

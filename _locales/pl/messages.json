@@ -106,6 +106,7 @@
     "message": "Ustawienia są przechowywane lokalnie w przeglądarce. Import obsługuje ustawienia YouTubeMyTube lub kopię zapasową BlockTube — format jest wykrywany automatycznie, a wpisy BlockTube są scalane z istniejącymi filtrami."
   },
 
+  "areasBlockLabel": { "message": "Blokuj sekcje" },
   "areaHomePageTitle": { "message": "Strona główna" },
   "areaHomePageSub": { "message": "Ukryj kanał główny YouTube." },
   "areaTrendingPageTitle": { "message": "Strona Na czasie" },
