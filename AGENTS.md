@@ -40,7 +40,7 @@ URL parsing (`url.ts`), pattern utilities (`patterns.ts`), rule matching/area ro
 - `src/shared/mutations.ts` — serializable `Mutation` union and the pure `applyMutation` reducer (single-writer protocol).
 - `src/shared/state.ts` — load/save/ensure the blocker state and `onLocalStorageChanged`; only the service worker writes.
 - `src/shared/backup.ts` — rolling backup of the last non-empty state (`shouldSnapshot`, `shouldSeedBackup`, `readBackup`/`writeBackup`); the worker seeds it on writes and the options page restores it.
-- `src/shared/rules-service.ts` — transactional block/unblock operations (`blockVideo`/`blockChannel`/`unblockReason`) used by the UI surfaces.
+- `src/shared/rules-service.ts` — transactional block/unblock operations (`blockVideo`/`blockChannel`/`unblockReason`) and `applyChannelMeta` for metadata completed after a block, used by the UI surfaces.
 - `src/shared/runtime.ts` — `browser.runtime` wrappers (extension URL, sync request, mutation request, options page).
 - `src/shared/permissions.ts` — `hasYouTubeAccess()`: host access is optional in Firefox MV3, so the options page warns when the extension cannot inject into YouTube.
 - `src/shared/tabs.ts` — `browser.tabs` wrappers (active tab, tab messaging).
@@ -124,6 +124,7 @@ One entry per line. Keywords match case-insensitively as substrings; `/pattern/f
 - Shorts lockups (`ytm-shorts-lockup-view-model`, reel items) expose no channel link, name or ID either, so a blocked channel's shorts in a feed are hidden only after an oEmbed lookup resolves the video's channel; if that lookup is rate-limited or offline the short stays visible until it is opened.
 - BlockTube imports map filter lists and the Trending/Shorts toggles. BlockTube-only features (duration filters, advanced JavaScript blocking, autoplay/mix/movie options, the block message) are not imported and are listed in the import report.
 - On `music.youtube.com` the content script loads, but its in-page filter matches the `ytd-*` / `ytm-*` YouTube DOM. Music's `ytmusic-*` cards are not filtered in place; only direct-navigation redirects (`declarativeNetRequest`) apply.
+- The popup reads the active tab's URL, which the browser only exposes for hosts the extension has access to; a `youtu.be` link shows no block actions. Open the video on `youtube.com` to block it.
 
 ### File System Access
 
