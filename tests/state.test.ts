@@ -12,7 +12,13 @@ import {
   unblockVideo,
 } from '../src/shared/rules-service';
 import { requestMutation } from '../src/shared/runtime';
-import { loadState, readState, saveState, seedState } from '../src/shared/state';
+import {
+  loadState,
+  readState,
+  readStateConfirmed,
+  saveState,
+  seedState,
+} from '../src/shared/state';
 import type { BlockerState } from '../src/shared/types';
 
 function stubStorage(overrides: {
@@ -54,6 +60,32 @@ describe('state', () => {
     const assertion = loadState();
     await vi.runAllTimersAsync();
     await expect(assertion).resolves.toEqual(defaultState());
+  });
+
+  it('confirms an absent read before treating the store as empty', async () => {
+    vi.useFakeTimers();
+    const get = vi
+      .fn()
+      .mockResolvedValueOnce({})
+      .mockResolvedValueOnce({ state: { rules: { videos: [{ id: 'abc' }] } } });
+    stubStorage({ get });
+
+    const assertion = readStateConfirmed();
+    await vi.runAllTimersAsync();
+    const state = await assertion;
+    expect(state?.rules.videos).toEqual([{ id: 'abc', title: '' }]);
+    expect(get).toHaveBeenCalledTimes(2);
+  });
+
+  it('reports a confirmed-absent store as undefined', async () => {
+    vi.useFakeTimers();
+    const get = vi.fn(async () => ({}));
+    stubStorage({ get });
+
+    const assertion = readStateConfirmed();
+    await vi.runAllTimersAsync();
+    await expect(assertion).resolves.toBeUndefined();
+    expect(get).toHaveBeenCalledTimes(2);
   });
 
   it('seeds defaults only when the key is absent', async () => {

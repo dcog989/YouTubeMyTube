@@ -1,13 +1,25 @@
 import { STATE_KEY } from './constants';
 import { defaultState } from './defaults';
 import { normalizeState } from './normalize';
-import { getStored, setStored } from './storage-ext';
+import { delay, getStored, setStored } from './storage-ext';
 import type { BlockerState } from './types';
 
 export async function readState(): Promise<BlockerState | undefined> {
   const stored = await getStored<unknown>(STATE_KEY);
   if (stored === undefined) return undefined;
   return normalizeState(stored);
+}
+
+// Firefox can resolve a read with no value while the storage backend is still
+// starting (bug 1543880, bug 1885297), so an absent key is confirmed before a
+// caller treats the store as new.
+const ABSENT_STATE_CONFIRM_MS = 250;
+
+export async function readStateConfirmed(): Promise<BlockerState | undefined> {
+  const state = await readState();
+  if (state) return state;
+  await delay(ABSENT_STATE_CONFIRM_MS);
+  return readState();
 }
 
 export async function loadState(): Promise<BlockerState> {

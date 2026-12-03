@@ -11,7 +11,7 @@ import { applyDnrRules, buildDnrRules, getDynamicRules, sameRules } from '../sha
 import { applyMutation, isMutation } from '../shared/mutations';
 import { normalizeState, ruleCount } from '../shared/normalize';
 import { onInstalled, onRuntimeMessage, openOptionsPage } from '../shared/runtime';
-import { readState, saveState, seedState } from '../shared/state';
+import { readState, readStateConfirmed, saveState, seedState } from '../shared/state';
 import type { BlockerState } from '../shared/types';
 
 async function doSync(): Promise<void> {
@@ -54,26 +54,13 @@ function queueWrite<T>(task: () => Promise<T>): Promise<T> {
   return run;
 }
 
-// Firefox can resolve a storage read with no value while the backend is still
-// starting (bug 1543880, bug 1885297), so a genuinely empty store is confirmed
-// before it is treated as a fresh install.
-const ABSENT_STATE_CONFIRM_MS = 250;
-
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-// A confirmed-absent state key is a fresh or cleared store (the storage helpers
-// retry thrown reads), so a save must still work: fall back to the backup, then
-// to defaults. Refusing here left the options page unable to save anything.
+// An absent key survives the confirm only on a fresh or cleared store, and a
+// save must still work there: fall back to the backup, then to defaults.
 async function currentState(): Promise<BlockerState> {
-  const state = await readState();
+  const state = await readStateConfirmed();
   if (state) return state;
   const fromBackup = backupState(await readBackup());
   if (fromBackup) return fromBackup;
-  await delay(ABSENT_STATE_CONFIRM_MS);
-  const retried = await readState();
-  if (retried) return retried;
   console.warn('YouTubeMyTube: no stored state; writing this mutation from defaults.');
   return defaultState();
 }
@@ -136,7 +123,7 @@ onInstalled((details) => {
 async function recoverBackup(): Promise<void> {
   // Only a confirmed-absent state is restored: an empty but present state is
   // the user's own doing and must not be silently undone.
-  if (await readState()) return;
+  if (await readStateConfirmed()) return;
   const backup = await readBackup();
   if (!backup || ruleCount(backup.state) === 0) return;
   await saveState(backup.state);

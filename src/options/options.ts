@@ -4,7 +4,7 @@ import { normalizeState } from '../shared/normalize';
 import { hasYouTubeAccess } from '../shared/permissions';
 import { completeOnboarding } from '../shared/rules-service';
 import { requestMutation } from '../shared/runtime';
-import { onLocalStorageChanged, readState } from '../shared/state';
+import { onLocalStorageChanged, readStateConfirmed } from '../shared/state';
 import { applyTheme, isTheme } from '../shared/theme';
 import type { BlockerState } from '../shared/types';
 import { byId } from '../shared/ui';
@@ -195,7 +195,7 @@ async function init(): Promise<void> {
   byId('app-version').textContent = `v${browser.runtime.getManifest().version}`;
   let initial: BlockerState;
   try {
-    initial = (await readState()) ?? defaultState();
+    initial = (await readStateConfirmed()) ?? defaultState();
   } catch (error) {
     // Saving an empty fallback would replace the stored rules; stay read-only.
     console.error('YouTubeMyTube: failed to load saved settings', error);
