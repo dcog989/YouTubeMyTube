@@ -3,6 +3,80 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.23.0 - 2026-12-03
+#### Features
+- (**options**) drop the tester panel subtitle - (694faad) - dcog989
+- (**options**) add a tooltip to the header blocking switch - (ad3b0b2) - dcog989
+- (**options**) add restore and reset tooltips - (025ca84) - dcog989
+- (**options**) title the import/export fieldset - (c365e5e) - dcog989
+- (**options**) make URL and Text tester fieldset titles - (38ca89d) - dcog989
+- (**options**) title the block pages fieldset - (0e277eb) - dcog989
+- (**options**) drop the block pages panel subtitle - (b5fd0c7) - dcog989
+- (**options**) tighten import/export copy and space the data panel notes - (e2e4cc5) - dcog989
+#### Bug Fixes
+- (**background**) serialise startup recovery and install seeding with writes - (52a8d76) - dcog989
+- (**blocked**) announce a failed removal - (b0ea491) - dcog989
+- (**blocked**) hide the inert remove button and define the hover colour - (c3f3f5b) - dcog989
+- (**blocktube**) keep imported filters faithful and localize the skip report - (51ab8be) - dcog989
+- (**blocktube**) de-dupe keyword filters case-insensitively on import - (81796c5) - dcog989
+- (**content**) align the injected menu row in RTL - (b76a193) - dcog989
+- (**content**) make the cover reachable and split the overlay surfaces - (9f2c700) - dcog989
+- (**content**) re-evaluate channel headers and test the page decision - (7b4da55) - dcog989
+- (**content**) resolve the page channel from its own owner block - (d0a57f0) - dcog989
+- (**content**) keep card channel names and recheck Shorts cards - (e21be0d) - dcog989
+- (**content**) cover the carousel element in the Shorts selectors - (d3c0d2e) - dcog989
+- (**content**) keep the player covered before the first decision - (33927d0) - dcog989
+- (**content**) apply menu state changes through applyState - (b6dcd0c) - dcog989
+- (**dnr**) block privacy-enhanced embeds and bound retry teardowns - (7fe2869) - dcog989
+- (**manifest**) require Chrome 123 for light-dark() - (fc826d2) - dcog989
+- (**match**) align comment and direct-navigation matching - (85e0923) - dcog989
+- (**menu**) let the storage echo apply menu writes - (cbe49a7) - dcog989
+- (**menu**) act on the entity behind the open menu - (1a6d3af) - dcog989
+- (**normalize**) dedupe keyword filters the same way imports do - (9a68708) - dcog989
+- (**options**) reject imports the page cannot render - (d66c134) - dcog989
+- (**options**) skip backfill fixes while a save is in flight - (dbf0c6f) - dcog989
+- (**options**) align the tester with the page decision - (588f7f0) - dcog989
+- (**options**) align rule editor text for RTL - (78e7795) - dcog989
+- (**options**) correct the legacy channel add feedback - (6d39eb1) - dcog989
+- (**options**) label the rule editor controls - (1b9fb64) - dcog989
+- (**options**) validate row id edits - (a2e130b) - dcog989
+- (**options**) announce the active panel to assistive tech - (e411fe6) - dcog989
+- (**options**) keep the shell's notices in sync with the draft - (13c300f) - dcog989
+- (**options**) confirm an absent state read before loading the draft - (bc08b7f) - dcog989
+- (**options**) alphabetise the block pages and sections list - (0739170) - dcog989
+- (**patterns**) allow exact repetition inside a repeated group - (0cb42d6) - dcog989
+- (**popup**) complete channel blocks and ignore repeat clicks - (e1c478f) - dcog989
+- (**resolve**) treat a permanent oEmbed miss as final - (3a03002) - dcog989
+- clear the remaining audit findings - (6b05c1c) - dcog989
+#### Performance Improvements
+- (**content**) skip rescans for metadata-only rule changes - (e33a5dc) - dcog989
+#### Documentation
+- (**agents**) document applyChannelMeta and the youtu.be popup limit - (6d3342a) - dcog989
+- point at a regex the guard still accepts - (59b11c1) - dcog989
+#### Tests
+- (**background**) cover worker recovery, write order and rejected rules - (19bba7c) - dcog989
+- (**blocktube**) correct the parsed title list in the dedupe case - (8026050) - dcog989
+- (**menu**) cover the channel-cache failure backoff - (02b242c) - dcog989
+- (**options**) cover the save and discard decisions - (aac8642) - dcog989
+- (**resolve**) cover the oEmbed handle to channel id fallback - (b75ab16) - dcog989
+- (**state**) cover applyChannelMeta - (878b25d) - dcog989
+#### Continuous Integration
+- (**release**) require the tag to match package.json - (c22dc92) - dcog989
+- (**release**) use the committed changelog for release notes - (8280315) - dcog989
+#### Refactoring
+- (**menu**) fold the icon helper into the injector - (8e0edd3) - dcog989
+- (**options**) share the entity panel wiring - (f2d27af) - dcog989
+- (**shared**) remove the unused sync request path - (fbff14d) - dcog989
+- (**shared**) share the record guard and delay helper - (02bfb73) - dcog989
+#### Miscellaneous Chores
+- (**cog**) add the cog.toml header - (27af339) - dcog989
+- (**cog**) adopt the minimal cog.toml format - (dc7b3cf) - dcog989
+- (**content**) remove unused [hidden] button handling - (5f23c6e) - dcog989
+- updates, biome - (c45c8ba) - dcog989
+- updates - (d2f3253) - dcog989
+
+- - -
+
 ## v0.22.0 - 2026-12-02
 #### Features
 - (**mixes**) block auto-generated mix playlists - (7e940f9) - dcog989
