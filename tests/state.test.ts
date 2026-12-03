@@ -3,6 +3,7 @@ import { MUTATE_REQUEST } from '../src/shared/constants';
 import { defaultState } from '../src/shared/defaults';
 import type { Mutation } from '../src/shared/mutations';
 import {
+  applyChannelMeta,
   blockChannel,
   blockVideo,
   completeOnboarding,
@@ -172,6 +173,23 @@ describe('rules-service', () => {
       name: 'unblockReason',
       call: () => unblockReason({ kind: 'video', value: 'abc' }),
       mutation: { kind: 'unblockReason', reason: { kind: 'video', value: 'abc' } },
+    },
+    {
+      name: 'applyChannelMeta',
+      call: () => applyChannelMeta({ id: 'UC1' }, { id: 'UC1', name: 'Chan', handle: 'chan' }),
+      mutation: {
+        kind: 'applyMetadata',
+        fixes: [
+          {
+            kind: 'channel',
+            lookup: { id: 'UC1' },
+            id: 'UC1',
+            name: 'Chan',
+            handle: 'chan',
+            failed: false,
+          },
+        ],
+      },
     },
   ];
 
