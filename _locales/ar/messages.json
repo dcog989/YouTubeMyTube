@@ -9,6 +9,7 @@
 
   "blocking": { "message": "الحظر" },
   "enableBlocking": { "message": "تفعيل الحظر" },
+  "enableBlockingTooltip": { "message": "شغّل الحظر أو أوقفه." },
   "theme": { "message": "المظهر" },
   "themeSystem": { "message": "مظهر النظام" },
   "themeLight": { "message": "المظهر الفاتح" },

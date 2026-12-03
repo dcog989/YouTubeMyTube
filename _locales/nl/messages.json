@@ -9,6 +9,7 @@
 
   "blocking": { "message": "Blokkering" },
   "enableBlocking": { "message": "Blokkering inschakelen" },
+  "enableBlockingTooltip": { "message": "Zet het blokkeren aan of uit." },
   "theme": { "message": "Thema" },
   "themeSystem": { "message": "Systeemthema" },
   "themeLight": { "message": "Licht thema" },

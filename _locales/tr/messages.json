@@ -9,6 +9,7 @@
 
   "blocking": { "message": "Engelleme" },
   "enableBlocking": { "message": "Engellemeyi etkinleştir" },
+  "enableBlockingTooltip": { "message": "Engellemeyi aç veya kapat." },
   "theme": { "message": "Tema" },
   "themeSystem": { "message": "Sistem teması" },
   "themeLight": { "message": "Açık tema" },

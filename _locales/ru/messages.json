@@ -9,6 +9,7 @@
 
   "blocking": { "message": "Блокировка" },
   "enableBlocking": { "message": "Включить блокировку" },
+  "enableBlockingTooltip": { "message": "Включите или выключите блокировку." },
   "theme": { "message": "Тема" },
   "themeSystem": { "message": "Системная тема" },
   "themeLight": { "message": "Светлая тема" },

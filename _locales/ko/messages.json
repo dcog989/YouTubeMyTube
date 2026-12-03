@@ -9,6 +9,7 @@
 
   "blocking": { "message": "차단" },
   "enableBlocking": { "message": "차단 사용" },
+  "enableBlockingTooltip": { "message": "차단을 켜거나 끕니다." },
   "theme": { "message": "테마" },
   "themeSystem": { "message": "시스템 테마" },
   "themeLight": { "message": "라이트 테마" },

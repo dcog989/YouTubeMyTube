@@ -9,6 +9,7 @@
 
   "blocking": { "message": "屏蔽" },
   "enableBlocking": { "message": "启用屏蔽" },
+  "enableBlockingTooltip": { "message": "开启或关闭屏蔽。" },
   "theme": { "message": "主题" },
   "themeSystem": { "message": "系统主题" },
   "themeLight": { "message": "浅色主题" },

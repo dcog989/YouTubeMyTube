@@ -9,6 +9,7 @@
 
   "blocking": { "message": "Pemblokiran" },
   "enableBlocking": { "message": "Aktifkan pemblokiran" },
+  "enableBlockingTooltip": { "message": "Nyalakan atau matikan pemblokiran." },
   "theme": { "message": "Tema" },
   "themeSystem": { "message": "Tema sistem" },
   "themeLight": { "message": "Tema terang" },

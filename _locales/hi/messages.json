@@ -9,6 +9,7 @@
 
   "blocking": { "message": "ब्लॉकिंग" },
   "enableBlocking": { "message": "ब्लॉकिंग चालू करें" },
+  "enableBlockingTooltip": { "message": "ब्लॉकिंग चालू या बंद करें।" },
   "theme": { "message": "थीम" },
   "themeSystem": { "message": "सिस्टम थीम" },
   "themeLight": { "message": "लाइट थीम" },
