@@ -4,7 +4,7 @@
   "version": "__VERSION__",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
-  "minimum_chrome_version": "120",
+  "minimum_chrome_version": "123",
   "permissions": ["storage", "declarativeNetRequest"],
   "host_permissions": [
     "https://www.youtube.com/*",
