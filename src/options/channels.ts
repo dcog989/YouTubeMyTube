@@ -5,7 +5,7 @@ import type { ChannelEntry } from '../shared/types';
 import { byId } from '../shared/ui';
 import { setStatus } from './dom';
 import { createEntityPanel, removeLabelFor } from './entity-table';
-import { channelAddStep } from './lookup';
+import { applyChannelIdEdit, channelAddStep } from './lookup';
 import { createTableSorter, type SortColumns } from './sort';
 import { getDraft, setDirty } from './state';
 
@@ -30,16 +30,7 @@ const panel = createEntityPanel<ChannelEntry>({
   fields: (channel) => [channel.id, channel.name, channel.handle],
   items: () => getDraft().rules.channels,
   idOf: (channel) => channel.id,
-  editId: (channel, value) => {
-    if (channel.id === value) return false;
-    // The name and handle belong to the old id; keeping them would keep
-    // blocking the channel the user is replacing.
-    channel.id = value;
-    channel.name = '';
-    channel.handle = '';
-    delete channel.lookupFailed;
-    return true;
-  },
+  editId: applyChannelIdEdit,
   columns: [
     (channel) => channel.name || (channel.lookupFailed ? t('notFound') : '—'),
     (channel) => (channel.handle ? `@${channel.handle}` : '—'),

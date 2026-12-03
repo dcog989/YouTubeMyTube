@@ -5,7 +5,7 @@ import type { VideoEntry } from '../shared/types';
 import { byId } from '../shared/ui';
 import { setStatus } from './dom';
 import { createEntityPanel, removeLabelFor } from './entity-table';
-import { videoLookupApplies } from './lookup';
+import { applyVideoIdEdit, videoLookupApplies } from './lookup';
 import { createTableSorter, type SortColumns } from './sort';
 import { getDraft, setDirty } from './state';
 
@@ -27,14 +27,7 @@ const panel = createEntityPanel<VideoEntry>({
   fields: (video) => [video.id, video.title],
   items: () => getDraft().rules.videos,
   idOf: (video) => video.id,
-  editId: (video, value) => {
-    if (video.id === value) return false;
-    // The title belongs to the old id.
-    video.id = value;
-    video.title = '';
-    delete video.lookupFailed;
-    return true;
-  },
+  editId: applyVideoIdEdit,
   columns: [(video) => video.title || (video.lookupFailed ? t('notFound') : '—')],
   removeLabel: (video) => removeLabelFor(video.id || video.title),
   remove: (video) => {

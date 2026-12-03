@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { channelAddStep, videoLookupApplies } from '../src/options/lookup';
+import {
+  applyChannelIdEdit,
+  applyVideoIdEdit,
+  channelAddStep,
+  videoLookupApplies,
+} from '../src/options/lookup';
 import { defaultRules } from '../src/shared/defaults';
 
 const before = { id: '', name: '', handle: 'somechannel' };
@@ -48,5 +53,52 @@ describe('videoLookupApplies', () => {
     expect(videoLookupApplies(rules, entry, 'abc')).toBe(true);
     expect(videoLookupApplies(rules, entry, 'different')).toBe(false);
     expect(videoLookupApplies(rules, { id: 'gone', title: '' }, 'gone')).toBe(false);
+  });
+});
+
+const channel = { id: 'UC12345678901234567890', name: 'Name', handle: 'name' };
+
+describe('applyChannelIdEdit', () => {
+  it('ignores a partial id and a foreign URL', () => {
+    expect(applyChannelIdEdit({ ...channel }, 'UC123')).toBe(false);
+    expect(applyChannelIdEdit({ ...channel }, 'https://example.com/@name')).toBe(false);
+    expect(applyChannelIdEdit({ ...channel }, 'https://www.youtube.com/watch?v=abcdefghijk')).toBe(
+      false,
+    );
+  });
+
+  it('keeps the metadata when the value names the same channel', () => {
+    const entry = { ...channel };
+    expect(
+      applyChannelIdEdit(entry, 'https://www.youtube.com/channel/UC12345678901234567890'),
+    ).toBe(false);
+    expect(applyChannelIdEdit(entry, 'https://www.youtube.com/@name')).toBe(false);
+    expect(entry).toEqual(channel);
+  });
+
+  it('replaces the identity and drops the old metadata', () => {
+    const entry = { ...channel, lookupFailed: true };
+    expect(applyChannelIdEdit(entry, 'https://www.youtube.com/@other')).toBe(true);
+    expect(entry).toEqual({ id: '', name: '', handle: 'other' });
+  });
+});
+
+describe('applyVideoIdEdit', () => {
+  it('ignores a partial value', () => {
+    const entry = { id: 'abcdefghijk', title: 'Title' };
+    expect(applyVideoIdEdit(entry, 'abc')).toBe(false);
+    expect(entry.title).toBe('Title');
+  });
+
+  it('takes the id from a URL and drops the old title', () => {
+    const entry = { id: 'abcdefghijk', title: 'Title' };
+    expect(applyVideoIdEdit(entry, 'https://www.youtube.com/shorts/ABCDEFGHIJK')).toBe(true);
+    expect(entry).toEqual({ id: 'ABCDEFGHIJK', title: '' });
+  });
+
+  it('keeps the title when the id is unchanged', () => {
+    const entry = { id: 'abcdefghijk', title: 'Title' };
+    expect(applyVideoIdEdit(entry, 'https://youtu.be/abcdefghijk')).toBe(false);
+    expect(entry.title).toBe('Title');
   });
 });

@@ -1,5 +1,6 @@
-import type { ChannelMeta } from '../shared/resolve';
+import { type ChannelMeta, parseBlockInput } from '../shared/resolve';
 import type { ChannelEntry, FilterRules, VideoEntry } from '../shared/types';
+import { CHANNEL_ID, normalizeHandle, parseYouTubeUrl } from '../shared/url';
 
 export interface ChannelSnapshot {
   id: string;
@@ -27,4 +28,45 @@ export function channelAddStep(
 
 export function videoLookupApplies(rules: FilterRules, entry: VideoEntry, id: string): boolean {
   return rules.videos.includes(entry) && entry.id === id;
+}
+
+interface ChannelIdEdit {
+  id: string;
+  handle: string;
+}
+
+// The row's ID cell is edited one keystroke at a time, so a partial value must
+// not replace the row's identity or wipe its metadata. Only an id or a URL the
+// network layer can match may become the new identity.
+function channelIdEdit(value: string): ChannelIdEdit | null {
+  const trimmed = value.trim();
+  if (CHANNEL_ID.test(trimmed)) return { id: trimmed, handle: '' };
+  const parsed = parseYouTubeUrl(trimmed);
+  if (parsed.channelId) return { id: parsed.channelId, handle: '' };
+  if (parsed.handle) return { id: '', handle: normalizeHandle(parsed.handle) };
+  return null;
+}
+
+// Returns true when the row changed. The caller marks the draft dirty.
+export function applyChannelIdEdit(channel: ChannelEntry, value: string): boolean {
+  const next = channelIdEdit(value);
+  if (!next) return false;
+  const same = next.id ? next.id === channel.id : next.handle === normalizeHandle(channel.handle);
+  if (same) return false;
+  // The name and handle belong to the old identity; keeping them would keep
+  // blocking the channel the user is replacing.
+  channel.id = next.id;
+  channel.handle = next.handle;
+  channel.name = '';
+  delete channel.lookupFailed;
+  return true;
+}
+
+export function applyVideoIdEdit(video: VideoEntry, value: string): boolean {
+  const parsed = parseBlockInput(value, 'video');
+  if (parsed?.kind !== 'video' || parsed.videoId === video.id) return false;
+  video.id = parsed.videoId;
+  video.title = '';
+  delete video.lookupFailed;
+  return true;
 }
