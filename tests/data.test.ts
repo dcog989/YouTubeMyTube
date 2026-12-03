@@ -62,6 +62,21 @@ describe('importSettings', () => {
     expect(mocks.setDraft).not.toHaveBeenCalled();
   });
 
+  it('rejects an import with more entries than the page can render', async () => {
+    const videos = Array.from({ length: 10_001 }, (_, index) => ({
+      id: String(index).padStart(11, '0'),
+      title: '',
+    }));
+    const native = {
+      rules: { channels: [], videos, channelFilters: [], titleFilters: [], commentFilters: [] },
+    };
+
+    await importSettings(fileOf(JSON.stringify(native)));
+
+    expect(mocks.setStatus).toHaveBeenCalledWith('import-status', expect.any(String), false);
+    expect(mocks.setDraft).not.toHaveBeenCalled();
+  });
+
   it('asks before replacing unsaved changes with a native import', async () => {
     mocks.state.dirty = true;
     mocks.confirmAction.mockResolvedValueOnce(false);

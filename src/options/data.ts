@@ -2,6 +2,7 @@ import { type Backup, readBackup } from '../shared/backup';
 import { mergeBlockTubeImport, parseBlockTubeBackup } from '../shared/blocktube';
 import { t } from '../shared/i18n';
 import { normalizeState, ruleCount } from '../shared/normalize';
+import type { BlockerState } from '../shared/types';
 import { byId, h } from '../shared/ui';
 import { backfillMissing } from './backfill';
 import { confirmAction } from './confirm';
@@ -11,6 +12,9 @@ import { getDraft, isDirty, notify, setDirty, setDraft } from './state';
 // A settings export is a few KB; anything this large is the wrong file and
 // would freeze the page while it is parsed.
 const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+// The page renders one row per entry, so even a file under the byte cap can
+// freeze it. Real lists stay in the low thousands; this is a hard ceiling.
+const MAX_IMPORT_ENTRIES = 10_000;
 
 let exportUrl: string | null = null;
 
@@ -87,6 +91,10 @@ function scheduleBackfill(): void {
   });
 }
 
+function exceedsEntryCap(state: BlockerState): boolean {
+  return ruleCount(state) > MAX_IMPORT_ENTRIES;
+}
+
 export async function importSettings(file: File): Promise<void> {
   if (file.size > MAX_IMPORT_BYTES) {
     setStatus('import-status', t('importTooLarge'), false);
@@ -104,6 +112,10 @@ export async function importSettings(file: File): Promise<void> {
   const blocktube = parseBlockTubeBackup(parsed);
   if (blocktube) {
     const { state: merged, added } = mergeBlockTubeImport(getDraft(), blocktube);
+    if (exceedsEntryCap(merged)) {
+      setStatus('import-status', t('importTooLarge'), false);
+      return;
+    }
     merged.settings.onboardingComplete = true;
     setDraft(merged);
     notify();
@@ -118,9 +130,13 @@ export async function importSettings(file: File): Promise<void> {
   }
 
   if (isBlockerState(parsed)) {
+    const imported = normalizeState(parsed);
+    if (exceedsEntryCap(imported)) {
+      setStatus('import-status', t('importTooLarge'), false);
+      return;
+    }
     // A native import replaces the draft; a BlockTube backup merges into it.
     if (isDirty() && !(await confirmAction(t('confirmImport')))) return;
-    const imported = normalizeState(parsed);
     imported.settings.onboardingComplete = true;
     setDraft(imported);
     notify();
