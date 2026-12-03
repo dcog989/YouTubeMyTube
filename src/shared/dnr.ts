@@ -61,9 +61,14 @@ function videoIdPattern(videoId: string): string {
 }
 
 // Embeds inside another site's page are sub-frame requests, which the
-// main-frame redirect never sees; block them at the network layer.
-function embedFilter(videoId: string): string {
-  return `||youtube.com/embed/${urlFilterLiteral(videoId)}^`;
+// main-frame redirect never sees; block them at the network layer. YouTube's
+// privacy-enhanced embeds come from a different domain, so they need their own
+// filter.
+const EMBED_HOSTS = ['youtube.com', 'youtube-nocookie.com'] as const;
+
+function embedFilters(videoId: string): string[] {
+  const id = urlFilterLiteral(videoId);
+  return EMBED_HOSTS.map((host) => `||${host}/embed/${id}^`);
 }
 
 // `urlFilter` gives `*`, `|` and `^` their own meaning; entity fields must only
@@ -135,12 +140,14 @@ function planDnrRules(state: BlockerState): DnrPlanEntry[] {
       caseSensitive: true,
       priority: ENTITY_RULE_PRIORITY,
     });
-    plan.push({
-      urlFilter: embedFilter(value),
-      caseSensitive: true,
-      priority: ENTITY_RULE_PRIORITY,
-      resourceTypes: ['sub_frame'],
-    });
+    for (const urlFilter of embedFilters(value)) {
+      plan.push({
+        urlFilter,
+        caseSensitive: true,
+        priority: ENTITY_RULE_PRIORITY,
+        resourceTypes: ['sub_frame'],
+      });
+    }
   }
 
   for (const { id, handle } of state.rules.channels) {
@@ -234,7 +241,7 @@ function canonicalize(value: unknown): unknown {
   return value;
 }
 
-function ruleKey(rule: DnrRule): string {
+export function ruleKey(rule: DnrRule): string {
   return JSON.stringify(canonicalize(rule));
 }
 
@@ -247,13 +254,30 @@ export function sameRules(existing: DnrRule[], next: DnrRule[]): boolean {
   });
 }
 
-export function getDynamicRules(): Promise<DnrRule[]> {
-  return browser.declarativeNetRequest.getDynamicRules();
+// `updateDynamicRules` is atomic: a single rejected rule aborts the whole
+// batch. Retry in chunks that halve on failure, so good rules install in a few
+// calls instead of one call per rule and the rule set is absent for as short a
+// time as possible. Report the ids that the browser rejected.
+const DNR_RETRY_CHUNK_SIZE = 200;
+
+async function addRuleChunk(rules: DnrRule[], failedRuleIds: number[]): Promise<void> {
+  try {
+    await browser.declarativeNetRequest.updateDynamicRules({ addRules: rules });
+    return;
+  } catch (error) {
+    const first = rules[0];
+    if (rules.length > 1) {
+      const middle = Math.ceil(rules.length / 2);
+      await addRuleChunk(rules.slice(0, middle), failedRuleIds);
+      await addRuleChunk(rules.slice(middle), failedRuleIds);
+      return;
+    }
+    if (!first) return;
+    failedRuleIds.push(first.id);
+    console.error(`YouTubeMyTube: DNR rule ${first.id} was rejected`, error);
+  }
 }
 
-// `updateDynamicRules` is atomic: a single rejected rule aborts the whole
-// batch. Retry rule-by-rule on failure so one bad rule cannot suppress every
-// other block, and report the ids that the browser rejected.
 export async function applyDnrRules(
   removeRuleIds: number[],
   addRules: DnrRule[],
@@ -262,19 +286,14 @@ export async function applyDnrRules(
     await browser.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules });
     return [];
   } catch (error) {
-    console.warn('YouTubeMyTube: atomic DNR update failed; retrying rule-by-rule', error);
+    console.warn('YouTubeMyTube: atomic DNR update failed; retrying in chunks', error);
   }
 
   await browser.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules: [] });
 
   const failedRuleIds: number[] = [];
-  for (const rule of addRules) {
-    try {
-      await browser.declarativeNetRequest.updateDynamicRules({ addRules: [rule] });
-    } catch (error) {
-      failedRuleIds.push(rule.id);
-      console.error(`YouTubeMyTube: DNR rule ${rule.id} was rejected`, error);
-    }
+  for (let index = 0; index < addRules.length; index += DNR_RETRY_CHUNK_SIZE) {
+    await addRuleChunk(addRules.slice(index, index + DNR_RETRY_CHUNK_SIZE), failedRuleIds);
   }
   return failedRuleIds;
 }

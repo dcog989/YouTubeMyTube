@@ -7,19 +7,24 @@ import {
 } from '../shared/backup';
 import { MUTATE_REQUEST } from '../shared/constants';
 import { defaultState } from '../shared/defaults';
-import { applyDnrRules, buildDnrRules, getDynamicRules, sameRules } from '../shared/dnr';
+import { applyDnrRules, buildDnrRules, ruleKey, sameRules } from '../shared/dnr';
 import { applyMutation, isMutation } from '../shared/mutations';
 import { normalizeState, ruleCount } from '../shared/normalize';
 import { onInstalled, onRuntimeMessage, openOptionsPage } from '../shared/runtime';
 import { readState, readStateConfirmed, saveState, seedState } from '../shared/state';
 import type { BlockerState } from '../shared/types';
 
+// Rules this browser rejected stay out of the plan until the worker restarts,
+// so one permanently bad rule cannot force a full teardown on every sync.
+const rejectedRuleKeys = new Set<string>();
+
 async function doSync(): Promise<void> {
   const state = await readState();
   // Abort on a missing key: a transient empty read must not remove every rule.
   if (!state) return;
-  const { rules: addRules, dropped } = buildDnrRules(state);
-  const existing = await getDynamicRules();
+  const { rules: planned, dropped } = buildDnrRules(state);
+  const addRules = planned.filter((rule) => !rejectedRuleKeys.has(ruleKey(rule)));
+  const existing = await browser.declarativeNetRequest.getDynamicRules();
   if (sameRules(existing, addRules)) return;
   if (dropped > 0) {
     console.warn(
@@ -29,6 +34,10 @@ async function doSync(): Promise<void> {
   const removeRuleIds = existing.map((rule) => rule.id);
   const failedRuleIds = await applyDnrRules(removeRuleIds, addRules);
   if (failedRuleIds.length > 0) {
+    const failed = new Set(failedRuleIds);
+    for (const rule of addRules) {
+      if (failed.has(rule.id)) rejectedRuleKeys.add(ruleKey(rule));
+    }
     console.warn(
       `YouTubeMyTube: ${failedRuleIds.length} DNR rule(s) were rejected by the browser and skipped.`,
     );

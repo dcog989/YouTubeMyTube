@@ -55,16 +55,16 @@ describe('buildDnrRules', () => {
     expect(rules).toHaveLength(0);
   });
 
-  it('creates a redirect and a sub-frame block per video, and one rule per channel field', () => {
+  it('creates a redirect and two embed blocks per video, and one rule per channel field', () => {
     const { rules } = buildDnrRules(
       stateWith({
         videos: [video(VIDEO_A)],
         channels: [channel(CHANNEL_A, HANDLE_A)],
       }),
     );
-    expect(rules).toHaveLength(4);
+    expect(rules).toHaveLength(5);
     expect(rules.filter((rule) => rule.action.type === 'redirect')).toHaveLength(3);
-    expect(rules.filter((rule) => rule.action.type === 'block')).toHaveLength(1);
+    expect(rules.filter((rule) => rule.action.type === 'block')).toHaveLength(2);
   });
 
   it('redirects entity rules to the extension blocked page with a reason', () => {
@@ -93,12 +93,17 @@ describe('buildDnrRules', () => {
 
   it('blocks blocked videos embedded in another site as sub-frames', () => {
     const { rules } = buildDnrRules(stateWith({ videos: [video(VIDEO_A)] }));
-    const embed = rules.find((rule) => rule.condition.resourceTypes?.includes('sub_frame'));
-    expect(embed?.condition.urlFilter).toBe(`||youtube.com/embed/${VIDEO_A}^`);
-    expect(embed?.condition.resourceTypes).toEqual(['sub_frame']);
-    expect(embed?.condition.isUrlFilterCaseSensitive).toBe(true);
-    expect(embed?.action).toEqual({ type: 'block' });
-    expect(embed?.priority).toBe(2);
+    const embeds = rules.filter((rule) => rule.condition.resourceTypes?.includes('sub_frame'));
+    expect(embeds.map((rule) => rule.condition.urlFilter)).toEqual([
+      `||youtube.com/embed/${VIDEO_A}^`,
+      `||youtube-nocookie.com/embed/${VIDEO_A}^`,
+    ]);
+    for (const embed of embeds) {
+      expect(embed.condition.resourceTypes).toEqual(['sub_frame']);
+      expect(embed.condition.isUrlFilterCaseSensitive).toBe(true);
+      expect(embed.action).toEqual({ type: 'block' });
+      expect(embed.priority).toBe(2);
+    }
   });
 
   it('uses a domain-anchored urlFilter for channel ids', () => {
@@ -224,12 +229,12 @@ describe('buildDnrRules', () => {
     );
     const { rules, dropped } = buildDnrRules(stateWith({ videos, channels }));
     expect(dropped).toBe(0);
-    expect(rules).toHaveLength(MAX_DNR_REGEX_RULES * 2 + 10);
+    expect(rules).toHaveLength(MAX_DNR_REGEX_RULES * 3 + 10);
     expect(rules.filter((rule) => rule.condition.regexFilter !== undefined)).toHaveLength(
       MAX_DNR_REGEX_RULES,
     );
     expect(rules.filter((rule) => rule.condition.urlFilter !== undefined)).toHaveLength(
-      MAX_DNR_REGEX_RULES + 10,
+      MAX_DNR_REGEX_RULES * 2 + 10,
     );
   });
 
@@ -254,11 +259,13 @@ describe('applyDnrRules', () => {
     vi.unstubAllGlobals();
   });
 
-  it('retries rule-by-rule and reports only the rejected rule', async () => {
+  it('retries in smaller batches and reports only the rejected rule', async () => {
     const { rules } = buildDnrRules(
       stateWith({ videos: [video(VIDEO_A), video(VIDEO_BAD), video(VIDEO_B)] }),
     );
-    const badId = rules[2]?.id;
+    const badRule = rules.find((rule) => rule.condition.regexFilter?.includes(VIDEO_BAD));
+    expect(badRule).toBeDefined();
+    const badId = badRule?.id;
     const applied: number[] = [];
     const update = vi.fn(async (options: { addRules?: Array<{ id: number }> }) => {
       if (options.addRules?.some((rule) => rule.id === badId)) throw new Error('rejected');
@@ -286,7 +293,7 @@ describe('countDnrRules', () => {
       channels: [channel(CHANNEL_A, HANDLE_A)],
       trendingPage: true,
     });
-    expect(countDnrRules(state)).toEqual({ total: 5, regex: 2 });
+    expect(countDnrRules(state)).toEqual({ total: 6, regex: 2 });
   });
 
   it('ignores malformed entries', () => {
