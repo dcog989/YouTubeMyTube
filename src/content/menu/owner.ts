@@ -54,9 +54,9 @@ export function createOwnerTracker(): OwnerTracker {
       if (owner) return owner;
     }
 
-    if (lastTarget?.isConnected) return lastTarget;
-
-    return expandedOwner();
+    // The trigger that is open now is more current than the last card pressed:
+    // that press can belong to another card or to the previous page.
+    return expandedOwner() ?? (lastTarget?.isConnected ? lastTarget : null);
   }
 
   function track(event: MouseEvent, onItem: (element: Element) => void): void {

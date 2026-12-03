@@ -73,6 +73,9 @@ export function createMenuInjector(deps: {
     if (window.top !== window) return;
 
     owners.init();
+    // SPA navigation leaves the previous page's cards connected for a while;
+    // a card pressed there must not own a menu on the new page.
+    window.addEventListener('yt-navigate-finish', () => owners.reset());
     window.addEventListener('click', handleInjectedClick, true);
     window.addEventListener(
       'pointerdown',

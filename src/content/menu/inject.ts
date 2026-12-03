@@ -4,7 +4,7 @@ import { h } from '../../shared/ui';
 import { parseYouTubeUrl } from '../../shared/url';
 import { closestAcrossShadow } from '../dom';
 import { cardEntity, currentContext } from '../entity';
-import { CARD_SELECTOR, COMMENT_SELECTOR } from '../entity-selectors';
+import { ACTIVE_REEL_SELECTOR, CARD_SELECTOR, COMMENT_SELECTOR } from '../entity-selectors';
 import type { FilterEngine } from '../filter';
 import type { OverlayFeedback } from '../overlay';
 import type { Store } from '../store';
@@ -73,8 +73,13 @@ export function createInjector(deps: {
     return actionsFor(entity, state.rules);
   }
 
+  // The active Shorts reel is a card, but its video id exists only in the URL;
+  // a card read would miss it and offer no video action.
   function entityFor(owner: Element): Entity {
-    const entity = owner.matches(CARD_SELECTOR) ? cardEntity(owner) : currentContext();
+    const entity =
+      owner.matches(CARD_SELECTOR) && !owner.matches(ACTIVE_REEL_SELECTOR)
+        ? cardEntity(owner)
+        : currentContext();
     return withCachedChannel(channelCache, entity);
   }
 
@@ -88,8 +93,7 @@ export function createInjector(deps: {
 
   function ownerForItem(item: Element): Element | null {
     const container = parentContainer(item);
-    const resolved = container ? deps.owners.resolve(container) : null;
-    return resolved ?? itemState.get(item)?.owner ?? null;
+    return container ? deps.owners.resolve(container) : null;
   }
 
   function liveActionFor(item: Element): MenuAction | null {
@@ -97,8 +101,10 @@ export function createInjector(deps: {
     if (!stored) return null;
     const state = currentState();
     if (!state) return stored;
+    // A row whose menu no longer resolves an owner belongs to an earlier menu;
+    // acting on the owner stored when it was created would hit the wrong entity.
     const owner = ownerForItem(item);
-    if (!owner) return stored;
+    if (!owner) return null;
     const fresh = actionsFor(entityFor(owner), state.rules);
     const match =
       stored.kind === 'video'
@@ -190,18 +196,34 @@ export function createInjector(deps: {
     });
   }
 
-  function inject(container: MenuContainer): void {
-    if (!currentState()?.settings.enabled) return;
+  function clearInjected(scope: Element): void {
+    for (const existing of scope.querySelectorAll(`[${INJECTED_ATTR}]`)) existing.remove();
+  }
 
+  function inject(container: MenuContainer): void {
     const start = containerStart(container);
     if (!start?.isConnected) return;
-    if (closestAcrossShadow(start, COMMENT_SELECTOR)) return;
-    if (closestAcrossShadow(start, NON_MENU_SELECTOR)) return;
-
-    const owner = deps.owners.resolve(container);
-    if (!owner) return;
 
     const scope = popupOf(container) ?? start;
+
+    // Rows stay in the popup YouTube reuses for every menu. When this menu is
+    // not one we may extend, drop them: a stored row would act on the card it
+    // was created for instead of this menu's entity.
+    if (
+      !currentState()?.settings.enabled ||
+      closestAcrossShadow(start, COMMENT_SELECTOR) ||
+      closestAcrossShadow(start, NON_MENU_SELECTOR)
+    ) {
+      clearInjected(scope);
+      return;
+    }
+
+    const owner = deps.owners.resolve(container);
+    if (!owner) {
+      clearInjected(scope);
+      return;
+    }
+
     const host = menuItemHost(scope, container);
 
     for (const existing of Array.from(scope.querySelectorAll(`[${INJECTED_ATTR}]`))) {
