@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { blockSurface } from '../src/content/evaluate';
+import { blockSurface, decidePage, type PageFacts } from '../src/content/evaluate';
+import { defaultAreas } from '../src/shared/defaults';
 
 describe('blockSurface', () => {
   it('blanks the player on every video page, whatever the reason', () => {
@@ -12,6 +13,132 @@ describe('blockSurface', () => {
   it('keeps the full overlay for channel pages', () => {
     expect(blockSurface('channel')).toBe('channel');
     expect(blockSurface('handle')).toBe('channel');
+  });
+});
+
+describe('decidePage', () => {
+  function facts(overrides: Partial<PageFacts> = {}): PageFacts {
+    return {
+      enabled: true,
+      kind: 'video',
+      path: '/watch',
+      href: 'https://www.youtube.com/watch?v=abcdefghijk',
+      areas: defaultAreas(),
+      videoId: 'abcdefghijk',
+      blocked: null,
+      needsIdentity: false,
+      hasIdentity: true,
+      waitedMs: 0,
+      ...overrides,
+    };
+  }
+
+  it('clears a matched rule while blocking is off', () => {
+    expect(
+      decidePage(facts({ enabled: false, blocked: { kind: 'video', value: 'abcdefghijk' } })),
+    ).toEqual({ action: 'clear', resetIdentity: true });
+  });
+
+  it('redirects an enabled area before the page kind is considered', () => {
+    const areas = { ...defaultAreas(), trendingPage: true };
+    expect(decidePage(facts({ kind: 'other', path: '/feed/trending', areas }))).toEqual({
+      action: 'redirect',
+    });
+  });
+
+  it('redirects a mix playlist page instead of covering a player that is not there', () => {
+    const areas = { ...defaultAreas(), mixPlaylists: true };
+    expect(
+      decidePage(
+        facts({
+          path: '/playlist',
+          href: 'https://www.youtube.com/playlist?list=RDabcdefghijk',
+          areas,
+        }),
+      ),
+    ).toEqual({ action: 'redirect' });
+  });
+
+  it('clears an unsupported page even when a rule matches', () => {
+    expect(
+      decidePage(
+        facts({ kind: 'other', path: '/results', blocked: { kind: 'video', value: 'x' } }),
+      ),
+    ).toEqual({ action: 'clear', resetIdentity: true });
+  });
+
+  it('blanks a video page and takes over a channel page', () => {
+    const video = { kind: 'video', value: 'abcdefghijk' } as const;
+    expect(decidePage(facts({ blocked: video }))).toEqual({ action: 'blank', reason: video });
+
+    const channel = { kind: 'channel', value: 'UCuAXFkgsw1L7xaCfnd5JJOw' } as const;
+    expect(
+      decidePage(
+        facts({
+          kind: 'channel',
+          path: '/channel/UCuAXFkgsw1L7xaCfnd5JJOw',
+          href: 'https://www.youtube.com/channel/UCuAXFkgsw1L7xaCfnd5JJOw',
+          videoId: null,
+          blocked: channel,
+        }),
+      ),
+    ).toEqual({ action: 'channel', reason: channel });
+  });
+
+  it('keeps a matched rule ahead of the mix cover', () => {
+    const areas = { ...defaultAreas(), mixPlaylists: true };
+    const blocked = { kind: 'channel', value: 'UCuAXFkgsw1L7xaCfnd5JJOw' } as const;
+    expect(
+      decidePage(
+        facts({
+          areas,
+          href: 'https://www.youtube.com/watch?v=abcdefghijk&list=RDabcdefghijk',
+          blocked,
+        }),
+      ),
+    ).toEqual({ action: 'blank', reason: blocked });
+  });
+
+  it('offers the standalone video when only the mix is blocked', () => {
+    const areas = { ...defaultAreas(), mixPlaylists: true };
+    expect(
+      decidePage(
+        facts({ areas, href: 'https://www.youtube.com/watch?v=abcdefghijk&list=RDabcdefghijk' }),
+      ),
+    ).toEqual({ action: 'blank', reason: { kind: 'mix', value: 'abcdefghijk' } });
+  });
+
+  it('holds the player only while a video identity is missing and within the wait', () => {
+    const waiting = facts({
+      kind: 'shorts',
+      path: '/shorts/abcdefghijk',
+      needsIdentity: true,
+      hasIdentity: false,
+    });
+    expect(decidePage(waiting)).toEqual({ action: 'pending' });
+    expect(decidePage({ ...waiting, waitedMs: 60_000 })).toEqual({
+      action: 'clear',
+      resetIdentity: false,
+    });
+  });
+
+  it('does not hold a channel page for a missing identity', () => {
+    expect(
+      decidePage(
+        facts({
+          kind: 'channel',
+          path: '/channel/UCuAXFkgsw1L7xaCfnd5JJOw',
+          href: 'https://www.youtube.com/channel/UCuAXFkgsw1L7xaCfnd5JJOw',
+          videoId: null,
+          needsIdentity: true,
+          hasIdentity: false,
+        }),
+      ),
+    ).toEqual({ action: 'clear', resetIdentity: false });
+  });
+
+  it('clears an allowed page without resetting the identity', () => {
+    expect(decidePage(facts())).toEqual({ action: 'clear', resetIdentity: false });
   });
 });
 

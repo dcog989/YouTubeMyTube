@@ -1,9 +1,16 @@
 import { YOUTUBE_HOME } from '../shared/constants';
 import { matchAreaRedirect, matchEntity } from '../shared/match';
-import type { CompiledRules, Entity, ParsedUrl } from '../shared/types';
+import type { Reason } from '../shared/reason';
+import type { AreaFlags, CompiledRules, Entity, ParsedUrl } from '../shared/types';
 import { isMixPlaylistUrl, isMixWatchUrl, parseYouTubeUrl } from '../shared/url';
 import { createCoalescer } from './batch';
-import { currentContext, entityKey, isInOwnerScope, isInPageTitleScope } from './entity';
+import {
+  currentContext,
+  entityKey,
+  isInChannelScope,
+  isInOwnerScope,
+  isInPageTitleScope,
+} from './entity';
 import type { OverlayFeedback } from './overlay';
 import type { Store } from './store';
 
@@ -49,13 +56,65 @@ function hasPageIdentity(entity: Entity): boolean {
   return Boolean(entity.channelId || entity.handle || entity.channelName || entity.title);
 }
 
-function isSupportedPage(parsed: ParsedUrl): boolean {
-  return SUPPORTED_KINDS.has(parsed.kind);
+function isRelevantNode(node: Element): boolean {
+  // Page microdata is the first place the channel appears; the player DOM comes
+  // later, and a channel page names itself only in its header.
+  return (
+    isInOwnerScope(node) ||
+    isInPageTitleScope(node) ||
+    isInChannelScope(node) ||
+    node.matches('[itemprop], title')
+  );
 }
 
-function isRelevantNode(node: Element): boolean {
-  // Page microdata is the first place the channel appears; the player DOM comes later.
-  return isInOwnerScope(node) || isInPageTitleScope(node) || node.matches('[itemprop], title');
+export interface PageFacts {
+  enabled: boolean;
+  kind: ParsedUrl['kind'];
+  path: string;
+  href: string;
+  areas: AreaFlags;
+  videoId: string | null;
+  // The reason `matchEntity` returned, or null when nothing matched.
+  blocked: Reason | null;
+  // Whether the rules need the page's channel or title to decide.
+  needsIdentity: boolean;
+  // Whether the page exposes a channel or title yet.
+  hasIdentity: boolean;
+  // Time since the video the tab shows was first evaluated.
+  waitedMs: number;
+}
+
+export type PageDecision =
+  | { action: 'clear'; resetIdentity: boolean }
+  | { action: 'redirect' }
+  | { action: 'blank'; reason: Reason }
+  | { action: 'channel'; reason: Reason }
+  | { action: 'pending' };
+
+// The order is the contract: an area redirect wins over everything, a matched
+// rule wins over the mix cover, and a missing identity only holds the player
+// while the rules still need it.
+export function decidePage(facts: PageFacts): PageDecision {
+  if (!facts.enabled) return { action: 'clear', resetIdentity: true };
+  if (matchAreaRedirect(facts.path, facts.areas).blocked) return { action: 'redirect' };
+  // The full mix page has no player to cover, so it redirects like an area.
+  if (facts.areas.mixPlaylists && isMixPlaylistUrl(facts.href)) return { action: 'redirect' };
+  if (!SUPPORTED_KINDS.has(facts.kind)) return { action: 'clear', resetIdentity: true };
+  if (facts.blocked) {
+    return blockSurface(facts.kind) === 'blank'
+      ? { action: 'blank', reason: facts.blocked }
+      : { action: 'channel', reason: facts.blocked };
+  }
+  // Block the mix context, not the video: the cover offers the standalone URL.
+  if (facts.areas.mixPlaylists && facts.videoId && isMixWatchUrl(facts.href)) {
+    return { action: 'blank', reason: { kind: 'mix', value: facts.videoId } };
+  }
+  const pending =
+    PENDING_KINDS.has(facts.kind) &&
+    facts.needsIdentity &&
+    !facts.hasIdentity &&
+    facts.waitedMs < IDENTITY_WAIT_MS;
+  return pending ? { action: 'pending' } : { action: 'clear', resetIdentity: false };
 }
 
 export interface Evaluator {
@@ -74,77 +133,53 @@ export function createEvaluator(deps: { store: Store; overlay: OverlayFeedback }
     if (window.top !== window) return;
     const { state, compiled } = snapshot;
 
-    if (!state.settings.enabled) {
-      lastIdentity = null;
-      deps.overlay.clear();
-      return;
-    }
-
-    const path = window.location.pathname;
-    const parsed = parseYouTubeUrl(window.location.href);
-
+    const href = window.location.href;
+    const parsed = parseYouTubeUrl(href);
     // A new video starts a new identity wait; the same video keeps its deadline.
     if ((parsed.videoId ?? null) !== watchedVideoId) {
       watchedVideoId = parsed.videoId ?? null;
       identityWaitStart = performance.now();
     }
 
-    const area = matchAreaRedirect(path, state.areas);
-    if (area.blocked) {
-      window.location.replace(YOUTUBE_HOME);
-      return;
-    }
-
-    // The full mix page has no player to cover, so it redirects like an area.
-    if (state.areas.mixPlaylists && isMixPlaylistUrl(window.location.href)) {
-      window.location.replace(YOUTUBE_HOME);
-      return;
-    }
-
-    if (!isSupportedPage(parsed)) {
-      lastIdentity = null;
-      deps.overlay.clear();
-      return;
-    }
-
     const entity = currentContext();
-    lastIdentity = entityKey(entity);
     const result = matchEntity(entity, compiled);
-    if (result.blocked) {
-      if (blockSurface(parsed.kind) === 'blank') {
-        deps.overlay.clearChannel();
-        deps.overlay.requestBlank(true, result.reason);
+    const decision = decidePage({
+      enabled: state.settings.enabled,
+      kind: parsed.kind,
+      path: window.location.pathname,
+      href,
+      areas: state.areas,
+      videoId: parsed.videoId ?? null,
+      blocked: result.blocked ? result.reason : null,
+      needsIdentity: needsIdentity(compiled),
+      hasIdentity: hasPageIdentity(entity),
+      waitedMs: performance.now() - identityWaitStart,
+    });
+    lastIdentity = decision.action === 'clear' && decision.resetIdentity ? null : entityKey(entity);
+
+    switch (decision.action) {
+      case 'redirect':
+        window.location.replace(YOUTUBE_HOME);
         return;
-      }
-      deps.overlay.requestBlank(false);
-      deps.overlay.showChannel({
-        reason: result.reason,
-        name: entity.channelName,
-        id: entity.channelId ?? (entity.handle ? `@${entity.handle}` : undefined),
-      });
-      return;
+      case 'clear':
+        deps.overlay.clear();
+        return;
+      case 'pending':
+        recheck.schedule();
+        return;
+      case 'blank':
+        deps.overlay.clearChannel();
+        deps.overlay.requestBlank(true, decision.reason);
+        return;
+      case 'channel':
+        deps.overlay.requestBlank(false);
+        deps.overlay.showChannel({
+          reason: decision.reason,
+          name: entity.channelName,
+          id: entity.channelId ?? (entity.handle ? `@${entity.handle}` : undefined),
+        });
+        return;
     }
-
-    // Block the mix context, not the video: the cover offers the standalone URL.
-    if (state.areas.mixPlaylists && isMixWatchUrl(window.location.href) && parsed.videoId) {
-      deps.overlay.clearChannel();
-      deps.overlay.requestBlank(true, { kind: 'mix', value: parsed.videoId });
-      return;
-    }
-
-    // Keep the player hide that content.ts applied before the decision until the
-    // channel/title rules can actually be checked against the page.
-    if (
-      PENDING_KINDS.has(parsed.kind) &&
-      needsIdentity(compiled) &&
-      !hasPageIdentity(entity) &&
-      performance.now() - identityWaitStart < IDENTITY_WAIT_MS
-    ) {
-      recheck.schedule();
-      return;
-    }
-
-    deps.overlay.clear();
   }
 
   const recheck = createCoalescer(() => evaluateBlocking(), { delayMs: HYDRATION_EVALUATE_MS });
@@ -159,7 +194,7 @@ export function createEvaluator(deps: { store: Store; overlay: OverlayFeedback }
       const snapshot = deps.store.getSnapshot();
       if (!snapshot?.state.settings.enabled) return;
       if (window.top !== window) return;
-      if (!isSupportedPage(parseYouTubeUrl(window.location.href))) return;
+      if (!SUPPORTED_KINDS.has(parseYouTubeUrl(window.location.href).kind)) return;
       if (!nodes.some(isRelevantNode)) return;
       if (entityKey(currentContext()) === lastIdentity) return;
       mutationCheck.schedule();
