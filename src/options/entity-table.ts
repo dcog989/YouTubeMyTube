@@ -1,5 +1,7 @@
 import { t } from '../shared/i18n';
 import { byId, h } from '../shared/ui';
+import { updateCounts } from './counts';
+import { isDirty, setDirty } from './state';
 
 export interface EntityTableOptions<T> {
   bodyId: string;
@@ -10,6 +12,25 @@ export interface EntityTableOptions<T> {
   columns: Array<(item: T) => string>;
   removeLabel: (item: T) => string;
   onRemove: (item: T, index: number) => void;
+}
+
+export interface EntityPanelOptions<T> {
+  bodyId: string;
+  addId: string;
+  placeholder: string;
+  fields: (item: T) => string[];
+  items: () => T[];
+  idOf: (item: T) => string;
+  editId: (item: T, value: string) => boolean;
+  columns: Array<(item: T) => string>;
+  removeLabel: (item: T) => string;
+  remove: (item: T) => void;
+  sort: (items: T[]) => T[];
+}
+
+export interface EntityPanel {
+  render(force?: boolean): void;
+  setFilter(value: string): void;
 }
 
 export function removeLabelFor(name: string): string {
@@ -57,4 +78,52 @@ export function renderEntityTable<T>(options: EntityTableOptions<T>): void {
     );
   });
   body.replaceChildren(rows);
+}
+
+// The channels and videos panels differ only in their rows and add flow; the
+// filter, the focused-row guard and the remove/refocus step stay here.
+export function createEntityPanel<T>(panel: EntityPanelOptions<T>): EntityPanel {
+  let filter = '';
+
+  function render(force = false): void {
+    const body = byId(panel.bodyId);
+    // Re-rendering while the user types in a row replaces the input and drops
+    // the caret, so a dirty focused table waits for the next render.
+    if (!force && isDirty() && body.contains(document.activeElement)) {
+      updateCounts();
+      return;
+    }
+    const term = filter;
+    const items = panel
+      .items()
+      .filter(
+        (item) => !term || panel.fields(item).some((field) => field.toLowerCase().includes(term)),
+      );
+    renderEntityTable({
+      bodyId: panel.bodyId,
+      items: panel.sort(items),
+      idOf: panel.idOf,
+      setId: (item, value) => {
+        if (panel.editId(item, value)) setDirty(true);
+      },
+      placeholder: panel.placeholder,
+      columns: panel.columns,
+      removeLabel: panel.removeLabel,
+      onRemove: (item, index) => {
+        panel.remove(item);
+        render(true);
+        setDirty(true);
+        focusRemove(panel.bodyId, index, panel.addId);
+      },
+    });
+    updateCounts();
+  }
+
+  return {
+    render,
+    setFilter(value) {
+      filter = value.trim().toLowerCase();
+      render(true);
+    },
+  };
 }

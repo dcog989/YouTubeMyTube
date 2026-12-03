@@ -3,12 +3,11 @@ import { type ChannelMeta, parseBlockInput, resolveChannelMeta } from '../shared
 import { addChannel as addChannelRule, applyResolvedMeta, findChannel } from '../shared/rules';
 import type { ChannelEntry } from '../shared/types';
 import { byId } from '../shared/ui';
-import { updateCounts } from './counts';
 import { setStatus } from './dom';
-import { focusRemove, removeLabelFor, renderEntityTable } from './entity-table';
+import { createEntityPanel, removeLabelFor } from './entity-table';
 import { channelAddStep } from './lookup';
 import { createTableSorter, type SortColumns } from './sort';
-import { getDraft, isDirty, setDirty } from './state';
+import { getDraft, setDirty } from './state';
 
 function channelValue(channel: ChannelEntry, key: string): string {
   if (key === 'name') return channel.name;
@@ -24,60 +23,46 @@ const CHANNEL_COLUMNS: SortColumns = [
 
 const sorter = createTableSorter<ChannelEntry>('id', CHANNEL_COLUMNS, channelValue);
 
+const panel = createEntityPanel<ChannelEntry>({
+  bodyId: 'channel-rows',
+  addId: 'channel-add',
+  placeholder: 'UC…',
+  fields: (channel) => [channel.id, channel.name, channel.handle],
+  items: () => getDraft().rules.channels,
+  idOf: (channel) => channel.id,
+  editId: (channel, value) => {
+    if (channel.id === value) return false;
+    // The name and handle belong to the old id; keeping them would keep
+    // blocking the channel the user is replacing.
+    channel.id = value;
+    channel.name = '';
+    channel.handle = '';
+    delete channel.lookupFailed;
+    return true;
+  },
+  columns: [
+    (channel) => channel.name || (channel.lookupFailed ? t('notFound') : '—'),
+    (channel) => (channel.handle ? `@${channel.handle}` : '—'),
+  ],
+  removeLabel: (channel) => removeLabelFor(channel.id || channel.name || channel.handle),
+  remove: (channel) => {
+    const channels = getDraft().rules.channels;
+    const draftIndex = channels.indexOf(channel);
+    if (draftIndex !== -1) channels.splice(draftIndex, 1);
+  },
+  sort: sorter.sort,
+});
+
 export function wireChannelSort(onSort: () => void): void {
   sorter.wire('channel-rows', onSort);
 }
 
-let channelFilter = '';
-
-function matchesChannelFilter(channel: ChannelEntry): boolean {
-  if (!channelFilter) return true;
-  return [channel.id, channel.name, channel.handle].some((field) =>
-    field.toLowerCase().includes(channelFilter),
-  );
-}
-
 export function setChannelFilter(value: string): void {
-  channelFilter = value.trim().toLowerCase();
-  renderChannels(true);
+  panel.setFilter(value);
 }
 
 export function renderChannels(force = false): void {
-  const body = byId('channel-rows');
-  if (!force && isDirty() && body.contains(document.activeElement)) {
-    updateCounts();
-    return;
-  }
-  const draft = getDraft();
-  renderEntityTable({
-    bodyId: 'channel-rows',
-    items: sorter.sort(draft.rules.channels.filter(matchesChannelFilter)),
-    idOf: (channel) => channel.id,
-    setId: (channel, value) => {
-      if (channel.id === value) return;
-      // The name and handle belong to the old id; keeping them would keep
-      // blocking the channel the user is replacing.
-      channel.id = value;
-      channel.name = '';
-      channel.handle = '';
-      delete channel.lookupFailed;
-      setDirty(true);
-    },
-    placeholder: 'UC…',
-    columns: [
-      (channel) => channel.name || (channel.lookupFailed ? t('notFound') : '—'),
-      (channel) => (channel.handle ? `@${channel.handle}` : '—'),
-    ],
-    removeLabel: (channel) => removeLabelFor(channel.id || channel.name || channel.handle),
-    onRemove: (channel, index) => {
-      const draftIndex = draft.rules.channels.indexOf(channel);
-      if (draftIndex !== -1) draft.rules.channels.splice(draftIndex, 1);
-      renderChannels(true);
-      setDirty(true);
-      focusRemove('channel-rows', index, 'channel-add');
-    },
-  });
-  updateCounts();
+  panel.render(force);
 }
 
 // Legacy /c/ and /user/ URLs carry no id or handle, so the page has to say

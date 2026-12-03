@@ -3,12 +3,11 @@ import { parseBlockInput, resolveVideoTitle } from '../shared/resolve';
 import { addVideo as addVideoRule } from '../shared/rules';
 import type { VideoEntry } from '../shared/types';
 import { byId } from '../shared/ui';
-import { updateCounts } from './counts';
 import { setStatus } from './dom';
-import { focusRemove, removeLabelFor, renderEntityTable } from './entity-table';
+import { createEntityPanel, removeLabelFor } from './entity-table';
 import { videoLookupApplies } from './lookup';
 import { createTableSorter, type SortColumns } from './sort';
-import { getDraft, isDirty, setDirty } from './state';
+import { getDraft, setDirty } from './state';
 
 function videoValue(video: VideoEntry, key: string): string {
   return key === 'title' ? video.title : video.id;
@@ -21,53 +20,41 @@ const VIDEO_COLUMNS: SortColumns = [
 
 const sorter = createTableSorter<VideoEntry>('id', VIDEO_COLUMNS, videoValue);
 
+const panel = createEntityPanel<VideoEntry>({
+  bodyId: 'video-rows',
+  addId: 'video-add',
+  placeholder: '11-character ID',
+  fields: (video) => [video.id, video.title],
+  items: () => getDraft().rules.videos,
+  idOf: (video) => video.id,
+  editId: (video, value) => {
+    if (video.id === value) return false;
+    // The title belongs to the old id.
+    video.id = value;
+    video.title = '';
+    delete video.lookupFailed;
+    return true;
+  },
+  columns: [(video) => video.title || (video.lookupFailed ? t('notFound') : '—')],
+  removeLabel: (video) => removeLabelFor(video.id || video.title),
+  remove: (video) => {
+    const videos = getDraft().rules.videos;
+    const draftIndex = videos.indexOf(video);
+    if (draftIndex !== -1) videos.splice(draftIndex, 1);
+  },
+  sort: sorter.sort,
+});
+
 export function wireVideoSort(onSort: () => void): void {
   sorter.wire('video-rows', onSort);
 }
 
-let videoFilter = '';
-
-function matchesVideoFilter(video: VideoEntry): boolean {
-  if (!videoFilter) return true;
-  return [video.id, video.title].some((field) => field.toLowerCase().includes(videoFilter));
-}
-
 export function setVideoFilter(value: string): void {
-  videoFilter = value.trim().toLowerCase();
-  renderVideos(true);
+  panel.setFilter(value);
 }
 
 export function renderVideos(force = false): void {
-  const body = byId('video-rows');
-  if (!force && isDirty() && body.contains(document.activeElement)) {
-    updateCounts();
-    return;
-  }
-  const draft = getDraft();
-  renderEntityTable({
-    bodyId: 'video-rows',
-    items: sorter.sort(draft.rules.videos.filter(matchesVideoFilter)),
-    idOf: (video) => video.id,
-    setId: (video, value) => {
-      if (video.id === value) return;
-      // The title belongs to the old id.
-      video.id = value;
-      video.title = '';
-      delete video.lookupFailed;
-      setDirty(true);
-    },
-    placeholder: '11-character ID',
-    columns: [(video) => video.title || (video.lookupFailed ? t('notFound') : '—')],
-    removeLabel: (video) => removeLabelFor(video.id || video.title),
-    onRemove: (video, index) => {
-      const draftIndex = draft.rules.videos.indexOf(video);
-      if (draftIndex !== -1) draft.rules.videos.splice(draftIndex, 1);
-      renderVideos(true);
-      setDirty(true);
-      focusRemove('video-rows', index, 'video-add');
-    },
-  });
-  updateCounts();
+  panel.render(force);
 }
 
 export async function addVideo(): Promise<void> {
