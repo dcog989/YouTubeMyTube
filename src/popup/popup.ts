@@ -1,8 +1,10 @@
 import { CONTEXT_REQUEST } from '../shared/constants';
 import { localizeDocument, t } from '../shared/i18n';
 import { ruleCount } from '../shared/normalize';
-import { findChannel, hasVideoId } from '../shared/rules';
+import { resolveChannelMeta } from '../shared/resolve';
+import { type ChannelLookup, findChannel, hasVideoId } from '../shared/rules';
 import {
+  applyChannelMeta,
   blockChannel,
   blockVideo,
   setEnabled,
@@ -13,7 +15,7 @@ import { openOptionsPage } from '../shared/runtime';
 import { loadState } from '../shared/state';
 import { queryActiveTab, sendTabMessage } from '../shared/tabs';
 import { applyTheme } from '../shared/theme';
-import type { BlockerState, Entity } from '../shared/types';
+import type { BlockerState, ChannelEntry, Entity } from '../shared/types';
 import { byId } from '../shared/ui';
 import { parseYouTubeUrl } from '../shared/url';
 
@@ -26,6 +28,7 @@ interface ActiveContext {
 }
 
 let state: BlockerState;
+let busy = false;
 let activeContext: ActiveContext = {
   videoId: null,
   channelId: null,
@@ -47,12 +50,12 @@ function renderContext(): void {
   const { videoId, channelId, handle, channelName } = activeContext;
   const hasChannel = channelId !== null || handle !== null || channelName !== null;
   context.hidden = !videoId && !hasChannel;
-  videoButton.disabled = videoId === null;
+  videoButton.disabled = busy || videoId === null;
   videoButton.textContent = t(
     videoId !== null && hasVideoId(state.rules, videoId) ? 'menuUnblockVideo' : 'popupBlockVideo',
   );
   const channel = findChannel(state.rules, { id: channelId, handle, name: channelName });
-  channelButton.disabled = !hasChannel;
+  channelButton.disabled = busy || !hasChannel;
   channelButton.textContent = t(channel ? 'menuUnblockChannel' : 'popupBlockChannel');
 }
 
@@ -71,7 +74,9 @@ async function detectActiveTab(): Promise<void> {
   if (parsed.channelId) activeContext.channelId = parsed.channelId;
   if (parsed.handle) activeContext.handle = parsed.handle.toLowerCase();
 
-  if (tab?.id !== undefined && parsed.videoId) {
+  // A channel page answers with its name and the identity the header carries,
+  // so the popup does not have to block from the URL form alone.
+  if (tab?.id !== undefined && parsed.kind !== 'other') {
     const context = await sendTabMessage<Entity>(tab.id, { type: CONTEXT_REQUEST });
     if (context?.channelId && !activeContext.channelId) {
       activeContext.channelId = context.channelId;
@@ -114,16 +119,49 @@ async function applyMutation(mutation: Promise<BlockerState | null>): Promise<vo
   renderContext();
 }
 
+function setBusy(value: boolean): void {
+  busy = value;
+  byId<HTMLInputElement>('enabled').disabled = value;
+  renderContext();
+}
+
+// One write at a time: a second click while the worker is answering would send
+// the same mutation again (a no-op the popup reports as a failed save), or hit
+// the label that already flipped and undo the block.
+async function runMutation(mutation: () => Promise<BlockerState | null>): Promise<void> {
+  if (busy) return;
+  setBusy(true);
+  try {
+    await applyMutation(mutation());
+  } finally {
+    setBusy(false);
+  }
+}
+
+// A channel page exposes only one identity form (its id or its handle). Resolve
+// the other form in the background so one row covers every URL of the channel.
+// The metadata fix matches the row by its original identity, so it cannot re-add
+// a rule the user removed in the meantime.
+function completeChannel(entry: ChannelEntry): void {
+  if (Boolean(entry.id) === Boolean(entry.handle)) return;
+  const lookup: ChannelLookup = { id: entry.id, handle: entry.handle, name: entry.name };
+  void (async () => {
+    const meta = await resolveChannelMeta(entry).catch(() => null);
+    if (!meta || (!meta.id && !meta.name && !meta.handle)) return;
+    await applyChannelMeta(lookup, meta);
+  })();
+}
+
 function registerHandlers(): void {
   byId<HTMLInputElement>('enabled').addEventListener('change', (event) => {
     const enabled = (event.target as HTMLInputElement).checked;
-    void applyMutation(setEnabled(enabled));
+    void runMutation(() => setEnabled(enabled));
   });
 
   byId('block-video').addEventListener('click', () => {
     const { videoId, title } = activeContext;
     if (!videoId) return;
-    void applyMutation(
+    void runMutation(() =>
       hasVideoId(state.rules, videoId)
         ? unblockVideo(videoId)
         : blockVideo({ id: videoId, title: title ?? '' }),
@@ -133,12 +171,18 @@ function registerHandlers(): void {
   byId('block-channel').addEventListener('click', () => {
     const { channelId, handle, channelName } = activeContext;
     if (!channelId && !handle && !channelName) return;
-    const lookup = { id: channelId, handle, name: channelName };
-    void applyMutation(
-      findChannel(state.rules, lookup)
-        ? unblockChannel(lookup)
-        : blockChannel({ id: channelId ?? '', name: channelName ?? '', handle: handle ?? '' }),
-    );
+    const lookup: ChannelLookup = { id: channelId, handle, name: channelName };
+    if (findChannel(state.rules, lookup)) {
+      void runMutation(() => unblockChannel(lookup));
+      return;
+    }
+    const entry: ChannelEntry = {
+      id: channelId ?? '',
+      name: channelName ?? '',
+      handle: handle ?? '',
+    };
+    void runMutation(() => blockChannel(entry));
+    completeChannel(entry);
   });
 
   byId('options').addEventListener('click', () => {
