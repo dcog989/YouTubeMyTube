@@ -78,9 +78,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "areasSub": {
-    "message": "Tüm sayfaları yönlendirin veya içindeki bölümleri gizleyin."
-  },
   "testerSub": { "message": "Kaydetmeden önce bir kuralı URL veya metinle test edin." },
   "urlLabel": { "message": "URL" },
   "testUrlBtn": { "message": "URL'yi test et" },

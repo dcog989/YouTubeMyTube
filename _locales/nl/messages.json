@@ -82,9 +82,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "areasSub": {
-    "message": "Leid hele pagina's om of verberg secties erin."
-  },
   "testerSub": { "message": "Controleer een regel tegen een URL of tekst voordat je opslaat." },
   "urlLabel": { "message": "URL" },
   "testUrlBtn": { "message": "URL testen" },

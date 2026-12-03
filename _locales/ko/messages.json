@@ -80,9 +80,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "areasSub": {
-    "message": "전체 페이지를 리디렉션하거나 페이지 내 섹션을 숨깁니다."
-  },
   "testerSub": { "message": "저장하기 전에 URL 또는 텍스트에 대해 규칙을 확인합니다." },
   "urlLabel": { "message": "URL" },
   "testUrlBtn": { "message": "URL 테스트" },

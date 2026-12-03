@@ -80,9 +80,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "areasSub": {
-    "message": "Alihkan seluruh halaman atau sembunyikan bagian di dalamnya."
-  },
   "testerSub": { "message": "Periksa aturan terhadap URL atau teks sebelum menyimpan." },
   "urlLabel": { "message": "URL" },
   "testUrlBtn": { "message": "Uji URL" },

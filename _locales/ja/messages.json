@@ -80,9 +80,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "areasSub": {
-    "message": "ページ全体をリダイレクトするか、その中のセクションを非表示にします。"
-  },
   "testerSub": { "message": "保存する前に、URL またはテキストに対してルールを確認します。" },
   "urlLabel": { "message": "URL" },
   "testUrlBtn": { "message": "URL をテスト" },

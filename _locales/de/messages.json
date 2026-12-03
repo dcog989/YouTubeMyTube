@@ -82,9 +82,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "areasSub": {
-    "message": "Leite ganze Seiten um oder blende Bereiche darin aus."
-  },
   "testerSub": {
     "message": "Prüfe eine Regel anhand einer URL oder eines Textes, bevor du speicherst."
   },

@@ -80,9 +80,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "areasSub": {
-    "message": "Przekieruj całe strony lub ukryj ich sekcje."
-  },
   "testerSub": { "message": "Sprawdź regułę względem URL lub tekstu przed zapisaniem." },
   "urlLabel": { "message": "URL" },
   "testUrlBtn": { "message": "Testuj URL" },

@@ -78,9 +78,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "areasSub": {
-    "message": "Redirect whole pages or hide sections on them."
-  },
   "testerSub": {
     "message": "Check a rule against a URL or a piece of text before saving."
   },

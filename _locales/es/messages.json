@@ -82,9 +82,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "areasSub": {
-    "message": "Redirige páginas completas u oculta secciones en ellas."
-  },
   "testerSub": {
     "message": "Comprueba una regla con una URL o un texto antes de guardar."
   },

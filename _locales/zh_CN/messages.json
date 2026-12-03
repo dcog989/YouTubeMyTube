@@ -78,9 +78,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "areasSub": {
-    "message": "重定向整个页面或隐藏其中的区块。"
-  },
   "testerSub": { "message": "在保存前对照 URL 或文本检查规则。" },
   "urlLabel": { "message": "URL" },
   "testUrlBtn": { "message": "测试 URL" },

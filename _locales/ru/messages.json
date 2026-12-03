@@ -82,9 +82,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "areasSub": {
-    "message": "Перенаправляйте целые страницы или скрывайте их разделы."
-  },
   "testerSub": { "message": "Проверьте правило по URL или тексту перед сохранением." },
   "urlLabel": { "message": "URL" },
   "testUrlBtn": { "message": "Проверить URL" },

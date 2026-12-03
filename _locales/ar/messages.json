@@ -78,9 +78,6 @@
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
-  "areasSub": {
-    "message": "أعد توجيه الصفحات كاملة أو أخفِ أقسامًا منها."
-  },
   "testerSub": { "message": "تحقق من قاعدة مقابل عنوان URL أو نص قبل الحفظ." },
   "urlLabel": { "message": "URL" },
   "testUrlBtn": { "message": "اختبار URL" },
