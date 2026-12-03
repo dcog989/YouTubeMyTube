@@ -98,6 +98,8 @@
   "exportBtn": { "message": "エクスポート" },
   "importTooltip": { "message": "フィルターと設定をインポート。" },
   "exportTooltip": { "message": "フィルターと設定をエクスポート。" },
+  "restoreBackupTooltip": { "message": "現在のフィルターを最後の自動バックアップに置き換えます。" },
+  "resetTooltip": { "message": "すべてのフィルターを消去し、既定の設定に戻します。" },
   "restoreBackupBtn": { "message": "バックアップを復元" },
   "backupInfo": { "message": "バックアップ: $1 · フィルター$2件" },
   "backupNone": { "message": "自動バックアップはまだありません。" },

@@ -102,6 +102,12 @@
   "exportBtn": { "message": "Esporta" },
   "importTooltip": { "message": "Importa filtri e impostazioni." },
   "exportTooltip": { "message": "Esporta filtri e impostazioni." },
+  "restoreBackupTooltip": {
+    "message": "Sostituisci i filtri attuali con l'ultimo backup automatico."
+  },
+  "resetTooltip": {
+    "message": "Cancella tutti i filtri e ripristina le impostazioni predefinite."
+  },
   "restoreBackupBtn": { "message": "Ripristina backup" },
   "backupInfo": { "message": "Backup: $1 · $2 filtri" },
   "backupNone": { "message": "Nessun backup automatico per ora." },

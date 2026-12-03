@@ -96,6 +96,8 @@
   "exportBtn": { "message": "تصدير" },
   "importTooltip": { "message": "استيراد عوامل التصفية والإعدادات." },
   "exportTooltip": { "message": "تصدير عوامل التصفية والإعدادات." },
+  "restoreBackupTooltip": { "message": "استبدل الفلاتر الحالية بآخر نسخة احتياطية تلقائية." },
+  "resetTooltip": { "message": "امسح كل الفلاتر واستعد الإعدادات الافتراضية." },
   "restoreBackupBtn": { "message": "استعادة النسخة الاحتياطية" },
   "backupInfo": { "message": "النسخة الاحتياطية: $1 · $2 من عوامل التصفية" },
   "backupNone": { "message": "لا توجد نسخة احتياطية تلقائية بعد." },

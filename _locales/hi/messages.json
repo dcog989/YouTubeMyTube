@@ -96,6 +96,8 @@
   "exportBtn": { "message": "निर्यात" },
   "importTooltip": { "message": "फ़िल्टर और सेटिंग्स आयात करें।" },
   "exportTooltip": { "message": "फ़िल्टर और सेटिंग्स निर्यात करें।" },
+  "restoreBackupTooltip": { "message": "मौजूदा फ़िल्टर को अंतिम स्वचालित बैकअप से बदलें।" },
+  "resetTooltip": { "message": "सभी फ़िल्टर हटाएँ और डिफ़ॉल्ट सेटिंग्स बहाल करें।" },
   "restoreBackupBtn": { "message": "बैकअप पुनर्स्थापित करें" },
   "backupInfo": { "message": "बैकअप: $1 · $2 फ़िल्टर" },
   "backupNone": { "message": "अभी तक कोई स्वचालित बैकअप नहीं।" },

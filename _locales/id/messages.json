@@ -98,6 +98,8 @@
   "exportBtn": { "message": "Ekspor" },
   "importTooltip": { "message": "Impor filter dan pengaturan." },
   "exportTooltip": { "message": "Ekspor filter dan pengaturan." },
+  "restoreBackupTooltip": { "message": "Ganti filter saat ini dengan cadangan otomatis terakhir." },
+  "resetTooltip": { "message": "Hapus semua filter dan pulihkan pengaturan bawaan." },
   "restoreBackupBtn": { "message": "Pulihkan cadangan" },
   "backupInfo": { "message": "Cadangan: $1 · $2 filter" },
   "backupNone": { "message": "Belum ada cadangan otomatis." },

@@ -100,6 +100,10 @@
   "exportBtn": { "message": "Exporteren" },
   "importTooltip": { "message": "Filters en instellingen importeren." },
   "exportTooltip": { "message": "Filters en instellingen exporteren." },
+  "restoreBackupTooltip": {
+    "message": "Vervang de huidige filters door de laatste automatische back-up."
+  },
+  "resetTooltip": { "message": "Wis alle filters en herstel de standaardinstellingen." },
   "restoreBackupBtn": { "message": "Back-up herstellen" },
   "backupInfo": { "message": "Back-up: $1 · $2 filters" },
   "backupNone": { "message": "Nog geen automatische back-up." },

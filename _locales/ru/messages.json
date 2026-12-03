@@ -100,6 +100,10 @@
   "exportBtn": { "message": "Экспорт" },
   "importTooltip": { "message": "Импорт фильтров и настроек." },
   "exportTooltip": { "message": "Экспорт фильтров и настроек." },
+  "restoreBackupTooltip": {
+    "message": "Замените текущие фильтры последней автоматической резервной копией."
+  },
+  "resetTooltip": { "message": "Удалите все фильтры и восстановите настройки по умолчанию." },
   "restoreBackupBtn": { "message": "Восстановить резервную копию" },
   "backupInfo": { "message": "Резервная копия: $1 · фильтров: $2" },
   "backupNone": { "message": "Автоматической резервной копии пока нет." },

@@ -102,6 +102,12 @@
   "exportBtn": { "message": "Exportar" },
   "importTooltip": { "message": "Importar filtros y ajustes." },
   "exportTooltip": { "message": "Exportar filtros y ajustes." },
+  "restoreBackupTooltip": {
+    "message": "Reemplaza los filtros actuales por la última copia de seguridad automática."
+  },
+  "resetTooltip": {
+    "message": "Borra todos los filtros y restaura la configuración predeterminada."
+  },
   "restoreBackupBtn": { "message": "Restaurar copia de seguridad" },
   "backupInfo": { "message": "Copia de seguridad: $1 · $2 filtros" },
   "backupNone": { "message": "Aún no hay copia de seguridad automática." },

@@ -422,10 +422,24 @@
               >
                 Export
               </button>
-              <button type="button" id="restore-backup" class="btn" data-i18n="restoreBackupBtn">
+              <button
+                type="button"
+                id="restore-backup"
+                class="btn"
+                title="Replace the current filters with the last automatic backup."
+                data-i18n="restoreBackupBtn"
+                data-i18n-attr="title:restoreBackupTooltip"
+              >
                 Restore backup
               </button>
-              <button type="button" id="reset" class="btn btn-danger" data-i18n="resetBtn">
+              <button
+                type="button"
+                id="reset"
+                class="btn btn-danger"
+                title="Clear all filters and restore default settings."
+                data-i18n="resetBtn"
+                data-i18n-attr="title:resetTooltip"
+              >
                 Reset all
               </button>
               <input id="import-file" type="file" accept="application/json" hidden>

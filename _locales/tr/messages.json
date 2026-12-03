@@ -96,6 +96,8 @@
   "exportBtn": { "message": "Dışa aktar" },
   "importTooltip": { "message": "Filtreleri ve ayarları içe aktar." },
   "exportTooltip": { "message": "Filtreleri ve ayarları dışa aktar." },
+  "restoreBackupTooltip": { "message": "Mevcut filtreleri son otomatik yedekle değiştir." },
+  "resetTooltip": { "message": "Tüm filtreleri temizle ve varsayılan ayarları geri yükle." },
   "restoreBackupBtn": { "message": "Yedeği geri yükle" },
   "backupInfo": { "message": "Yedek: $1 · $2 filtre" },
   "backupNone": { "message": "Henüz otomatik yedek yok." },
