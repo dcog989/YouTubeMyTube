@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
   resolveVideoTitle: vi.fn(),
   requestMutation: vi.fn(),
   dirty: { value: false },
+  saving: { value: false },
 }));
 
 vi.mock('../src/shared/resolve', () => ({
@@ -19,13 +20,14 @@ vi.mock('../src/shared/runtime', () => ({ requestMutation: mocks.requestMutation
 
 vi.mock('../src/options/state', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../src/options/state')>();
-  return { ...actual, isDirty: () => mocks.dirty.value };
+  return { ...actual, isDirty: () => mocks.dirty.value, isSaving: () => mocks.saving.value };
 });
 
 describe('backfillMissing', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.dirty.value = false;
+    mocks.saving.value = false;
     setDraft(defaultState());
   });
 
@@ -76,6 +78,20 @@ describe('backfillMissing', () => {
     await backfillMissing();
 
     expect(getDraft().rules.videos[0]?.title).toBe('Found Title');
+    expect(mocks.requestMutation).not.toHaveBeenCalled();
+  });
+
+  it('leaves metadata unsaved while a save is in flight', async () => {
+    const state = defaultState();
+    state.rules.videos.push({ id: 'aaaaaaaaaaa', title: '' });
+    setDraft(state);
+    mocks.dirty.value = true;
+    mocks.saving.value = true;
+    mocks.resolveVideoTitle.mockResolvedValue('Found Title');
+
+    await backfillMissing();
+
+    expect(getDraft().rules.videos[0]?.title).toBe('');
     expect(mocks.requestMutation).not.toHaveBeenCalled();
   });
 

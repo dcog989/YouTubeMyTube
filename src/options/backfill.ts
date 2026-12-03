@@ -4,7 +4,7 @@ import { isChannelComplete } from '../shared/rules';
 import { requestMutation } from '../shared/runtime';
 import { delay } from '../shared/storage-ext';
 import type { ChannelEntry, VideoEntry } from '../shared/types';
-import { commit, getDraft, getRevision, isDirty, notify } from './state';
+import { commit, getDraft, getRevision, isDirty, isSaving, notify } from './state';
 
 const MAX_BACKFILL_LOOKUPS = 100;
 const BACKFILL_LOOKUP_DELAY = 100;
@@ -43,6 +43,9 @@ function needsChannelBackfill(channel: ChannelEntry): boolean {
 // is stored when they run; they can never replace a block made meanwhile. With
 // unsaved edits in this page they stay in the draft, and Save persists them.
 async function persistFixes(fixes: MetadataFix[]): Promise<boolean> {
+  // A save in flight snapshotted the draft before these fixes; applying them
+  // now would leave the finished save marked dirty. The next run retries.
+  if (isSaving()) return false;
   const mutation: Mutation = { kind: 'applyMetadata', fixes };
   if (isDirty()) {
     const changed = applyMutation(getDraft(), mutation) !== null;

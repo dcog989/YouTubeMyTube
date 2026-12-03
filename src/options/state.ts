@@ -28,6 +28,10 @@ export function isDirty(): boolean {
   return dirty;
 }
 
+export function isSaving(): boolean {
+  return saving;
+}
+
 export function getRevision(): number {
   return revision;
 }
