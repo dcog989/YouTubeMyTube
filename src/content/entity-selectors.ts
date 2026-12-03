@@ -120,6 +120,8 @@ export const CHANNEL_HEADER_SELECTORS = [
   '#channel-header-container',
 ];
 
+export const CHANNEL_HEADER_SCOPE_SELECTOR = CHANNEL_HEADER_SELECTORS.join(',');
+
 const METADATA_TEXT_SELECTORS = [
   '.yt-content-metadata-view-model__metadata-text',
   '.ytContentMetadataViewModelMetadataText',

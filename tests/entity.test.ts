@@ -266,11 +266,48 @@ describe('currentContext', () => {
     });
 
     // The /channel/ URL names the id; the header link supplies the handle so a
-    // handle-only rule can block this page too.
+    // handle-only rule can block this page too. A header that links the other
+    // form is still the page's own, so its name matches a name-only entry.
     expect(currentContext()).toEqual({
       channelId: 'UCuAXFkgsw1L7xaCfnd5JJOw',
+      channelName: 'Rick Astley',
       handle: 'RickAstleyYT',
     });
+  });
+
+  it('rejects a header that links a different channel in the same form', () => {
+    const link = stub({ attributes: { href: '/@SomebodyElse' } });
+    const header = Object.assign(new FakeElement(), {
+      querySelectorAll: (selector: string) =>
+        selector === '#avatar-link[href]' ? [link] : ([] as Element[]),
+    });
+    const name = Object.assign(stub({ text: 'Rick Astley' }), {
+      closest: () => header,
+    });
+    vi.stubGlobal('document', stub({ selectors: { 'ytd-channel-name #text': name } }));
+    vi.stubGlobal('window', {
+      location: { href: 'https://www.youtube.com/@RickAstleyYT' },
+    });
+
+    expect(currentContext()).toEqual({ handle: 'RickAstleyYT' });
+  });
+
+  it('does not take a sidebar channel for the page channel', () => {
+    vi.stubGlobal(
+      'document',
+      stub({
+        selectors: {
+          'ytd-watch-flexy': stub(),
+          'a[href^="/@"]': anchor('/@RelatedChannel'),
+        },
+      }),
+    );
+    vi.stubGlobal('window', {
+      location: { href: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' },
+    });
+
+    // No owner block yet: the sidebar link must not become this page's channel.
+    expect(currentContext()).toEqual({ videoId: 'dQw4w9WgXcQ' });
   });
 });
 

@@ -3,7 +3,7 @@ import { normalizeHandle, parseYouTubeUrl } from '../shared/url';
 import { closestAcrossShadow, forEachShadowRoot, shadowRootsWithin } from './dom';
 import {
   ACTIVE_REEL_SELECTOR,
-  CHANNEL_HEADER_SELECTORS,
+  CHANNEL_HEADER_SCOPE_SELECTOR,
   CHANNEL_LINK_SELECTORS,
   CHANNEL_PAGE_NAME_SELECTORS,
   END_SCREEN_AUTHOR_SELECTOR,
@@ -221,12 +221,30 @@ function ownerElementIn(scope: ParentNode): Element | null {
   return null;
 }
 
-function videoScope(videoId: string, kind: ParsedUrl['kind']): ParentNode | null {
-  if (kind === 'shorts') return document.querySelector(ACTIVE_REEL_SELECTOR);
+interface VideoScope {
+  root: ParentNode;
+  // `owned` means the root holds only the video on screen, so it may stand in
+  // for a missing owner block.
+  owned: boolean;
+}
+
+function videoScope(videoId: string, kind: ParsedUrl['kind']): VideoScope | null {
+  if (kind === 'shorts') {
+    const reel = document.querySelector(ACTIVE_REEL_SELECTOR);
+    return reel ? { root: reel, owned: true } : null;
+  }
   const watch = document.querySelector('ytd-watch-flexy');
   const attribute = watch?.getAttribute('video-id');
-  if (!watch || !attribute) return document;
-  return attribute === videoId ? watch : null;
+  if (!watch || !attribute) return { root: document, owned: false };
+  return attribute === videoId ? { root: watch, owned: false } : null;
+}
+
+// The watch element and the document also hold the sidebar and stale SPA
+// content, so their first channel link (a related channel, the previous video's
+// owner) must not become this page's channel. Only an exact root may be used
+// when the page has no owner block yet.
+function ownerFor(scope: VideoScope): ParentNode | null {
+  return ownerElementIn(scope.root) ?? (scope.owned ? scope.root : null);
 }
 
 function channelNameIn(scope: ParentNode): string {
@@ -237,27 +255,37 @@ function channelNameIn(scope: ParentNode): string {
   return '';
 }
 
-function channelHeaderMatches(scope: ParentNode, page: ParsedUrl): boolean {
+// Some pages link the channel only in the other URL form (a /channel/UC… page
+// usually links /@handle), so a form mismatch alone is no evidence of another
+// channel. Only a comparable link that names a different channel rejects the
+// header; with nothing comparable the name comes from the page's own header.
+function channelHeaderConflicts(scope: ParentNode, page: ParsedUrl): boolean {
   const id = page.channelId ?? '';
   const handle = page.handle ? normalizeHandle(page.handle) : '';
+  let comparable = false;
   for (const selector of CHANNEL_LINK_SELECTORS) {
     for (const link of scope.querySelectorAll(selector)) {
       const parsed = parseYouTubeUrl(link.getAttribute('href') ?? '');
-      if (id && parsed.channelId === id) return true;
-      if (handle && parsed.handle && normalizeHandle(parsed.handle) === handle) return true;
+      if (id && parsed.channelId) {
+        comparable = true;
+        if (parsed.channelId === id) return false;
+      }
+      if (handle && parsed.handle) {
+        comparable = true;
+        if (normalizeHandle(parsed.handle) === handle) return false;
+      }
     }
   }
-  return false;
+  return comparable;
 }
 
 function channelNameForPage(page: ParsedUrl): string {
   if (!page.channelId && !page.handle) return '';
-  const headerSelector = CHANNEL_HEADER_SELECTORS.join(',');
   for (const selector of CHANNEL_PAGE_NAME_SELECTORS) {
     const element = document.querySelector(selector);
     if (!element) continue;
-    const header = element.closest(headerSelector);
-    if (header && !channelHeaderMatches(header, page)) continue;
+    const header = element.closest(CHANNEL_HEADER_SCOPE_SELECTOR);
+    if (header && channelHeaderConflicts(header, page)) continue;
     const name = textOf(element);
     if (name) return name;
   }
@@ -269,10 +297,9 @@ function channelNameForPage(page: ParsedUrl): string {
 // channel the other way, and DNR only covers the URL form the rule carries.
 function channelIdentityForPage(page: ParsedUrl): ParsedUrl | null {
   if (!page.channelId && !page.handle) return null;
-  const headerSelector = CHANNEL_HEADER_SELECTORS.join(',');
   for (const selector of CHANNEL_PAGE_NAME_SELECTORS) {
     const element = document.querySelector(selector);
-    const header = element?.closest(headerSelector);
+    const header = element?.closest(CHANNEL_HEADER_SCOPE_SELECTOR);
     if (header) return channelLinkIn(header);
   }
   return null;
@@ -286,6 +313,12 @@ export function isInPageTitleScope(node: Element): boolean {
   return Boolean(closestAcrossShadow(node, PAGE_TITLE_SCOPE_SELECTOR));
 }
 
+// A channel page takes its identity from the header, which is in neither the
+// owner nor the page-title scope.
+export function isInChannelScope(node: Element): boolean {
+  return Boolean(closestAcrossShadow(node, CHANNEL_HEADER_SCOPE_SELECTOR));
+}
+
 export function currentContext(): Entity {
   const entity: Entity = {};
   const page = parseYouTubeUrl(window.location.href);
@@ -295,11 +328,13 @@ export function currentContext(): Entity {
     applyPageMetadata(entity);
     const scope = videoScope(entity.videoId, page.kind);
     if (!scope) return entity;
-    const owner = ownerElementIn(scope) ?? scope;
-    const link = channelLinkIn(owner);
-    if (link) applyParsed(entity, link);
-    const name = channelNameIn(owner);
-    if (name) entity.channelName = name;
+    const owner = ownerFor(scope);
+    if (owner) {
+      const link = channelLinkIn(owner);
+      if (link) applyParsed(entity, link);
+      const name = channelNameIn(owner);
+      if (name) entity.channelName = name;
+    }
     const title = firstText(document, PAGE_TITLE_SELECTORS);
     if (title) entity.title = title;
     return entity;
