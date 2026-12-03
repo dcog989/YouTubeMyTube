@@ -9,8 +9,10 @@ const areaInputs = new Map<AreaKey, HTMLInputElement>();
 
 export function buildAreas(): void {
   const host = byId('areas');
-  for (const { key } of AREA_DEFINITIONS) {
-    const { title, sub } = AREA_COPY[key];
+  const rows = AREA_DEFINITIONS.map(({ key }) => ({ key, ...AREA_COPY[key] })).sort((a, b) =>
+    a.title.localeCompare(b.title),
+  );
+  for (const { key, title, sub } of rows) {
     const input = h('input', { type: 'checkbox', id: `area-${key}` });
     input.addEventListener('change', () => {
       getDraft().areas[key] = input.checked;
