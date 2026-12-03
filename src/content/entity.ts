@@ -41,6 +41,9 @@ export function entityKey(entity: Entity): string {
     entity.title,
     entity.commentAuthor,
     entity.commentContent,
+    // The channel lookup only runs for Shorts cards, so a card whose link
+    // changes to a Shorts link must not keep its old key.
+    entity.isShorts ? '1' : '',
   ]
     .filter((part): part is string => Boolean(part))
     .join('\u0000');
@@ -141,10 +144,12 @@ function hasChannelIdentity(entity: Entity): boolean {
   return Boolean(entity.channelId || entity.handle);
 }
 
+// The avatar link carries the identity but no text and can precede the link
+// that names the channel, so stop only once both are known.
 function applyAnchors(entity: Entity, anchors: ArrayLike<HTMLAnchorElement>): void {
   for (const anchor of Array.from(anchors)) {
     applyAnchor(entity, anchor);
-    if (hasChannelIdentity(entity)) return;
+    if (hasChannelIdentity(entity) && entity.channelName) return;
   }
 }
 
@@ -153,7 +158,7 @@ function applyShadowAnchors(entity: Entity, roots: ShadowRoot[]): void {
     root.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((anchor) => {
       applyAnchor(entity, anchor);
     });
-    if (hasChannelIdentity(entity)) return;
+    if (hasChannelIdentity(entity) && entity.channelName) return;
   }
 }
 
@@ -168,7 +173,7 @@ export function cardEntity(card: Element): Entity {
 
   applyAnchors(entity, card.querySelectorAll<HTMLAnchorElement>('a[href]'));
 
-  if (!hasChannelIdentity(entity)) applyShadowAnchors(entity, cardRoots());
+  if (!hasChannelIdentity(entity) || !entity.channelName) applyShadowAnchors(entity, cardRoots());
 
   entity.title = titleOf(card, cardRoots);
   const still = hasChannelIdentity(entity) ? null : endScreenChannel(card);

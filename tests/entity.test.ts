@@ -71,6 +71,27 @@ describe('cardEntity', () => {
     });
   });
 
+  it('keeps scanning past the textless avatar link for the channel name', () => {
+    const card = stub({
+      selectors: {
+        'a[href]': [
+          anchor('/watch?v=abcdefghijk'),
+          anchor('/@RickAstley'),
+          anchor('/channel/UCuAXFkgsw1L7xaCfnd5JJOw', 'Rick Astley'),
+        ],
+        'a[title]': stub({ attributes: { title: 'A video' } }),
+      },
+    });
+
+    expect(cardEntity(card)).toEqual({
+      videoId: 'abcdefghijk',
+      handle: 'RickAstley',
+      channelId: 'UCuAXFkgsw1L7xaCfnd5JJOw',
+      channelName: 'Rick Astley',
+      title: 'A video',
+    });
+  });
+
   it('marks a Shorts card so the channel lookup can run', () => {
     const card = stub({
       selectors: {
@@ -278,5 +299,9 @@ describe('entityKey', () => {
     expect(entityKey({ channelId: 'ab', handle: 'c' })).not.toBe(
       entityKey({ channelId: 'a', handle: 'bc' }),
     );
+  });
+
+  it('changes when a card turns into a Shorts card', () => {
+    expect(entityKey({ videoId: 'abc', isShorts: true })).not.toBe(entityKey({ videoId: 'abc' }));
   });
 });
