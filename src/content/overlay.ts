@@ -409,7 +409,7 @@ function createChannelOverlay(options: {
     currentKey = key;
     setInert();
     const action =
-      root.querySelector<HTMLButtonElement>('.ytb-block-remove:not([hidden])') ??
+      root.querySelector<HTMLButtonElement>('.ytb-block-remove') ??
       root.querySelector<HTMLButtonElement>('.ytb-block-home');
     action?.focus();
   }

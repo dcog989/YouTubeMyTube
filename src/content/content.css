@@ -169,11 +169,6 @@ html[dark] .ytb-block-overlay {
   cursor: pointer;
 }
 
-/* The author display above beats the browser's [hidden] rule. */
-.ytb-block-btn[hidden] {
-  display: none;
-}
-
 .ytb-block-btn-primary {
   border-color: transparent;
   background-color: #2e7d32;
@@ -253,7 +248,6 @@ html.ytb-hide-mixes a[data-is-list="true"] {
 }
 
 html.ytb-hide-comments #comments,
-html.ytb-hide-comments ytd-comments#comments,
 html.ytb-hide-comments ytd-item-section-renderer#comments-section,
 html.ytb-hide-comments ytm-comments {
   display: none !important;
