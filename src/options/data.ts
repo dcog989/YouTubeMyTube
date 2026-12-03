@@ -110,7 +110,7 @@ export async function importSettings(file: File): Promise<void> {
     setDirty(true);
     const filters = t(added === 1 ? 'importFilterOne' : 'importFilterMany', String(added));
     const skipped = blocktube.skipped.length
-      ? ` ${t('importSkipped', blocktube.skipped.join(', '))}`
+      ? ` ${t('importSkipped', blocktube.skipped.map((key) => t(key)).join(', '))}`
       : '';
     setStatus('import-status', `${t('importBlockTube', filters)}${skipped}`, true);
     scheduleBackfill();

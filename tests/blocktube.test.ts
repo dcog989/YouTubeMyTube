@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { mergeBlockTubeImport, parseBlockTubeBackup } from '../src/shared/blocktube';
 import { defaultState } from '../src/shared/defaults';
+import { parsePattern } from '../src/shared/patterns';
+
+// The imported filters are compiled exactly as the content script compiles them.
+function blocks(entry: string, text: string): boolean {
+  return parsePattern(entry)?.test(text) ?? false;
+}
 
 const VIDEO_A = 'vid00000001';
 const VIDEO_B = 'vid00000002';
@@ -42,10 +48,29 @@ describe('parseBlockTubeBackup', () => {
     expect(result.videoIds).toEqual([VIDEO_A, VIDEO_B]);
     expect(result.channelIds).toEqual([CHANNEL]);
     expect(result.channelRefs).toEqual([]);
-    expect(result.channelNameFilters).toEqual(['drama']);
-    expect(result.titleFilters).toEqual(['spoiler']);
-    expect(result.commentFilters).toEqual(['free crypto']);
     expect(result.skipped).toEqual([]);
+  });
+
+  it('keeps keywords blocking whole words only, as BlockTube did', () => {
+    const result = parseBlockTubeBackup(backup());
+    expect(result).not.toBeNull();
+    if (!result) return;
+    const [channel] = result.channelNameFilters;
+    const [title] = result.titleFilters;
+    const [comment] = result.commentFilters;
+    expect(blocks(channel ?? '', 'Drama Alert')).toBe(true);
+    expect(blocks(channel ?? '', 'Melodrama')).toBe(false);
+    expect(blocks(title ?? '', 'Spoiler inside')).toBe(true);
+    expect(blocks(title ?? '', 'Spoilers everywhere')).toBe(false);
+    expect(blocks(comment ?? '', 'this free crypto is a scam')).toBe(true);
+    expect(blocks(comment ?? '', 'freecryptos')).toBe(false);
+  });
+
+  it('passes regex entries through unchanged', () => {
+    const result = parseBlockTubeBackup(backup({ title: ['/spoil(er)/i'] }));
+    expect(result).not.toBeNull();
+    if (!result) return;
+    expect(result.titleFilters).toEqual(['/spoil(er)/i']);
   });
 
   it('splits handles, labels and trailing handles into channel rows', () => {
@@ -58,7 +83,17 @@ describe('parseBlockTubeBackup', () => {
       { name: '', handle: 'somehandle' },
       { name: '7NEWS Australia', handle: '7news' },
     ]);
-    expect(result.channelNameFilters).toEqual(['drama', '@']);
+    expect(result.channelNameFilters).toHaveLength(2);
+    expect(result.channelNameFilters.some((entry) => blocks(entry, 'drama'))).toBe(true);
+  });
+
+  it('keeps a trailing @word that is not a valid handle in the name filter', () => {
+    const result = parseBlockTubeBackup(backup({ channelName: ['@a', 'Foo @a'] }));
+    expect(result).not.toBeNull();
+    if (!result) return;
+    expect(result.channelRefs).toEqual([]);
+    expect(result.channelNameFilters).toHaveLength(2);
+    expect(result.channelNameFilters.some((entry) => blocks(entry, 'Foo @a'))).toBe(true);
   });
 
   it('drops comment, blank and non-string entries', () => {
@@ -68,7 +103,7 @@ describe('parseBlockTubeBackup', () => {
     expect(result).not.toBeNull();
     if (!result) return;
     expect(result.videoIds).toEqual([VIDEO_A]);
-    expect(result.skipped).toContain('invalid video IDs');
+    expect(result.skipped).toContain('importSkipVideoIds');
   });
 
   it('drops ids that cannot match a video or channel', () => {
@@ -80,7 +115,7 @@ describe('parseBlockTubeBackup', () => {
     expect(result.videoIds).toEqual([]);
     expect(result.channelIds).toEqual([]);
     expect(result.skipped).toEqual(
-      expect.arrayContaining(['invalid video IDs', 'invalid channel IDs']),
+      expect.arrayContaining(['importSkipVideoIds', 'importSkipChannelIds']),
     );
   });
 
@@ -94,7 +129,7 @@ describe('parseBlockTubeBackup', () => {
     expect(result.areas.shortsPage).toBe(true);
     expect(result.areas.shortsShelf).toBe(true);
     expect(result.areas.mixPlaylists).toBe(true);
-    expect(result.skipped).toContain('block message');
+    expect(result.skipped).toContain('importSkipBlockMessage');
   });
 
   it('reports unsupported fields instead of failing', () => {
@@ -111,10 +146,10 @@ describe('parseBlockTubeBackup', () => {
     if (!result) return;
     expect(result.skipped).toEqual(
       expect.arrayContaining([
-        'advanced JavaScript blocking',
-        'video length filters',
-        'autoplay blocking',
-        'watched-percentage hiding',
+        'importSkipJavascript',
+        'importSkipLength',
+        'importSkipAutoplay',
+        'importSkipPercentWatched',
       ]),
     );
   });
@@ -123,7 +158,7 @@ describe('parseBlockTubeBackup', () => {
     const result = parseBlockTubeBackup({ ...backup(), uiPass: 'secret' });
     expect(result).not.toBeNull();
     if (!result) return;
-    expect(result.skipped).toContain('options password');
+    expect(result.skipped).toContain('importSkipPassword');
   });
 
   it('rejects files that are not BlockTube backups', () => {
@@ -146,9 +181,9 @@ describe('mergeBlockTubeImport', () => {
     expect(added).toBe(5);
     expect(merged.rules.videos.map((video) => video.id)).toEqual([VIDEO_A, VIDEO_B]);
     expect(merged.rules.channels).toEqual([{ id: CHANNEL, name: '', handle: '' }]);
-    expect(merged.rules.channelFilters).toEqual(['drama']);
-    expect(merged.rules.titleFilters).toEqual(['spoiler']);
-    expect(merged.rules.commentFilters).toEqual(['free crypto']);
+    expect(merged.rules.channelFilters).toEqual(parsed.channelNameFilters);
+    expect(merged.rules.titleFilters).toEqual(parsed.titleFilters);
+    expect(merged.rules.commentFilters).toEqual(parsed.commentFilters);
     expect(state.rules.videos).toEqual([{ id: VIDEO_A, title: '' }]);
   });
 
@@ -166,10 +201,15 @@ describe('mergeBlockTubeImport', () => {
     );
     if (!parsed) throw new Error('expected parse success');
 
-    expect(parsed.titleFilters).toEqual(['spoiler', '/spoil(er)/i', '/Spoiler/']);
+    expect(parsed.titleFilters).toHaveLength(3);
+    expect(parsed.titleFilters).toContain('/spoil(er)/i');
+    expect(parsed.titleFilters).toContain('/Spoiler/');
+
     const { state: merged, added } = mergeBlockTubeImport(state, parsed);
-    expect(merged.rules.titleFilters).toEqual(['Spoiler', '/spoil(er)/i', '/Spoiler/']);
-    expect(added).toBe(1);
+    // The imported whole-word filter is not the same rule as the existing
+    // substring one, so it adds; the repeated regex does not.
+    expect(added).toBe(2);
+    expect(merged.rules.titleFilters).toHaveLength(4);
   });
 
   it('adds channel handles and names as channel rows', () => {
@@ -186,7 +226,7 @@ describe('mergeBlockTubeImport', () => {
       { id: '', name: '', handle: 'somehandle' },
       { id: '', name: '7NEWS Australia', handle: '7news' },
     ]);
-    expect(merged.rules.channelFilters).toEqual(['drama']);
+    expect(merged.rules.channelFilters).toEqual(parsed.channelNameFilters);
   });
 
   it('enables imported areas without disabling existing ones', () => {
@@ -205,6 +245,6 @@ describe('mergeBlockTubeImport', () => {
     const parsed = parseBlockTubeBackup(backup({}, { block_message: 'Go away' }));
     expect(parsed).not.toBeNull();
     if (!parsed) return;
-    expect(parsed.skipped).toContain('block message');
+    expect(parsed.skipped).toContain('importSkipBlockMessage');
   });
 });

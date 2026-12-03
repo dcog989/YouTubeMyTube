@@ -13,11 +13,15 @@ export function countActiveEntries(entries: string[]): number {
 
 const REGEX_ENTRY = /^\/(.*)\/([a-z]*)$/i;
 
+export function isRegexEntry(value: string): boolean {
+  return REGEX_ENTRY.test(value.trim());
+}
+
 // Keyword entries match case-insensitively, regex entries do not: `Drama` and
 // `drama` are one filter, `/Drama/` and `/drama/` are two.
 export function patternKey(value: string): string {
   const trimmed = value.trim();
-  return REGEX_ENTRY.test(trimmed) ? trimmed : trimmed.toLowerCase();
+  return isRegexEntry(trimmed) ? trimmed : trimmed.toLowerCase();
 }
 
 function compareEntries(a: string, b: string): number {

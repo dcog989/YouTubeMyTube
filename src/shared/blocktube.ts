@@ -1,7 +1,8 @@
-import { isActiveEntry, patternKey } from './patterns';
+import type { MessageKey } from './i18n';
+import { escapeRegExp, isActiveEntry, isRegexEntry, patternKey } from './patterns';
 import { mergeChannelEntries } from './rules';
 import type { AreaFlags, AreaKey, BlockerState, ChannelEntry } from './types';
-import { CHANNEL_ID, normalizeHandle, splitChannelLabel, VIDEO_ID } from './url';
+import { CHANNEL_ID, HANDLE, normalizeHandle, splitChannelLabel, VIDEO_ID } from './url';
 
 export type ImportedChannelRef = { name: string; handle: string };
 
@@ -9,15 +10,24 @@ const DEFAULT_JAVASCRIPT_MARKER = 'Custom conditions did not match, do not block
 
 const FILTER_LIST_KEYS = ['videoId', 'channelId', 'channelName', 'title', 'comment'] as const;
 
-const UNSUPPORTED_OPTIONS: ReadonlyArray<readonly [string, string]> = [
-  ['autoplay', 'autoplay blocking'],
-  ['movies', 'movie blocking'],
-  ['suggestions_only', 'suggestions-only mode'],
-  ['disable_db_normalize', 'title normalization'],
-  ['disable_on_history', 'history-based hiding'],
-  ['disable_you_there', '“You there?” dialog removal'],
-  ['block_feedback', 'block feedback'],
+const UNSUPPORTED_OPTIONS: ReadonlyArray<readonly [string, MessageKey]> = [
+  ['autoplay', 'importSkipAutoplay'],
+  ['movies', 'importSkipMovies'],
+  ['suggestions_only', 'importSkipSuggestionsOnly'],
+  ['disable_db_normalize', 'importSkipAudioNormalization'],
+  ['disable_on_history', 'importSkipHistory'],
+  ['disable_you_there', 'importSkipYouThere'],
+  ['block_feedback', 'importSkipBlockFeedback'],
 ];
+
+// BlockTube matches a plain keyword only as a whole word, while the app matches
+// keywords anywhere in the text. Converting an imported keyword to a
+// whole-word expression keeps the filters behaving as they did there; regex
+// entries already mean the same in both tools.
+function keywordPattern(entry: string): string {
+  if (isRegexEntry(entry)) return entry;
+  return `/(?<![\\p{L}\\p{N}])${escapeRegExp(entry)}(?![\\p{L}\\p{N}])/iu`;
+}
 
 export interface BlockTubeImport {
   videoIds: string[];
@@ -27,7 +37,7 @@ export interface BlockTubeImport {
   titleFilters: string[];
   commentFilters: string[];
   areas: Partial<AreaFlags>;
-  skipped: string[];
+  skipped: MessageKey[];
 }
 
 export interface BlockTubeMergeResult {
@@ -70,11 +80,12 @@ function sanitizeList(
 }
 
 function isHandleEntry(entry: string): boolean {
-  return entry.startsWith('@') && entry.length > 1;
+  return entry.startsWith('@') && HANDLE.test(normalizeHandle(entry));
 }
 
 // BlockTube matches channel names as text, so bare names stay pattern filters.
-// A label carrying a handle keeps both halves on one channel row.
+// A label carrying a handle keeps both halves on one channel row; a trailing
+// `@word` that is not a valid handle stays part of the name.
 function splitChannelEntries(entries: string[]): {
   refs: ImportedChannelRef[];
   filters: string[];
@@ -87,8 +98,8 @@ function splitChannelEntries(entries: string[]): {
       continue;
     }
     const { name, handle } = splitChannelLabel(entry);
-    if (handle) refs.push({ name, handle });
-    else filters.push(name);
+    if (handle && HANDLE.test(handle)) refs.push({ name, handle });
+    else filters.push(handle ? entry : name);
   }
   return { refs, filters };
 }
@@ -139,13 +150,13 @@ export function parseBlockTubeBackup(value: unknown): BlockTubeImport | null {
   const channelIds = sanitizeList(filterData.channelId, CHANNEL_ID);
   const channelNames = sanitizeList(filterData.channelName, undefined, patternKey);
 
-  const skipped = new Set<string>();
-  if (videoIds.rejected > 0) skipped.add('invalid video IDs');
-  if (channelIds.rejected > 0) skipped.add('invalid channel IDs');
+  const skipped = new Set<MessageKey>();
+  if (videoIds.rejected > 0) skipped.add('importSkipVideoIds');
+  if (channelIds.rejected > 0) skipped.add('importSkipChannelIds');
   if (hasAdvancedJavaScript(filterData.javascript) || optionData.enable_javascript === true) {
-    skipped.add('advanced JavaScript blocking');
+    skipped.add('importSkipJavascript');
   }
-  if (hasVideoLengthFilter(filterData.vidLength)) skipped.add('video length filters');
+  if (hasVideoLengthFilter(filterData.vidLength)) skipped.add('importSkipLength');
   for (const [key, label] of UNSUPPORTED_OPTIONS) {
     if (optionData[key] === true) skipped.add(label);
   }
@@ -153,13 +164,13 @@ export function parseBlockTubeBackup(value: unknown): BlockTubeImport | null {
     typeof optionData.percent_watched_hide === 'number' &&
     Number.isFinite(optionData.percent_watched_hide)
   ) {
-    skipped.add('watched-percentage hiding');
+    skipped.add('importSkipPercentWatched');
   }
   if (typeof record.uiPass === 'string' && record.uiPass !== '') {
-    skipped.add('options password');
+    skipped.add('importSkipPassword');
   }
   if (typeof optionData.block_message === 'string' && optionData.block_message.trim().length > 0) {
-    skipped.add('block message');
+    skipped.add('importSkipBlockMessage');
   }
 
   const { refs: channelRefs, filters: channelNameFilters } = splitChannelEntries(
@@ -170,9 +181,11 @@ export function parseBlockTubeBackup(value: unknown): BlockTubeImport | null {
     videoIds: videoIds.entries,
     channelIds: channelIds.entries,
     channelRefs,
-    channelNameFilters,
-    titleFilters: sanitizeList(filterData.title, undefined, patternKey).entries,
-    commentFilters: sanitizeList(filterData.comment, undefined, patternKey).entries,
+    channelNameFilters: channelNameFilters.map(keywordPattern),
+    titleFilters: sanitizeList(filterData.title, undefined, patternKey).entries.map(keywordPattern),
+    commentFilters: sanitizeList(filterData.comment, undefined, patternKey).entries.map(
+      keywordPattern,
+    ),
     areas,
     skipped: [...skipped],
   };
