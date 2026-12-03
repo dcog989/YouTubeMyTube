@@ -1,0 +1,178 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { MUTATE_REQUEST } from '../src/shared/constants';
+import { defaultState } from '../src/shared/defaults';
+import type { BlockerState } from '../src/shared/types';
+
+const VIDEO_A = 'aaaaaaaaaaa';
+const VIDEO_B = 'bbbbbbbbbbb';
+const VIDEO_C = 'ccccccccccc';
+
+interface Rule {
+  id: number;
+  [key: string]: unknown;
+}
+
+type MessageListener = (
+  message: unknown,
+  sender: unknown,
+  sendResponse: (response?: unknown) => void,
+) => unknown;
+
+interface MockBrowser {
+  dynamicRules: Rule[];
+  stateWrites: string[][];
+  updates: Array<{ removeRuleIds?: number[]; addRules?: Rule[] }>;
+  listeners: MessageListener[];
+  set: ReturnType<typeof vi.fn>;
+  updateDynamicRules: ReturnType<typeof vi.fn>;
+}
+
+function installBrowser(options: {
+  state?: BlockerState;
+  backup?: { state: BlockerState; savedAt: number };
+  reject?: (rule: Rule) => boolean;
+}): MockBrowser {
+  const store: Record<string, unknown> = {};
+  if (options.state) store.state = options.state;
+  if (options.backup) store.backup = options.backup;
+
+  const dynamicRules: Rule[] = [];
+  const stateWrites: string[][] = [];
+  const updates: MockBrowser['updates'] = [];
+  const listeners: MessageListener[] = [];
+
+  const get = vi.fn(async (key: string) => (key in store ? { [key]: store[key] } : {}));
+  const set = vi.fn(async (values: Record<string, unknown>) => {
+    stateWrites.push(Object.keys(values));
+    Object.assign(store, values);
+  });
+  const getDynamicRules = vi.fn(async () => dynamicRules.map((rule) => ({ ...rule })));
+  const updateDynamicRules = vi.fn(
+    async (update: { removeRuleIds?: number[]; addRules?: Rule[] }) => {
+      const { removeRuleIds = [], addRules = [] } = update;
+      updates.push(update);
+      // Match the real API: validate the whole batch before changing anything.
+      if (addRules.some((rule) => options.reject?.(rule) === true)) {
+        throw new Error('rule rejected');
+      }
+      for (const id of removeRuleIds) {
+        const index = dynamicRules.findIndex((rule) => rule.id === id);
+        if (index !== -1) dynamicRules.splice(index, 1);
+      }
+      dynamicRules.push(...addRules);
+    },
+  );
+
+  vi.stubGlobal('browser', {
+    storage: { local: { get, set } },
+    declarativeNetRequest: { getDynamicRules, updateDynamicRules },
+    runtime: {
+      id: 'test-extension',
+      onMessage: { addListener: (listener: MessageListener) => listeners.push(listener) },
+      onInstalled: { addListener: vi.fn() },
+      openOptionsPage: vi.fn(),
+    },
+  });
+
+  return { dynamicRules, stateWrites, updates, listeners, set, updateDynamicRules };
+}
+
+function stateWith(ids: string[]): BlockerState {
+  const state = defaultState();
+  state.rules.videos = ids.map((id) => ({ id, title: '' }));
+  return state;
+}
+
+function waitFor(check: () => void): Promise<void> {
+  return vi.waitFor(check, { timeout: 2000, interval: 20 });
+}
+
+async function startWorker(): Promise<void> {
+  await import('../src/background/service-worker');
+}
+
+async function sendMutation(mock: MockBrowser, mutation: unknown): Promise<unknown> {
+  const listener = mock.listeners[0];
+  if (!listener) throw new Error('worker did not register a message listener');
+  return new Promise((resolve) => {
+    listener({ type: MUTATE_REQUEST, mutation }, { id: 'test-extension' }, resolve);
+  });
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.resetModules();
+});
+
+describe('service worker', () => {
+  it('keeps the stored state and skips backup recovery when the key is present', async () => {
+    const mock = installBrowser({
+      state: stateWith([VIDEO_A]),
+      backup: { state: stateWith([VIDEO_B]), savedAt: 1 },
+    });
+
+    await startWorker();
+    await waitFor(() => expect(mock.updateDynamicRules).toHaveBeenCalled());
+
+    expect(mock.set).not.toHaveBeenCalled();
+    expect(JSON.stringify(mock.dynamicRules)).toContain(VIDEO_A);
+    expect(JSON.stringify(mock.dynamicRules)).not.toContain(VIDEO_B);
+  });
+
+  it('restores a confirmed-absent state from the backup before syncing', async () => {
+    const mock = installBrowser({ backup: { state: stateWith([VIDEO_A]), savedAt: 1 } });
+
+    await startWorker();
+    await waitFor(() => {
+      expect(mock.stateWrites).toEqual([['state']]);
+      expect(JSON.stringify(mock.dynamicRules)).toContain(VIDEO_A);
+    });
+  });
+
+  it('writes the backup before the state and installs the mutation rules', async () => {
+    const mock = installBrowser({ state: stateWith([VIDEO_A]) });
+
+    await startWorker();
+    await waitFor(() => expect(mock.updateDynamicRules).toHaveBeenCalled());
+    const saved = await sendMutation(mock, {
+      kind: 'blockVideo',
+      entry: { id: VIDEO_B, title: '' },
+    });
+
+    expect(mock.stateWrites).toEqual([['backup'], ['state']]);
+    expect(saved).toMatchObject({ rules: { videos: [{ id: VIDEO_A }, { id: VIDEO_B }] } });
+    expect(JSON.stringify(mock.dynamicRules)).toContain(VIDEO_B);
+  });
+
+  it('removes every rule when blocking is disabled', async () => {
+    const state = stateWith([]);
+    state.settings.enabled = false;
+    const mock = installBrowser({ state });
+    mock.dynamicRules.push({
+      id: 1,
+      priority: 2,
+      action: { type: 'block' },
+      condition: { urlFilter: '||youtube.com/embed/x^', resourceTypes: ['sub_frame'] },
+    });
+
+    await startWorker();
+    await waitFor(() => expect(mock.dynamicRules).toHaveLength(0));
+  });
+
+  it('does not reinstall a rule the browser rejected on the next sync', async () => {
+    const mock = installBrowser({
+      state: stateWith([VIDEO_A]),
+      reject: (rule) => JSON.stringify(rule).includes(VIDEO_A),
+    });
+
+    await startWorker();
+    await sendMutation(mock, { kind: 'blockVideo', entry: { id: VIDEO_B, title: '' } });
+    expect(JSON.stringify(mock.dynamicRules)).not.toContain(VIDEO_A);
+    expect(JSON.stringify(mock.dynamicRules)).toContain(VIDEO_B);
+
+    mock.updates.length = 0;
+    await sendMutation(mock, { kind: 'blockVideo', entry: { id: VIDEO_C, title: '' } });
+    expect(JSON.stringify(mock.updates)).not.toContain(VIDEO_A);
+    expect(JSON.stringify(mock.dynamicRules)).toContain(VIDEO_C);
+  });
+});
