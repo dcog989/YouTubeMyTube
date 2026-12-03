@@ -663,7 +663,12 @@ th.is-sorted {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.data-notes {
+  display: grid;
+  gap: 8px;
 }
 
 .confirm-dialog {

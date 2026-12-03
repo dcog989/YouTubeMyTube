@@ -428,12 +428,12 @@
               </button>
               <input id="import-file" type="file" accept="application/json" hidden>
             </div>
-            <div class="row-sub" data-i18n="dataHelp">
-              Settings are stored locally in your browser. Import accepts YouTubeMyTube settings or
-              a BlockTube backup — the format is detected automatically, and BlockTube entries are
-              merged into your existing filters.
+            <div class="data-notes">
+              <div class="row-sub" id="backup-status"></div>
+              <div class="row-sub" data-i18n="dataHelp">
+                Note: Import also accepts BlockTube backups. Filters are deduplicated and merged.
+              </div>
             </div>
-            <div class="row-sub" id="backup-status"></div>
           </div>
           <div id="import-status" class="test-result" hidden role="status"></div>
         </section>

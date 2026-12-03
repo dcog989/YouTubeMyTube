@@ -42,10 +42,15 @@ export async function renderBackup(): Promise<void> {
     backup = undefined;
   }
   const count = backup ? ruleCount(backup.state) : 0;
+  const date = backup
+    ? new Date(backup.savedAt).toLocaleDateString(undefined, {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      })
+    : '';
   byId('backup-status').textContent =
-    backup && count > 0
-      ? t('backupInfo', [new Date(backup.savedAt).toLocaleDateString(), String(count)])
-      : t('backupNone');
+    backup && count > 0 ? t('backupInfo', [date, String(count)]) : t('backupNone');
 }
 
 export async function restoreBackup(): Promise<void> {
