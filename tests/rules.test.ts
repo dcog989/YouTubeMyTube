@@ -39,6 +39,7 @@ describe('compileRules', () => {
   it('reports whether comments need scanning', () => {
     expect(scansComments(compileRules(defaultRules()))).toBe(false);
     expect(scansComments(compileRules({ ...defaultRules(), commentFilters: ['x'] }))).toBe(true);
+    expect(scansComments(compileRules({ ...defaultRules(), channelFilters: ['x'] }))).toBe(true);
     // Author links carry a handle or a channel id, so id-only and handle-only
     // blocks must scan comments too.
     expect(

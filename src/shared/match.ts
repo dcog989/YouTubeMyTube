@@ -22,11 +22,11 @@ export function matchEntity(entity: Entity, rules: CompiledRules): MatchResult {
   if (handle && rules.handles.has(handle)) {
     return { blocked: true, reason: { kind: 'handle', value: handle } };
   }
+  // A card or comment that names its channel id or handle tells us which
+  // channel it is; only a name-only rule should override that identity.
+  const hasStrongIdentity = channelId !== '' || handle !== '';
   if (entity.channelName) {
     const name = normalizeChannelName(entity.channelName);
-    // A card that names its channel id or handle tells us which channel it is;
-    // only a name-only rule should override that identity.
-    const hasStrongIdentity = channelId !== '' || handle !== '';
     if (
       name &&
       rules.channelNames.has(name) &&
@@ -37,7 +37,11 @@ export function matchEntity(entity: Entity, rules: CompiledRules): MatchResult {
   }
   if (entity.commentAuthor) {
     const author = normalizeChannelName(entity.commentAuthor);
-    if (author && rules.channelNames.has(author)) {
+    if (
+      author &&
+      rules.channelNames.has(author) &&
+      (!hasStrongIdentity || rules.weakChannelNames.has(author))
+    ) {
       return { blocked: true, reason: { kind: 'channelNameRule', value: entity.commentAuthor } };
     }
   }
@@ -49,6 +53,9 @@ export function matchEntity(entity: Entity, rules: CompiledRules): MatchResult {
   }
   if (entity.handle && matchesAny(rules.channelFilters, entity.handle)) {
     return { blocked: true, reason: { kind: 'channelName', value: entity.handle } };
+  }
+  if (entity.commentAuthor && matchesAny(rules.channelFilters, entity.commentAuthor)) {
+    return { blocked: true, reason: { kind: 'channelName', value: entity.commentAuthor } };
   }
   if (entity.commentAuthor && matchesAny(rules.commentFilters, entity.commentAuthor)) {
     return { blocked: true, reason: { kind: 'comment', value: entity.commentAuthor } };
@@ -82,9 +89,12 @@ export function matchDirectNavigation(
   rules: CompiledRules,
   areas: AreaFlags,
 ): MatchResult {
-  const result = matchEntity(
+  // The content script and DNR apply an area redirect before any entity match,
+  // so a Short under an enabled Shorts area reports the area, not the video.
+  const area = matchAreaRedirect(pathname, areas);
+  if (area.blocked) return area;
+  return matchEntity(
     { videoId: parsed.videoId, channelId: parsed.channelId, handle: parsed.handle },
     rules,
   );
-  return result.blocked ? result : matchAreaRedirect(pathname, areas);
 }

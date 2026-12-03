@@ -84,6 +84,28 @@ describe('matchEntity', () => {
     expect(matchEntity({ commentAuthor: 'Rick Astley Tribute' }, rules).blocked).toBe(false);
   });
 
+  it('does not name-match a comment whose author exposes a different identity', () => {
+    const rules = rulesWith({
+      channels: [{ id: 'UC1', name: 'Music', handle: 'music1' }],
+    });
+    expect(matchEntity({ channelId: 'UC2', commentAuthor: 'Music' }, rules).blocked).toBe(false);
+    expect(matchEntity({ handle: 'other', commentAuthor: 'Music' }, rules).blocked).toBe(false);
+    expect(matchEntity({ channelId: 'UC1', commentAuthor: 'Music' }, rules).blocked).toBe(true);
+  });
+
+  it('name-matches a comment when the rule is name-only', () => {
+    const rules = rulesWith({
+      channels: [{ id: '', name: 'Music', handle: '' }],
+    });
+    expect(matchEntity({ channelId: 'UC2', commentAuthor: 'Music' }, rules).blocked).toBe(true);
+  });
+
+  it('matches channel filters against comment authors', () => {
+    const rules = rulesWith({ channelFilters: ['drama'] });
+    expect(matchEntity({ commentAuthor: 'Drama Daily' }, rules).blocked).toBe(true);
+    expect(matchEntity({ commentAuthor: 'Comedy Central' }, rules).blocked).toBe(false);
+  });
+
   it('caps the tested string length', () => {
     const rules = rulesWith({ commentFilters: ['needle'] });
     expect(matchEntity({ commentContent: 'needle' }, rules).blocked).toBe(true);
@@ -137,5 +159,19 @@ describe('matchDirectNavigation', () => {
     expect(matchDirectNavigation(parsed, '/feed/trending', rules, defaultAreas()).blocked).toBe(
       false,
     );
+  });
+
+  it('reports an enabled area before a blocked video on the same path', () => {
+    const rules = rulesWith({ videos: [{ id: 'dQw4w9WgXcQ', title: '' }] });
+    const areas = { ...defaultAreas(), shortsPage: true };
+    const parsed = parseYouTubeUrl('https://www.youtube.com/shorts/dQw4w9WgXcQ');
+    expect(matchDirectNavigation(parsed, '/shorts/dQw4w9WgXcQ', rules, areas)).toEqual({
+      blocked: true,
+      reason: { kind: 'area', value: 'shortsPage' },
+    });
+    expect(matchDirectNavigation(parsed, '/shorts/dQw4w9WgXcQ', rules, defaultAreas())).toEqual({
+      blocked: true,
+      reason: { kind: 'video', value: 'dQw4w9WgXcQ' },
+    });
   });
 });

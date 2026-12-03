@@ -40,9 +40,10 @@ export function compileRules(rules: FilterRules): CompiledRules {
 
 export function scansComments(rules: CompiledRules): boolean {
   // Comment authors expose a name; their author link can also carry a handle
-  // or a channel id, which matchEntity checks like any other entity.
+  // or a channel id, so the blocklist and the channel filter can hide a comment.
   return (
     rules.commentFilters.length > 0 ||
+    rules.channelFilters.length > 0 ||
     rules.channelNames.size > 0 ||
     rules.channelIds.size > 0 ||
     rules.handles.size > 0
