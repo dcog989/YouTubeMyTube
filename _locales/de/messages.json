@@ -206,6 +206,7 @@
   "channelsNotFound": { "message": "Kein Kanal für $1 gefunden." },
   "notFound": { "message": "Nicht gefunden" },
   "channelsLooking": { "message": "Kanaldetails werden abgerufen…" },
+  "channelsLookupFailed": { "message": "Kanaldetails konnten nicht abgerufen werden." },
   "channelsAdded": { "message": "Kanal hinzugefügt." },
   "channelsFetchFailed": {
     "message": "Kanal hinzugefügt. Details konnten nicht abgerufen werden."

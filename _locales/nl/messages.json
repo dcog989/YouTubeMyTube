@@ -204,6 +204,7 @@
   "channelsNotFound": { "message": "Geen kanaal gevonden voor $1." },
   "notFound": { "message": "Niet gevonden" },
   "channelsLooking": { "message": "Kanaalgegevens ophalen…" },
+  "channelsLookupFailed": { "message": "Kanaalgegevens ophalen mislukt." },
   "channelsAdded": { "message": "Kanaal toegevoegd." },
   "channelsFetchFailed": { "message": "Kanaal toegevoegd. Gegevens ophalen mislukt." },
   "addedNamed": { "message": "$1 toegevoegd." },

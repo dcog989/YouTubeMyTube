@@ -65,7 +65,7 @@ async function addLegacyChannel(path: string, raw: string): Promise<void> {
   try {
     meta = await resolveChannelMeta({ path });
   } catch {
-    setStatus('channel-status', t('channelsFetchFailed'), false);
+    setStatus('channel-status', t('channelsLookupFailed'), false);
     return;
   }
   if (!meta || (!meta.id && !meta.name && !meta.handle)) {
@@ -83,7 +83,9 @@ async function addLegacyChannel(path: string, raw: string): Promise<void> {
     return;
   }
 
-  byId<HTMLInputElement>('channel-add').value = '';
+  // The lookup can take seconds; a value typed meanwhile must survive it.
+  const input = byId<HTMLInputElement>('channel-add');
+  if (input.value.trim() === raw) input.value = '';
   renderChannels(true);
   setDirty(true);
   setStatus('channel-status', meta.name ? t('addedNamed', meta.name) : t('channelsAdded'), true);
@@ -150,7 +152,6 @@ export async function addChannel(): Promise<void> {
       return;
     }
     const outcome = applyResolvedMeta(getDraft().rules, stored, meta);
-    if (outcome === 'merged' && !meta.handle) stored.handle = '';
     renderChannels();
     setDirty(true);
     if (outcome === 'conflict') {

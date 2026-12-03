@@ -198,6 +198,7 @@
   "channelsNotFound": { "message": "$1 için kanal bulunamadı." },
   "notFound": { "message": "Bulunamadı" },
   "channelsLooking": { "message": "Kanal ayrıntıları alınıyor…" },
+  "channelsLookupFailed": { "message": "Kanal ayrıntıları alınamadı." },
   "channelsAdded": { "message": "Kanal eklendi." },
   "channelsFetchFailed": { "message": "Kanal eklendi. Ayrıntılar alınamadı." },
   "addedNamed": { "message": "$1 eklendi." },

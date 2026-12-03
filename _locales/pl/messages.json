@@ -198,6 +198,7 @@
   "channelsNotFound": { "message": "Nie znaleziono kanału dla $1." },
   "notFound": { "message": "Nie znaleziono" },
   "channelsLooking": { "message": "Pobieranie szczegółów kanału…" },
+  "channelsLookupFailed": { "message": "Nie udało się pobrać szczegółów kanału." },
   "channelsAdded": { "message": "Dodano kanał." },
   "channelsFetchFailed": { "message": "Dodano kanał. Nie udało się pobrać szczegółów." },
   "addedNamed": { "message": "Dodano $1." },

@@ -208,6 +208,7 @@
   "channelsNotFound": { "message": "Aucune chaîne trouvée pour $1." },
   "notFound": { "message": "Introuvable" },
   "channelsLooking": { "message": "Récupération des détails de la chaîne…" },
+  "channelsLookupFailed": { "message": "Impossible de récupérer les détails de la chaîne." },
   "channelsAdded": { "message": "Chaîne ajoutée." },
   "channelsFetchFailed": { "message": "Chaîne ajoutée. Impossible de récupérer les détails." },
   "addedNamed": { "message": "$1 ajouté." },

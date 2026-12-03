@@ -196,6 +196,7 @@
   "channelsNotFound": { "message": "Tidak ada saluran yang ditemukan untuk $1." },
   "notFound": { "message": "Tidak ditemukan" },
   "channelsLooking": { "message": "Mengambil detail saluran…" },
+  "channelsLookupFailed": { "message": "Tidak dapat mengambil detail saluran." },
   "channelsAdded": { "message": "Saluran ditambahkan." },
   "channelsFetchFailed": { "message": "Saluran ditambahkan. Tidak dapat mengambil detail." },
   "addedNamed": { "message": "$1 ditambahkan." },

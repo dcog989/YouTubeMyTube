@@ -194,6 +194,7 @@
   "channelsNotFound": { "message": "لم يتم العثور على قناة لـ $1." },
   "notFound": { "message": "غير موجود" },
   "channelsLooking": { "message": "جارٍ جلب تفاصيل القناة…" },
+  "channelsLookupFailed": { "message": "تعذّر جلب تفاصيل القناة." },
   "channelsAdded": { "message": "تمت إضافة القناة." },
   "channelsFetchFailed": { "message": "تمت إضافة القناة. تعذّر جلب التفاصيل." },
   "addedNamed": { "message": "تمت إضافة $1." },

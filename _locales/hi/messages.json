@@ -194,6 +194,7 @@
   "channelsNotFound": { "message": "$1 के लिए कोई चैनल नहीं मिला।" },
   "notFound": { "message": "नहीं मिला" },
   "channelsLooking": { "message": "चैनल विवरण देखा जा रहा है…" },
+  "channelsLookupFailed": { "message": "चैनल विवरण नहीं मिल सका।" },
   "channelsAdded": { "message": "चैनल जोड़ा गया।" },
   "channelsFetchFailed": { "message": "चैनल जोड़ा गया। विवरण नहीं मिल सका।" },
   "addedNamed": { "message": "$1 जोड़ा गया।" },

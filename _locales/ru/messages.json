@@ -200,6 +200,7 @@
   "channelsNotFound": { "message": "Канал для $1 не найден." },
   "notFound": { "message": "Не найдено" },
   "channelsLooking": { "message": "Получение сведений о канале…" },
+  "channelsLookupFailed": { "message": "Не удалось получить сведения о канале." },
   "channelsAdded": { "message": "Канал добавлен." },
   "channelsFetchFailed": { "message": "Канал добавлен. Не удалось получить сведения." },
   "addedNamed": { "message": "$1 добавлен." },

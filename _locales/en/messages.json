@@ -198,6 +198,7 @@
   "channelsNotFound": { "message": "No channel found for $1." },
   "notFound": { "message": "Not found" },
   "channelsLooking": { "message": "Looking up channel details…" },
+  "channelsLookupFailed": { "message": "Could not fetch channel details." },
   "channelsAdded": { "message": "Channel added." },
   "channelsFetchFailed": { "message": "Channel added. Could not fetch details." },
   "addedNamed": { "message": "Added $1." },
