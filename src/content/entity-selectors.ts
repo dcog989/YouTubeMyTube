@@ -17,6 +17,7 @@ const ITEM_SELECTORS = [
   'ytd-compact-radio-renderer',
   'ytd-reel-item-renderer',
   'ytd-reel-video-renderer',
+  'ytd-reel-video-renderer-cow',
   'ytd-channel-renderer',
   'ytd-grid-channel-renderer',
   'ytd-compact-channel-renderer',
@@ -69,9 +70,9 @@ export const PAGE_TITLE_SELECTORS = [
   'h1.ytd-watch-metadata yt-formatted-string',
   'h1.ytd-watch-metadata',
   'ytm-slim-video-metadata-renderer h2',
-  'ytd-reel-video-renderer[is-active] #video-title',
-  'ytd-reel-video-renderer[is-active] yt-formatted-string',
-  'ytd-reel-video-renderer h1.ytShortsVideoTitleViewModelShortsVideoTitle',
+  ':is(ytd-reel-video-renderer, ytd-reel-video-renderer-cow)[is-active] #video-title',
+  ':is(ytd-reel-video-renderer, ytd-reel-video-renderer-cow)[is-active] yt-formatted-string',
+  ':is(ytd-reel-video-renderer, ytd-reel-video-renderer-cow) h1.ytShortsVideoTitleViewModelShortsVideoTitle',
 ];
 
 export const PAGE_TITLE_SCOPE_SELECTOR = PAGE_TITLE_SELECTORS.join(',');

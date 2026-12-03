@@ -6,6 +6,7 @@ import {
   END_SCREEN_AUTHOR_SELECTOR,
   END_SCREEN_TITLE_SELECTOR,
   METADATA_SELECTOR,
+  PAGE_TITLE_SELECTORS,
 } from '../src/content/entity-selectors';
 
 // The extractors only need the few Element members they read; a plain stub
@@ -47,6 +48,11 @@ describe('cardEntity', () => {
   it('includes both end-screen layouts in the card selector', () => {
     expect(CARD_SELECTOR).toContain('.ytp-videowall-still');
     expect(CARD_SELECTOR).toContain('.ytp-modern-videowall-still');
+  });
+
+  it('covers the carousel element in the card and Shorts title selectors', () => {
+    expect(CARD_SELECTOR).toContain('ytd-reel-video-renderer-cow');
+    expect(PAGE_TITLE_SELECTORS.join(',')).toContain('ytd-reel-video-renderer-cow');
   });
 
   it('reads the video, channel and title from the card DOM', () => {
