@@ -352,13 +352,14 @@
           <p class="panel-sub" data-i18n="testerSub">
             Check a rule against a URL or a piece of text before saving.
           </p>
-          <div class="card">
-            <label class="row-title" for="test-url" data-i18n="urlLabel">URL</label>
+          <fieldset class="fieldset">
+            <legend class="row-title" id="test-url-title" data-i18n="urlLabel">URL</legend>
             <div class="test-row">
               <input
                 id="test-url"
                 class="input"
                 type="text"
+                aria-labelledby="test-url-title"
                 placeholder="https://www.youtube.com/watch?v=..."
                 data-i18n-attr="placeholder:testUrlPlaceholder"
               >
@@ -366,9 +367,9 @@
                 Test URL
               </button>
             </div>
-          </div>
-          <div class="card">
-            <label class="row-title" for="test-text" data-i18n="textLabel">Text</label>
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="row-title" id="test-text-title" data-i18n="textLabel">Text</legend>
             <div class="test-row">
               <select id="test-type" class="select">
                 <option value="title" data-i18n="testTypeTitle">Video title</option>
@@ -385,6 +386,7 @@
                 id="test-text"
                 class="input"
                 type="text"
+                aria-labelledby="test-text-title"
                 placeholder="Some text"
                 data-i18n-attr="placeholder:testTextPlaceholder"
               >
@@ -392,7 +394,7 @@
                 Test text
               </button>
             </div>
-          </div>
+          </fieldset>
           <div id="test-result" class="test-result" hidden role="status"></div>
         </section>
 
