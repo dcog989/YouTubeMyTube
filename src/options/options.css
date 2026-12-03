@@ -138,7 +138,7 @@ body {
   border: 0;
   background: transparent;
   color: var(--muted);
-  text-align: left;
+  text-align: start;
   padding: 9px 12px;
   border-radius: var(--radius-sm);
   font: inherit;
@@ -562,7 +562,7 @@ textarea {
 
 .entity-table th,
 .entity-table td {
-  text-align: left;
+  text-align: start;
   padding: 6px 8px;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
@@ -586,7 +586,7 @@ textarea {
   font: inherit;
   padding: 0;
   cursor: pointer;
-  text-align: left;
+  text-align: start;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -625,7 +625,7 @@ th.is-sorted {
 .col-action {
   width: 1%;
   white-space: nowrap;
-  text-align: right;
+  text-align: end;
 }
 
 .test-row {
