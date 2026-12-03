@@ -116,7 +116,9 @@ onInstalled((details) => {
   // transiently read as empty, and seeding would replace the user's rules with
   // defaults; the sync below runs from worker startup anyway.
   if (details.reason !== 'install') return;
-  void seedState().then(syncDynamicRules);
+  void queueWrite(seedState)
+    .then(() => syncDynamicRules())
+    .catch((error) => console.error('Default seed failed', error));
   openOptionsPage();
 });
 
@@ -130,8 +132,10 @@ async function recoverBackup(): Promise<void> {
 }
 
 async function startup(): Promise<void> {
+  // Recovery shares the write queue with mutations: a save that arrives while
+  // the worker starts must not be overwritten by the older backup.
   try {
-    await recoverBackup();
+    await queueWrite(recoverBackup);
   } catch (error) {
     console.error('Backup recovery failed', error);
   }
