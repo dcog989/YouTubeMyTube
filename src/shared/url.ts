@@ -51,6 +51,13 @@ export function isYouTubeHost(hostname: string): boolean {
   return hostname.endsWith(`.${YOUTUBE_DOMAIN}`);
 }
 
+// True for a YouTube host, including scheme-less links and relative paths,
+// which `toUrl` resolves against the YouTube origin.
+export function isYouTubeUrl(href: string): boolean {
+  const url = toUrl(href);
+  return url !== null && isYouTubeHost(url.hostname);
+}
+
 // The path the browser would request, using the same scheme-less handling as
 // `parseYouTubeUrl` so callers compare entities and areas from one URL string.
 export function pathnameFrom(href: string): string {

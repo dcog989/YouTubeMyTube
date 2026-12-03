@@ -8,7 +8,7 @@ import { byId } from '../shared/ui';
 import {
   isMixPlaylistUrl,
   isMixWatchUrl,
-  mixPlaylistId,
+  isYouTubeUrl,
   parseYouTubeUrl,
   pathnameFrom,
 } from '../shared/url';
@@ -36,22 +36,30 @@ function targetFromInput(value: string): ParsedUrl {
   return parsed;
 }
 
+// The tester must answer what the content script would do, so the checks follow
+// `decidePage`: blocking off, YouTube host, area/rules, then the mix context.
+// A blocked video in a mix reports the video, not the mix.
 export function evaluateUrl(value: string, state: BlockerState): MatchResult {
-  if (state.areas.mixPlaylists && mixPlaylistId(value)) {
-    const parsed = targetFromInput(value);
-    if (isMixWatchUrl(value) && parsed.videoId) {
-      return { blocked: true, reason: { kind: 'mix', value: parsed.videoId } };
-    }
-    if (isMixPlaylistUrl(value)) {
-      return { blocked: true, reason: { kind: 'area', value: 'mixPlaylists' } };
-    }
-  }
-  return matchDirectNavigation(
-    targetFromInput(value),
+  if (!state.settings.enabled) return { blocked: false };
+  if (!isYouTubeUrl(value)) return { blocked: false };
+
+  const target = targetFromInput(value);
+  const result = matchDirectNavigation(
+    target,
     pathnameFrom(value),
     compileRules(state.rules),
     state.areas,
   );
+  if (result.blocked) return result;
+  if (!state.areas.mixPlaylists) return { blocked: false };
+  if (isMixPlaylistUrl(value)) {
+    return { blocked: true, reason: { kind: 'area', value: 'mixPlaylists' } };
+  }
+  // Block the mix context, not the video: the cover offers the standalone URL.
+  if (isMixWatchUrl(value) && target.videoId) {
+    return { blocked: true, reason: { kind: 'mix', value: target.videoId } };
+  }
+  return { blocked: false };
 }
 
 export function testUrl(): void {

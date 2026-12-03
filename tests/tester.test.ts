@@ -53,4 +53,29 @@ describe('evaluateUrl', () => {
       evaluateUrl('https://www.youtube.com/watch?v=5VUX2v0C1E8&list=PL5VUX2v0C1E8', state).blocked,
     ).toBe(false);
   });
+
+  it('reports the blocked video, not the mix, for a mix watch URL', () => {
+    const state = defaultState();
+    state.areas.mixPlaylists = true;
+    state.rules.videos.push({ id: '5VUX2v0C1E8', title: '' });
+
+    expect(
+      evaluateUrl('https://www.youtube.com/watch?v=5VUX2v0C1E8&list=RD5VUX2v0C1E8', state),
+    ).toEqual({ blocked: true, reason: { kind: 'video', value: '5VUX2v0C1E8' } });
+  });
+
+  it('reports nothing while blocking is disabled', () => {
+    const state = defaultState();
+    state.areas.trendingPage = true;
+    state.settings.enabled = false;
+
+    expect(evaluateUrl('https://www.youtube.com/feed/trending', state)).toEqual({ blocked: false });
+  });
+
+  it('ignores a URL that is not on YouTube', () => {
+    const state = defaultState();
+    state.areas.trendingPage = true;
+
+    expect(evaluateUrl('https://example.com/feed/trending', state)).toEqual({ blocked: false });
+  });
 });
