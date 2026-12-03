@@ -1,4 +1,5 @@
 import { blockChannel, blockVideo, unblockChannel, unblockVideo } from '../../shared/rules-service';
+import { getRuntimeUrl } from '../../shared/runtime';
 import type { BlockerState, Entity } from '../../shared/types';
 import { h } from '../../shared/ui';
 import { parseYouTubeUrl } from '../../shared/url';
@@ -20,7 +21,6 @@ import {
 } from './container';
 import type { OwnerTracker } from './owner';
 import { INJECTED_ATTR, MENU_ITEM_SELECTOR, NON_MENU_SELECTOR } from './selectors';
-import { createIcon } from './style';
 
 interface ItemState {
   action: MenuAction;
@@ -32,6 +32,7 @@ interface ItemState {
 const LABEL_SAMPLE_SELECTOR = 'yt-formatted-string, .yt-core-attributed-string, #text, span';
 const MIN_FONT_PX = 14;
 const MAX_FONT_PX = 18;
+const ICON_PATH = 'assets/icons/48.png';
 
 interface MenuItemStyle {
   fontSize: string;
@@ -44,6 +45,14 @@ function hasDirectText(element: Element): boolean {
     if (child.nodeType === Node.TEXT_NODE && child.textContent?.trim()) return true;
   }
   return false;
+}
+
+function createIcon(): HTMLImageElement {
+  return h('img', {
+    className: 'ytb-menu-item-icon',
+    src: getRuntimeUrl(ICON_PATH),
+    alt: '',
+  });
 }
 
 export interface Injector {
