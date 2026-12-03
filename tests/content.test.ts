@@ -176,4 +176,32 @@ describe('createChannelCache', () => {
       expect(cache.get('video0')).toEqual({ id: 'UCa', name: 'A', handle: '' }),
     );
   });
+
+  it('backs off a failed lookup and frees its slot', async () => {
+    const resolvers = new Map<
+      string,
+      {
+        resolve: (meta: { id: string; name: string; handle: string }) => void;
+        reject: (error: Error) => void;
+      }
+    >();
+    resolveVideoChannel.mockImplementation(
+      (videoId: string) =>
+        new Promise<{ id: string; name: string; handle: string }>((resolve, reject) =>
+          resolvers.set(videoId, { resolve, reject }),
+        ),
+    );
+    const cache = createChannelCache();
+
+    const failed = cache.request('video0');
+    resolvers.get('video0')?.reject(new Error('rate limited'));
+    await failed;
+
+    expect(cache.request('video0')).toBeNull();
+
+    const next = cache.request('video1');
+    expect(resolveVideoChannel).toHaveBeenCalledWith('video1');
+    resolvers.get('video1')?.resolve({ id: 'UCb', name: 'B', handle: '' });
+    await next;
+  });
 });
