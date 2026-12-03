@@ -175,8 +175,8 @@ html[dark] .ytb-block-overlay {
   color: #fff;
 }
 
-/* The injected item inherits the menu's own font and colour; measuring every
-   YouTube menu item on each open is not needed for that. */
+/* The row box; the font size, line height and colour are measured from a
+   YouTube label and set inline by inject.ts when the row is created. */
 .ytb-menu-item {
   display: flex;
   align-items: center;
@@ -200,7 +200,7 @@ html[dark] .ytb-block-overlay {
   flex: none;
   width: 24px;
   height: 24px;
-  margin-right: 16px;
+  margin-inline-end: 16px;
   object-fit: contain;
 }
 
