@@ -8,7 +8,7 @@ type StorageItems = Record<string, unknown>;
 const STORAGE_RETRY_ATTEMPTS = 8;
 const STORAGE_RETRY_BASE_MS = 150;
 
-function delay(ms: number): Promise<void> {
+export function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 

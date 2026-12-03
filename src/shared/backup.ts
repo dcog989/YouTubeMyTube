@@ -1,5 +1,5 @@
 import { BACKUP_KEY } from './constants';
-import { normalizeState, ruleCount } from './normalize';
+import { isRecord, normalizeState, ruleCount } from './normalize';
 import { getStored, setStored } from './storage-ext';
 import type { BlockerState } from './types';
 
@@ -23,10 +23,6 @@ export function shouldSnapshot(current: BlockerState, existing: Backup | undefin
   if (!existing) return true;
   if (count < ruleCount(existing.state)) return false;
   return JSON.stringify(existing.state) !== JSON.stringify(current);
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
 }
 
 // The base for a mutation when the state key is absent. An empty backup is no

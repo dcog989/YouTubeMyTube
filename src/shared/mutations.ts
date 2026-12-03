@@ -1,3 +1,4 @@
+import { isRecord } from './normalize';
 import { isReason, type Reason } from './reason';
 import {
   addChannel,
@@ -36,10 +37,6 @@ export type Mutation =
   | { kind: 'unblockReason'; reason: Reason }
   | { kind: 'applyMetadata'; fixes: MetadataFix[] }
   | { kind: 'replaceState'; state: BlockerState };
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
-}
 
 function isVideoEntry(value: unknown): value is VideoEntry {
   return isRecord(value) && typeof value.id === 'string' && typeof value.title === 'string';

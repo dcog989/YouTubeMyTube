@@ -2,6 +2,7 @@ import { applyMutation, type MetadataFix, type Mutation } from '../shared/mutati
 import { resolveChannelMeta, resolveVideoTitle } from '../shared/resolve';
 import { isChannelComplete } from '../shared/rules';
 import { requestMutation } from '../shared/runtime';
+import { delay } from '../shared/storage-ext';
 import type { ChannelEntry, VideoEntry } from '../shared/types';
 import { commit, getDraft, getRevision, isDirty, notify } from './state';
 
@@ -36,10 +37,6 @@ function needsVideoBackfill(video: VideoEntry): boolean {
 // row is a deliberate broad rule, not a missing lookup, so it is never retried.
 function needsChannelBackfill(channel: ChannelEntry): boolean {
   return !isChannelComplete(channel) && Boolean(channel.id || channel.handle);
-}
-
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 // Fixes go through the worker's mutation queue so they land on whatever state
