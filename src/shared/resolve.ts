@@ -159,10 +159,6 @@ export function channelMetasFromSearch(html: string): ChannelMeta[] {
   return metas;
 }
 
-export function channelMetaFromSearch(html: string): ChannelMeta {
-  return channelMetasFromSearch(html)[0] ?? { id: '', name: '', handle: '' };
-}
-
 export function videoTitleFromOembed(payload: unknown): string {
   if (!payload || typeof payload !== 'object') return '';
   const title = (payload as Record<string, unknown>).title;
@@ -195,9 +191,10 @@ async function fetchOembed(videoId: string, deps?: Partial<ResolveDeps>): Promis
   const target = `${YOUTUBE_ORIGIN}/watch?v=${encodeURIComponent(videoId)}`;
   const url = `${YOUTUBE_ORIGIN}/oembed?url=${encodeURIComponent(target)}&format=json`;
   const response = await fetchLookup(url, deps);
-  // Only a 404 means the video is genuinely gone. Transient failures (429, 5xx)
-  // must reject so callers do not record a permanent "not found".
-  if (response.status === 404) return null;
+  // 404 means the video is gone, and 401 means YouTube will not describe it
+  // (private, age-restricted, or embedding disabled). Both are permanent for
+  // this video; 429/5xx must reject so callers do not record a permanent miss.
+  if (response.status === 404 || response.status === 401) return null;
   if (!response.ok) throw new Error(`Video lookup failed with status ${response.status}`);
   return response.json();
 }

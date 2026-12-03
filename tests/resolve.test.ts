@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  type ChannelMeta,
   channelMetaFromHtml,
-  channelMetaFromSearch,
+  channelMetasFromSearch,
   channelRefFromOembed,
   parseBlockInput,
   resolveChannel,
@@ -173,9 +174,14 @@ const SEARCH_HTML_AVIATION = `<script>var ytInitialData = {"contents":{"channelR
 
 const SEARCH_HTML_QUOTED = `<script>var ytInitialData = {"contents":{"channelRenderer":{"channelId":"UCquoted1234567890123456","title":{"simpleText":"Rob \\"The Rob\\" Channel"},"navigationEndpoint":{"browseEndpoint":{"canonicalBaseUrl":"/@RobTheRob"}}}}};</script>`;
 
-describe('channelMetaFromSearch', () => {
+// The one-result helper the search lookup uses.
+function firstChannelMeta(html: string): ChannelMeta {
+  return channelMetasFromSearch(html)[0] ?? { id: '', name: '', handle: '' };
+}
+
+describe('channelMetasFromSearch', () => {
   it('extracts the first channel result', () => {
-    expect(channelMetaFromSearch(SEARCH_HTML)).toEqual({
+    expect(firstChannelMeta(SEARCH_HTML)).toEqual({
       id: 'UCCB1oLQY3XM86ACD05Lq4HQ',
       name: '3 Minutes of Aviation',
       handle: '3minutesofaviation',
@@ -185,19 +191,19 @@ describe('channelMetaFromSearch', () => {
   it('finds the handle past the old 4 KB window', () => {
     const padding = 'x'.repeat(6000);
     const html = `<script>{"channelRenderer":{"channelId":"UCabc12345678901234567","title":{"simpleText":"Long Result"},"description":${JSON.stringify(padding)},"navigationEndpoint":{"browseEndpoint":{"canonicalBaseUrl":"/@LongResult"}}}}</script>`;
-    expect(channelMetaFromSearch(html).handle).toBe('longresult');
+    expect(firstChannelMeta(html).handle).toBe('longresult');
   });
 
   it('unescapes JSON string escapes in the name', () => {
-    expect(channelMetaFromSearch(SEARCH_HTML_ESCAPED).name).toBe('Tom & Jerry');
+    expect(firstChannelMeta(SEARCH_HTML_ESCAPED).name).toBe('Tom & Jerry');
   });
 
   it('returns empty fields when there is no channel result', () => {
-    expect(channelMetaFromSearch('<html></html>')).toEqual({ id: '', name: '', handle: '' });
+    expect(firstChannelMeta('<html></html>')).toEqual({ id: '', name: '', handle: '' });
   });
 
   it('keeps quotes in a display name', () => {
-    expect(channelMetaFromSearch(SEARCH_HTML_QUOTED).name).toBe('Rob "The Rob" Channel');
+    expect(firstChannelMeta(SEARCH_HTML_QUOTED).name).toBe('Rob "The Rob" Channel');
   });
 });
 
@@ -238,6 +244,11 @@ describe('resolveChannel / resolveVideoTitle', () => {
 
   it('returns an empty title when the video is gone (404)', async () => {
     const title = await resolveVideoTitle('dQw4w9WgXcQ', { fetch: fetchStub('', 404) });
+    expect(title).toBe('');
+  });
+
+  it('treats an embedding-disabled or private video (401) as not available', async () => {
+    const title = await resolveVideoTitle('dQw4w9WgXcQ', { fetch: fetchStub('', 401) });
     expect(title).toBe('');
   });
 
