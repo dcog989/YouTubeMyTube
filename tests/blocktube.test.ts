@@ -166,7 +166,7 @@ describe('mergeBlockTubeImport', () => {
     );
     if (!parsed) throw new Error('expected parse success');
 
-    expect(parsed.titleFilters).toEqual(['spoiler', '/Spoiler/']);
+    expect(parsed.titleFilters).toEqual(['spoiler', '/spoil(er)/i', '/Spoiler/']);
     const { state: merged, added } = mergeBlockTubeImport(state, parsed);
     expect(merged.rules.titleFilters).toEqual(['Spoiler', '/spoil(er)/i', '/Spoiler/']);
     expect(added).toBe(1);
