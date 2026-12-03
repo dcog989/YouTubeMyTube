@@ -334,6 +334,28 @@ describe('resolveVideoChannel', () => {
     expect(meta).toEqual({ id: '', name: 'Rick Astley', handle: 'rickastleyyt' });
   });
 
+  it('fills the channel id from the channel page when oEmbed only has a handle', async () => {
+    const fetchImpl = (async (input: unknown) => {
+      const url = String(input);
+      const isChannelPage = url.includes('/@rickastleyyt');
+      return {
+        ok: true,
+        status: 200,
+        text: async () => (isChannelPage ? CHANNEL_HTML : ''),
+        json: async () =>
+          isChannelPage
+            ? {}
+            : {
+                author_name: 'Rick Astley',
+                author_url: 'https://www.youtube.com/@RickAstleyYT',
+              },
+      } as Response;
+    }) as unknown as typeof fetch;
+
+    const meta = await resolveVideoChannel('dQw4w9WgXcQ', { fetch: fetchImpl });
+    expect(meta).toEqual({ id: 'UCabc123', name: 'My Channel', handle: 'mychannel' });
+  });
+
   it('returns empty identity when the video is gone (404)', async () => {
     const meta = await resolveVideoChannel('dQw4w9WgXcQ', {
       fetch: fetchStub('{}', 404),
