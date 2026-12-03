@@ -1,6 +1,6 @@
 import { AREA_DEFINITIONS, type AreaFlags } from './areas';
 import { defaultAreas, defaultRules, defaultSettings, defaultState } from './defaults';
-import { countActiveEntries, sortEntries } from './patterns';
+import { countActiveEntries, patternKey, sortEntries } from './patterns';
 import { mergeChannelEntries } from './rules';
 import { isTheme } from './theme';
 import type { BlockerState, ChannelEntry, FilterRules, Settings, VideoEntry } from './types';
@@ -26,7 +26,7 @@ function pickStringArray(value: unknown): string[] {
     const entry = item.trim();
     if (entry === '') continue;
     // Keyword entries match case-insensitively; regex entries do not.
-    const key = entry.startsWith('/') ? entry : entry.toLowerCase();
+    const key = patternKey(entry);
     if (seen.has(key)) continue;
     seen.add(key);
     result.push(entry);

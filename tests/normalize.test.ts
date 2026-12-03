@@ -95,9 +95,9 @@ describe('normalizeState', () => {
 
   it('dedupes keywords case-insensitively but keeps distinct regexes', () => {
     const state = normalizeState({
-      rules: { titleFilters: ['Spam', 'spam', '/Spam/', '/spam/'] },
+      rules: { titleFilters: ['Spam', 'spam', '/Spam/', '/spam/', '/Foo/7', '/foo/7'] },
     });
-    expect(state.rules.titleFilters).toEqual(['/Spam/', '/spam/', 'Spam']);
+    expect(state.rules.titleFilters).toEqual(['/Foo/7', '/Spam/', '/spam/', 'Spam']);
   });
 
   it('preserves the lookupFailed marker on entities', () => {
