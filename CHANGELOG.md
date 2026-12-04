@@ -3,6 +3,17 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.23.1 - 2026-12-04
+#### Bug Fixes
+- stop treating every radio-seeded video as a mix - (349d9d1) - dcog989
+#### Continuous Integration
+- (**release**) disable Go module caching in the release job - (872193b) - dcog989
+#### Miscellaneous Chores
+- sync formatter setup from scaffold - (2aedb26) - dcog989
+- sync .gitignore from scaffold - (dee5074) - dcog989
+
+- - -
+
 ## v0.23.0 - 2026-12-03
 #### Features
 - (**options**) drop the tester panel subtitle - (694faad) - dcog989
