@@ -92,7 +92,7 @@ describe('decidePage', () => {
       decidePage(
         facts({
           areas,
-          href: 'https://www.youtube.com/watch?v=abcdefghijk&list=RDabcdefghijk',
+          href: 'https://www.youtube.com/watch?v=abcdefghijk&list=RDlmnopqrstuv',
           blocked,
         }),
       ),
@@ -103,9 +103,18 @@ describe('decidePage', () => {
     const areas = { ...defaultAreas(), mixPlaylists: true };
     expect(
       decidePage(
-        facts({ areas, href: 'https://www.youtube.com/watch?v=abcdefghijk&list=RDabcdefghijk' }),
+        facts({ areas, href: 'https://www.youtube.com/watch?v=abcdefghijk&list=RDlmnopqrstuv' }),
       ),
     ).toEqual({ action: 'blank', reason: { kind: 'mix', value: 'abcdefghijk' } });
+  });
+
+  it('keeps a video that YouTube opened with its own radio queue', () => {
+    const areas = { ...defaultAreas(), mixPlaylists: true };
+    expect(
+      decidePage(
+        facts({ areas, href: 'https://www.youtube.com/watch?v=abcdefghijk&list=RDabcdefghijk' }),
+      ),
+    ).toEqual({ action: 'clear', resetIdentity: false });
   });
 
   it('holds the player only while a video identity is missing and within the wait', () => {

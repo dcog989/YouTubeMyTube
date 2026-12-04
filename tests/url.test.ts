@@ -119,7 +119,18 @@ describe('mix playlists', () => {
     const url = 'https://www.youtube.com/watch?v=5VUX2v0C1E8&list=RD5VUX2v0C1E8&start_radio=1';
 
     expect(mixPlaylistId(url)).toBe('RD5VUX2v0C1E8');
-    expect(isMixWatchUrl(url)).toBe(true);
+    // YouTube puts this list on every search result and recommendation link,
+    // so a radio seeded by the video on screen is a plain watch.
+    expect(isMixWatchUrl(url)).toBe(false);
+  });
+
+  it('treats a radio seeded by another video as a mix', () => {
+    expect(
+      isMixWatchUrl('https://www.youtube.com/watch?v=5VUX2v0C1E8&list=RDxr2m9z0qnqk&start_radio=1'),
+    ).toBe(true);
+    expect(
+      isMixWatchUrl('https://www.youtube.com/watch?v=5VUX2v0C1E8&list=RDATfpY2xhc3NpYyB0cmFuY2U'),
+    ).toBe(true);
   });
 
   it('recognises the Google Music mix prefix', () => {

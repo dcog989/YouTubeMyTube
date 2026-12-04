@@ -119,7 +119,12 @@ export function mixPlaylistId(href: string): string | null {
 export function isMixWatchUrl(href: string): boolean {
   const match = mixUrl(href);
   if (!match) return false;
-  return match.url.pathname === '/watch' || match.url.pathname === '/watch/';
+  if (match.url.pathname !== '/watch' && match.url.pathname !== '/watch/') return false;
+  // YouTube stamps `list=RD<videoId>&start_radio=1` on every search result and
+  // recommendation link, so a list seeded by the video on screen is a plain
+  // watch with a radio queue, not a mix the user opened.
+  const videoId = match.url.searchParams.get('v')?.trim() ?? '';
+  return match.listId !== `${MIX_LIST_PREFIX}${videoId}`;
 }
 
 export function isMixPlaylistUrl(href: string): boolean {

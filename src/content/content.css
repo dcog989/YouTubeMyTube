@@ -231,17 +231,10 @@ html.ytb-hide-mixes
     ytd-compact-radio-renderer,
     ytm-radio-renderer,
     ytm-compact-radio-renderer,
-    a[href*="list=RD"]
+    yt-lockup-view-model:has(yt-collection-thumbnail-view-model):has(a[href*="list=RD"])
   ),
 html.ytb-hide-mixes
-  :is(
-    yt-lockup-view-model,
-    ytd-video-renderer,
-    ytd-grid-video-renderer,
-    ytd-compact-video-renderer,
-    ytd-playlist-video-renderer,
-    ytm-video-with-context-renderer
-  ):has(a[href*="list=RD"]),
+  yt-lockup-view-model:has(yt-collection-thumbnail-view-model):has(a[href*="list=RD"]),
 html.ytb-hide-mixes .ytp-videowall-still[data-is-mix="true"],
 html.ytb-hide-mixes a[data-is-list="true"] {
   display: none !important;

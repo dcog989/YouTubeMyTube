@@ -38,13 +38,20 @@ describe('evaluateUrl', () => {
 
     expect(
       evaluateUrl(
-        'https://www.youtube.com/watch?v=5VUX2v0C1E8&list=RD5VUX2v0C1E8&start_radio=1',
+        'https://www.youtube.com/watch?v=5VUX2v0C1E8&list=RDxr2m9z0qnqk&start_radio=1',
         state,
       ),
     ).toEqual({
       blocked: true,
       reason: { kind: 'mix', value: '5VUX2v0C1E8' },
     });
+    // YouTube adds this list to ordinary search results; the video still plays.
+    expect(
+      evaluateUrl(
+        'https://www.youtube.com/watch?v=5VUX2v0C1E8&list=RD5VUX2v0C1E8&start_radio=1',
+        state,
+      ).blocked,
+    ).toBe(false);
     expect(evaluateUrl('https://www.youtube.com/playlist?list=RDabc', state)).toEqual({
       blocked: true,
       reason: { kind: 'area', value: 'mixPlaylists' },
