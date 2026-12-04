@@ -27,21 +27,21 @@
   "unsavedChanges": { "message": "未保存的更改" },
   "save": { "message": "保存" },
   "discard": { "message": "放弃更改" },
-  "saveFailed": { "message": "无法保存更改。您的修改仍未保存。" },
+  "saveFailed": { "message": "无法保存更改。修改仍未保存。" },
   "loadFailed": { "message": "无法加载已保存的设置。请重新打开此页面。" },
   "reload": { "message": "重新加载" },
   "conflictWarning": {
     "message": "设置已在其他标签页或 YouTube 菜单中更改。重新加载以保留，或保存以覆盖。"
   },
   "permissionWarning": {
-    "message": "YouTubeMyTube 没有 YouTube 访问权限，因此没有拦截任何内容。请在浏览器的扩展设置中允许访问 youtube.com，然后重新加载 YouTube 标签页。"
+    "message": "YouTubeMyTube 未获得访问 YouTube 的权限。请在浏览器的扩展设置中允许访问，然后重新加载标签页。"
   },
   "confirmReset": { "message": "重置所有设置和过滤器？" },
   "cancelBtn": { "message": "取消" },
   "confirmBtn": { "message": "确认" },
   "onboardingHeading": { "message": "欢迎使用 YouTubeMyTube" },
   "onboardingBody": {
-    "message": "在左侧选择一个版块，即可屏蔽频道、视频、评论或整个区域。你也可以通过播放器菜单或工具栏弹窗直接在 YouTube 上屏蔽。点击“保存”后更改才会生效。"
+    "message": "在左侧选择一个版块，即可屏蔽频道、视频、评论或整个区域。你也可以通过播放器菜单或工具栏弹窗直接在 YouTube 上屏蔽内容。"
   },
   "onboardingDismiss": { "message": "知道了" },
 
@@ -68,15 +68,11 @@
   "thVideoId": { "message": "视频 ID" },
   "thTitle": { "message": "标题" },
   "titleFiltersLabel": { "message": "模糊筛选视频" },
-  "titleFiltersHelp": {
-    "message": "关键词或 /regex/flags，每行一个。与卡片标题匹配。"
-  },
+  "titleFiltersHelp": { "message": "关键词或正则表达式标志，与卡片标题匹配。每行一个。" },
   "titleFiltersPlaceholder": { "message": "clickbait\n/\\bspoilers?\\b/i" },
 
   "commentFiltersLabel": { "message": "模糊筛选评论" },
-  "commentFiltersHelp": {
-    "message": "关键词或 /regex/flags，每行一个。与评论作者和内容匹配。"
-  },
+  "commentFiltersHelp": { "message": "关键词或正则表达式标志，与评论作者和内容匹配。每行一个。" },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
   "urlLabel": { "message": "URL" },
@@ -111,13 +107,13 @@
   "areaHomePageTitle": { "message": "首页" },
   "areaHomePageSub": { "message": "隐藏 YouTube 首页信息流。" },
   "areaTrendingPageTitle": { "message": "热门页面" },
-  "areaTrendingPageSub": { "message": "重定向 /feed/trending。" },
+  "areaTrendingPageSub": { "message": "将 youtube.com/feed/trending 重定向到首页。" },
   "areaExplorePageTitle": { "message": "探索页面" },
-  "areaExplorePageSub": { "message": "重定向 /feed/explore。" },
+  "areaExplorePageSub": { "message": "将 youtube.com/feed/explore 重定向到首页。" },
   "areaSubscriptionsPageTitle": { "message": "订阅页面" },
-  "areaSubscriptionsPageSub": { "message": "重定向 /feed/subscriptions。" },
+  "areaSubscriptionsPageSub": { "message": "将 youtube.com/feed/subscriptions 重定向到首页。" },
   "areaShortsPageTitle": { "message": "Shorts 页面" },
-  "areaShortsPageSub": { "message": "重定向 /shorts 和直接 Short 链接。" },
+  "areaShortsPageSub": { "message": "将 youtube.com/shorts 和直接 Short 链接重定向到首页。" },
   "areaShortsShelfTitle": { "message": "Shorts 货架" },
   "areaShortsShelfSub": { "message": "隐藏全站的 Shorts 轮播。" },
   "areaMixPlaylistsTitle": { "message": "Mix 内容" },
@@ -130,12 +126,10 @@
   "areaRelatedVideosSub": { "message": "隐藏观看页面的侧边栏。" },
   "areaPromoSectionsTitle": { "message": "推广横幅" },
   "areaPromoSectionsSub": {
-    "message": "隐藏推广横幅和推荐货架，如 Premium、会员和探索更多主题。"
+    "message": "隐藏推广横幅和推荐货架，例如 Premium、会员和探索更多主题。"
   },
   "areaPaidVideosTitle": { "message": "付费视频" },
-  "areaPaidVideosSub": {
-    "message": "隐藏付费观看的电影和节目。"
-  },
+  "areaPaidVideosSub": { "message": "隐藏付费观看的视频。" },
 
   "reasonVideoBlocked": { "message": "此视频已被屏蔽。" },
   "reasonChannelBlocked": { "message": "此频道已被屏蔽。" },
@@ -229,5 +223,5 @@
     "message": "该文件不是 YouTubeMyTube 或 BlockTube 备份。"
   },
   "importTooLarge": { "message": "文件太大，无法导入。" },
-  "confirmImport": { "message": "导入此文件？未保存的更改将丢失。" }
+  "confirmImport": { "message": "导入此文件？未保存的更改将被替换。" }
 }

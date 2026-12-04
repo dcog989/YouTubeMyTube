@@ -27,21 +27,21 @@
   "unsavedChanges": { "message": "تغييرات غير محفوظة" },
   "save": { "message": "حفظ" },
   "discard": { "message": "تجاهل التغييرات" },
-  "saveFailed": { "message": "تعذّر حفظ التغييرات. لا تزال تعديلاتك غير محفوظة." },
+  "saveFailed": { "message": "تعذّر حفظ التغييرات. لا تزال التعديلات غير محفوظة." },
   "loadFailed": { "message": "تعذر تحميل الإعدادات المحفوظة. أعد فتح هذه الصفحة." },
   "reload": { "message": "إعادة التحميل" },
   "conflictWarning": {
     "message": "تم تغيير الإعدادات في علامة تبويب أخرى أو من قائمة YouTube. أعد التحميل للاحتفاظ بها، أو احفظ لاستبدالها."
   },
   "permissionWarning": {
-    "message": "لا يملك YouTubeMyTube صلاحية الوصول إلى YouTube، لذا لا يتم حظر أي شيء. اسمح بالوصول إلى youtube.com من إعدادات الإضافات في المتصفح، ثم أعد تحميل علامات تبويب YouTube."
+    "message": "لم تُمنح YouTubeMyTube صلاحية الوصول إلى YouTube. اسمح بالوصول من إعدادات الإضافات في المتصفح، ثم أعد تحميل علامات التبويب."
   },
   "confirmReset": { "message": "إعادة تعيين كل الإعدادات والفلاتر؟" },
   "cancelBtn": { "message": "إلغاء" },
   "confirmBtn": { "message": "تأكيد" },
   "onboardingHeading": { "message": "مرحبًا بك في YouTubeMyTube" },
   "onboardingBody": {
-    "message": "اختر قسمًا من اليسار لحظر القنوات أو الفيديوهات أو التعليقات أو أقسام كاملة. يمكنك أيضًا الحظر مباشرةً من YouTube عبر قائمة المشغّل أو النافذة المنبثقة في شريط الأدوات. تُطبَّق التغييرات عند الضغط على حفظ."
+    "message": "اختر قسمًا من اليسار لحظر القنوات أو الفيديوهات أو التعليقات أو أقسام كاملة. يمكن أيضًا حظر المحتوى مباشرةً من YouTube عبر قائمة المشغّل أو النافذة المنبثقة في شريط الأدوات."
   },
   "onboardingDismiss": { "message": "فهمت" },
 
@@ -69,13 +69,13 @@
   "thTitle": { "message": "العنوان" },
   "titleFiltersLabel": { "message": "تصفية الفيديوهات الضبابية" },
   "titleFiltersHelp": {
-    "message": "كلمات مفتاحية أو /regex/flags، واحد في كل سطر. تُطابَق مع عناوين البطاقات."
+    "message": "كلمات مفتاحية أو أعلام regex، تُطابَق مع عناوين البطاقات. واحد في كل سطر."
   },
   "titleFiltersPlaceholder": { "message": "clickbait\n/\\bspoilers?\\b/i" },
 
   "commentFiltersLabel": { "message": "تصفية التعليقات الضبابية" },
   "commentFiltersHelp": {
-    "message": "كلمات مفتاحية أو /regex/flags، واحد في كل سطر. تُطابَق مع مؤلفي التعليقات ونصوصها."
+    "message": "كلمات مفتاحية أو أعلام regex، تُطابَق مع مؤلفي التعليقات ونصوصها. واحد في كل سطر."
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
@@ -111,13 +111,19 @@
   "areaHomePageTitle": { "message": "الصفحة الرئيسية" },
   "areaHomePageSub": { "message": "إخفاء موجز الصفحة الرئيسية لـ YouTube." },
   "areaTrendingPageTitle": { "message": "صفحة الرائج" },
-  "areaTrendingPageSub": { "message": "إعادة توجيه /feed/trending." },
+  "areaTrendingPageSub": {
+    "message": "إعادة توجيه youtube.com/feed/trending إلى الصفحة الرئيسية."
+  },
   "areaExplorePageTitle": { "message": "صفحة الاستكشاف" },
-  "areaExplorePageSub": { "message": "إعادة توجيه /feed/explore." },
+  "areaExplorePageSub": { "message": "إعادة توجيه youtube.com/feed/explore إلى الصفحة الرئيسية." },
   "areaSubscriptionsPageTitle": { "message": "صفحة الاشتراكات" },
-  "areaSubscriptionsPageSub": { "message": "إعادة توجيه /feed/subscriptions." },
+  "areaSubscriptionsPageSub": {
+    "message": "إعادة توجيه youtube.com/feed/subscriptions إلى الصفحة الرئيسية."
+  },
   "areaShortsPageTitle": { "message": "صفحات Shorts" },
-  "areaShortsPageSub": { "message": "إعادة توجيه /shorts وروابط Shorts المباشرة." },
+  "areaShortsPageSub": {
+    "message": "إعادة توجيه youtube.com/shorts وروابط Shorts المباشرة إلى الصفحة الرئيسية."
+  },
   "areaShortsShelfTitle": { "message": "أرفف Shorts" },
   "areaShortsShelfSub": { "message": "إخفاء دوارات Shorts في كل الموقع." },
   "areaMixPlaylistsTitle": { "message": "محتوى Mix" },
@@ -130,12 +136,10 @@
   "areaRelatedVideosSub": { "message": "إخفاء الشريط الجانبي لصفحة المشاهدة." },
   "areaPromoSectionsTitle": { "message": "لافتات ترويجية" },
   "areaPromoSectionsSub": {
-    "message": "إخفاء اللافتات الترويجية وأرفف الاستكشاف مثل Premium والعضويات واستكشاف مزيد من الموضوعات."
+    "message": "إخفاء اللافتات وأرفف الاستكشاف، مثل Premium والعضويات واستكشاف مزيد من الموضوعات."
   },
   "areaPaidVideosTitle": { "message": "فيديوهات مدفوعة" },
-  "areaPaidVideosSub": {
-    "message": "إخفاء الأفلام والبرامج المدفوعة."
-  },
+  "areaPaidVideosSub": { "message": "إخفاء الفيديوهات المدفوعة." },
 
   "reasonVideoBlocked": { "message": "هذا الفيديو محظور." },
   "reasonChannelBlocked": { "message": "هذه القناة محظورة." },
@@ -229,5 +233,5 @@
     "message": "هذا الملف ليس نسخة احتياطية لـ YouTubeMyTube أو BlockTube."
   },
   "importTooLarge": { "message": "الملف كبير جدًا للاستيراد." },
-  "confirmImport": { "message": "هل تريد استيراد هذا الملف؟ ستفقد التغييرات غير المحفوظة." }
+  "confirmImport": { "message": "هل تريد استيراد هذا الملف؟ ستُستبدل التغييرات غير المحفوظة." }
 }

@@ -27,21 +27,21 @@
   "unsavedChanges": { "message": "Unsaved changes" },
   "save": { "message": "Save" },
   "discard": { "message": "Discard changes" },
-  "saveFailed": { "message": "Could not save changes. Your edits are still unsaved." },
+  "saveFailed": { "message": "Could not save changes. Edits are still unsaved." },
   "loadFailed": { "message": "Could not load saved settings. Reopen this page." },
   "reload": { "message": "Reload" },
   "conflictWarning": {
     "message": "Settings changed in another tab or from the YouTube menu. Reload to keep them, or Save to overwrite."
   },
   "permissionWarning": {
-    "message": "YouTubeMyTube has no access to YouTube, so nothing is being blocked. Allow site access for youtube.com in your browser's extension settings, then reload YouTube tabs."
+    "message": "YouTubeMyTube has not been granted permissions to access YouTube. Allow access in the browser's extension settings, then reload tabs."
   },
   "confirmReset": { "message": "Reset all settings and filters?" },
   "cancelBtn": { "message": "Cancel" },
   "confirmBtn": { "message": "Confirm" },
   "onboardingHeading": { "message": "Welcome to YouTubeMyTube" },
   "onboardingBody": {
-    "message": "Choose a section on the left to block channels, videos, comments or whole areas. You can also block directly from YouTube using the player menu or the toolbar popup. Changes are applied when you press Save."
+    "message": "Choose a section on the left to block channels, videos, comments or whole areas. Content can also be blocked directly from YouTube using the player menu or the toolbar popup."
   },
   "onboardingDismiss": { "message": "Got it" },
 
@@ -69,13 +69,13 @@
   "thTitle": { "message": "Title" },
   "titleFiltersLabel": { "message": "Fuzzy filter videos" },
   "titleFiltersHelp": {
-    "message": "Keywords or /regex/flags, one per line. Matched against card titles."
+    "message": "Keywords or regex flags, matched against card titles. One per line."
   },
   "titleFiltersPlaceholder": { "message": "clickbait\n/\\bspoilers?\\b/i" },
 
   "commentFiltersLabel": { "message": "Fuzzy filter comments" },
   "commentFiltersHelp": {
-    "message": "Keywords or /regex/flags, one per line. Matched against comment authors and text."
+    "message": "Keywords or regex flags, matched against comment authors and text. One per line."
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
@@ -113,13 +113,17 @@
   "areaHomePageTitle": { "message": "Home page" },
   "areaHomePageSub": { "message": "Hide the YouTube home feed." },
   "areaTrendingPageTitle": { "message": "Trending page" },
-  "areaTrendingPageSub": { "message": "Redirect /feed/trending." },
+  "areaTrendingPageSub": { "message": "Redirect youtube.com/feed/trending to home page." },
   "areaExplorePageTitle": { "message": "Explore page" },
-  "areaExplorePageSub": { "message": "Redirect /feed/explore." },
+  "areaExplorePageSub": { "message": "Redirect youtube.com/feed/explore to home page." },
   "areaSubscriptionsPageTitle": { "message": "Subscriptions page" },
-  "areaSubscriptionsPageSub": { "message": "Redirect /feed/subscriptions." },
+  "areaSubscriptionsPageSub": {
+    "message": "Redirect youtube.com/feed/subscriptions to home page."
+  },
   "areaShortsPageTitle": { "message": "Shorts pages" },
-  "areaShortsPageSub": { "message": "Redirect /shorts and direct Short links." },
+  "areaShortsPageSub": {
+    "message": "Redirect youtube.com/shorts and direct Short links to home page."
+  },
   "areaShortsShelfTitle": { "message": "Shorts shelves" },
   "areaShortsShelfSub": { "message": "Hide Shorts carousels across the site." },
   "areaMixPlaylistsTitle": { "message": "Mix content" },
@@ -132,11 +136,11 @@
   "areaRelatedVideosSub": { "message": "Hide the watch-page sidebar." },
   "areaPromoSectionsTitle": { "message": "Promo banners" },
   "areaPromoSectionsSub": {
-    "message": "Hide promotional banners and discovery shelves such as Premium, memberships and Explore more topics."
+    "message": "Hide banners and discovery shelves, Premium, memberships and Explore more topics."
   },
   "areaPaidVideosTitle": { "message": "Paid videos" },
   "areaPaidVideosSub": {
-    "message": "Hide pay-to-watch movies and shows."
+    "message": "Hide pay-to-watch videos."
   },
 
   "reasonVideoBlocked": { "message": "This video is blocked." },
@@ -233,5 +237,5 @@
     "message": "That file is not a YouTubeMyTube or BlockTube backup."
   },
   "importTooLarge": { "message": "That file is too large to import." },
-  "confirmImport": { "message": "Import this file? Your unsaved changes will be replaced." }
+  "confirmImport": { "message": "Import this file? Unsaved changes will be replaced." }
 }

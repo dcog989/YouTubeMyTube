@@ -27,9 +27,7 @@
   "unsavedChanges": { "message": "Несохранённые изменения" },
   "save": { "message": "Сохранить" },
   "discard": { "message": "Отменить изменения" },
-  "saveFailed": {
-    "message": "Не удалось сохранить изменения. Ваши правки остаются несохранёнными."
-  },
+  "saveFailed": { "message": "Не удалось сохранить изменения. Правки остаются несохранёнными." },
   "loadFailed": {
     "message": "Не удалось загрузить сохранённые настройки. Откройте эту страницу заново."
   },
@@ -38,14 +36,14 @@
     "message": "Настройки изменены в другой вкладке или через меню YouTube. Перезагрузите, чтобы сохранить их, или сохраните, чтобы перезаписать."
   },
   "permissionWarning": {
-    "message": "У YouTubeMyTube нет доступа к YouTube, поэтому ничего не блокируется. Разрешите доступ к youtube.com в настройках расширений браузера и перезагрузите вкладки YouTube."
+    "message": "YouTubeMyTube не получил разрешение на доступ к YouTube. Разрешите доступ в настройках расширений браузера и перезагрузите вкладки."
   },
   "confirmReset": { "message": "Сбросить все настройки и фильтры?" },
   "cancelBtn": { "message": "Отмена" },
   "confirmBtn": { "message": "Подтвердить" },
   "onboardingHeading": { "message": "Добро пожаловать в YouTubeMyTube" },
   "onboardingBody": {
-    "message": "Выберите раздел слева, чтобы блокировать каналы, видео, комментарии или целые области. Вы также можете блокировать прямо на YouTube через меню плеера или всплывающее окно на панели инструментов. Изменения применяются при нажатии «Сохранить»."
+    "message": "Выберите раздел слева, чтобы блокировать каналы, видео, комментарии или целые области. Контент также можно блокировать прямо на YouTube через меню плеера или всплывающее окно на панели инструментов."
   },
   "onboardingDismiss": { "message": "Понятно" },
 
@@ -73,13 +71,13 @@
   "thTitle": { "message": "Название" },
   "titleFiltersLabel": { "message": "Нечёткий фильтр видео" },
   "titleFiltersHelp": {
-    "message": "Ключевые слова или /regex/flags, по одному в строке. Сравниваются с названиями карточек."
+    "message": "Ключевые слова или флаги regex, сравниваются с названиями карточек. По одному в строке."
   },
   "titleFiltersPlaceholder": { "message": "clickbait\n/\\bspoilers?\\b/i" },
 
   "commentFiltersLabel": { "message": "Нечёткий фильтр комментариев" },
   "commentFiltersHelp": {
-    "message": "Ключевые слова или /regex/flags, по одному в строке. Сравниваются с авторами и текстом комментариев."
+    "message": "Ключевые слова или флаги regex, сравниваются с авторами и текстом комментариев. По одному в строке."
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
@@ -117,13 +115,21 @@
   "areaHomePageTitle": { "message": "Главная страница" },
   "areaHomePageSub": { "message": "Скрывает ленту на главной странице YouTube." },
   "areaTrendingPageTitle": { "message": "Страница «В тренде»" },
-  "areaTrendingPageSub": { "message": "Перенаправляет на /feed/trending." },
+  "areaTrendingPageSub": {
+    "message": "Перенаправляет youtube.com/feed/trending на главную страницу."
+  },
   "areaExplorePageTitle": { "message": "Страница «Обзор»" },
-  "areaExplorePageSub": { "message": "Перенаправляет на /feed/explore." },
+  "areaExplorePageSub": {
+    "message": "Перенаправляет youtube.com/feed/explore на главную страницу."
+  },
   "areaSubscriptionsPageTitle": { "message": "Страница подписок" },
-  "areaSubscriptionsPageSub": { "message": "Перенаправляет на /feed/subscriptions." },
+  "areaSubscriptionsPageSub": {
+    "message": "Перенаправляет youtube.com/feed/subscriptions на главную страницу."
+  },
   "areaShortsPageTitle": { "message": "Страницы Shorts" },
-  "areaShortsPageSub": { "message": "Перенаправляет на /shorts и прямые ссылки Shorts." },
+  "areaShortsPageSub": {
+    "message": "Перенаправляет youtube.com/shorts и прямые ссылки Shorts на главную страницу."
+  },
   "areaShortsShelfTitle": { "message": "Полки Shorts" },
   "areaShortsShelfSub": { "message": "Скрывает карусели Shorts по всему сайту." },
   "areaMixPlaylistsTitle": { "message": "Контент Mix" },
@@ -136,12 +142,10 @@
   "areaRelatedVideosSub": { "message": "Скрывает боковую панель страницы просмотра." },
   "areaPromoSectionsTitle": { "message": "Рекламные баннеры" },
   "areaPromoSectionsSub": {
-    "message": "Скрывает рекламные баннеры и полки рекомендаций, такие как Premium, спонсорство и «Обзор других тем»."
+    "message": "Скрывает баннеры и полки рекомендаций, такие как Premium, спонсорство и «Обзор других тем»."
   },
   "areaPaidVideosTitle": { "message": "Платные видео" },
-  "areaPaidVideosSub": {
-    "message": "Скрывать фильмы и сериалы, доступные за плату."
-  },
+  "areaPaidVideosSub": { "message": "Скрывать платные видео." },
 
   "reasonVideoBlocked": { "message": "Это видео заблокировано." },
   "reasonChannelBlocked": { "message": "Этот канал заблокирован." },
@@ -235,5 +239,5 @@
     "message": "Этот файл не является резервной копией YouTubeMyTube или BlockTube."
   },
   "importTooLarge": { "message": "Файл слишком большой для импорта." },
-  "confirmImport": { "message": "Импортировать этот файл? Несохранённые изменения будут потеряны." }
+  "confirmImport": { "message": "Импортировать этот файл? Несохранённые изменения будут заменены." }
 }

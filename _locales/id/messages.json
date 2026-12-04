@@ -27,23 +27,21 @@
   "unsavedChanges": { "message": "Perubahan belum disimpan" },
   "save": { "message": "Simpan" },
   "discard": { "message": "Buang perubahan" },
-  "saveFailed": {
-    "message": "Tidak dapat menyimpan perubahan. Perubahan Anda masih belum disimpan."
-  },
+  "saveFailed": { "message": "Tidak dapat menyimpan perubahan. Perubahan masih belum disimpan." },
   "loadFailed": { "message": "Pengaturan tersimpan tidak dapat dimuat. Buka kembali halaman ini." },
   "reload": { "message": "Muat ulang" },
   "conflictWarning": {
     "message": "Pengaturan berubah di tab lain atau dari menu YouTube. Muat ulang untuk mempertahankannya, atau simpan untuk menimpanya."
   },
   "permissionWarning": {
-    "message": "YouTubeMyTube tidak memiliki akses ke YouTube, jadi tidak ada yang diblokir. Izinkan akses ke youtube.com di pengaturan ekstensi peramban, lalu muat ulang tab YouTube."
+    "message": "YouTubeMyTube belum diberi izin untuk mengakses YouTube. Izinkan akses di pengaturan ekstensi peramban, lalu muat ulang tab."
   },
   "confirmReset": { "message": "Reset semua pengaturan dan filter?" },
   "cancelBtn": { "message": "Batal" },
   "confirmBtn": { "message": "Konfirmasi" },
   "onboardingHeading": { "message": "Selamat datang di YouTubeMyTube" },
   "onboardingBody": {
-    "message": "Pilih bagian di kiri untuk memblokir kanal, video, komentar, atau seluruh area. Anda juga dapat memblokir langsung di YouTube melalui menu pemutar atau popup toolbar. Perubahan diterapkan saat Anda menekan Simpan."
+    "message": "Pilih bagian di kiri untuk memblokir kanal, video, komentar, atau seluruh area. Konten juga dapat diblokir langsung di YouTube melalui menu pemutar atau popup toolbar."
   },
   "onboardingDismiss": { "message": "Mengerti" },
 
@@ -71,13 +69,13 @@
   "thTitle": { "message": "Judul" },
   "titleFiltersLabel": { "message": "Filter video fuzzy" },
   "titleFiltersHelp": {
-    "message": "Kata kunci atau /regex/flags, satu per baris. Dicocokkan dengan judul kartu."
+    "message": "Kata kunci atau flag regex, dicocokkan dengan judul kartu. Satu per baris."
   },
   "titleFiltersPlaceholder": { "message": "clickbait\n/\\bspoilers?\\b/i" },
 
   "commentFiltersLabel": { "message": "Filter komentar fuzzy" },
   "commentFiltersHelp": {
-    "message": "Kata kunci atau /regex/flags, satu per baris. Dicocokkan dengan penulis dan teks komentar."
+    "message": "Kata kunci atau flag regex, dicocokkan dengan penulis dan teks komentar. Satu per baris."
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
@@ -113,13 +111,17 @@
   "areaHomePageTitle": { "message": "Halaman beranda" },
   "areaHomePageSub": { "message": "Sembunyikan feed beranda YouTube." },
   "areaTrendingPageTitle": { "message": "Halaman trending" },
-  "areaTrendingPageSub": { "message": "Alihkan /feed/trending." },
+  "areaTrendingPageSub": { "message": "Alihkan youtube.com/feed/trending ke halaman beranda." },
   "areaExplorePageTitle": { "message": "Halaman jelajahi" },
-  "areaExplorePageSub": { "message": "Alihkan /feed/explore." },
+  "areaExplorePageSub": { "message": "Alihkan youtube.com/feed/explore ke halaman beranda." },
   "areaSubscriptionsPageTitle": { "message": "Halaman langganan" },
-  "areaSubscriptionsPageSub": { "message": "Alihkan /feed/subscriptions." },
+  "areaSubscriptionsPageSub": {
+    "message": "Alihkan youtube.com/feed/subscriptions ke halaman beranda."
+  },
   "areaShortsPageTitle": { "message": "Halaman Shorts" },
-  "areaShortsPageSub": { "message": "Alihkan /shorts dan tautan Short langsung." },
+  "areaShortsPageSub": {
+    "message": "Alihkan youtube.com/shorts dan tautan Short langsung ke halaman beranda."
+  },
   "areaShortsShelfTitle": { "message": "Rak Shorts" },
   "areaShortsShelfSub": { "message": "Sembunyikan korsel Shorts di seluruh situs." },
   "areaMixPlaylistsTitle": { "message": "Konten Mix" },
@@ -132,12 +134,10 @@
   "areaRelatedVideosSub": { "message": "Sembunyikan bilah samping halaman tonton." },
   "areaPromoSectionsTitle": { "message": "Spanduk promosi" },
   "areaPromoSectionsSub": {
-    "message": "Sembunyikan spanduk promosi dan rak penemuan seperti Premium, keanggotaan, dan Jelajahi topik lainnya."
+    "message": "Sembunyikan spanduk dan rak penemuan, seperti Premium, keanggotaan, dan Jelajahi topik lainnya."
   },
   "areaPaidVideosTitle": { "message": "Video berbayar" },
-  "areaPaidVideosSub": {
-    "message": "Sembunyikan film dan acara berbayar."
-  },
+  "areaPaidVideosSub": { "message": "Sembunyikan video berbayar." },
 
   "reasonVideoBlocked": { "message": "Video ini diblokir." },
   "reasonChannelBlocked": { "message": "Saluran ini diblokir." },
@@ -231,5 +231,5 @@
     "message": "File itu bukan cadangan YouTubeMyTube atau BlockTube."
   },
   "importTooLarge": { "message": "Berkas ini terlalu besar untuk diimpor." },
-  "confirmImport": { "message": "Impor berkas ini? Perubahan yang belum disimpan akan hilang." }
+  "confirmImport": { "message": "Impor berkas ini? Perubahan yang belum disimpan akan diganti." }
 }

@@ -28,7 +28,7 @@
   "save": { "message": "Enregistrer" },
   "discard": { "message": "Annuler les modifications" },
   "saveFailed": {
-    "message": "Impossible d'enregistrer les modifications. Vos modifications restent non enregistrées."
+    "message": "Impossible d'enregistrer les modifications. Les modifications restent non enregistrées."
   },
   "loadFailed": {
     "message": "Impossible de charger les paramètres enregistrés. Rouvrez cette page."
@@ -38,14 +38,14 @@
     "message": "Les paramètres ont été modifiés dans un autre onglet ou depuis le menu YouTube. Rechargez pour les conserver ou enregistrez pour les écraser."
   },
   "permissionWarning": {
-    "message": "YouTubeMyTube n'a pas accès à YouTube, donc rien n'est bloqué. Autorisez l'accès à youtube.com dans les paramètres d'extensions du navigateur, puis rechargez les onglets YouTube."
+    "message": "YouTubeMyTube n'a pas reçu l'autorisation d'accéder à YouTube. Autorisez l'accès dans les paramètres d'extensions du navigateur, puis rechargez les onglets."
   },
   "confirmReset": { "message": "Réinitialiser tous les paramètres et filtres ?" },
   "cancelBtn": { "message": "Annuler" },
   "confirmBtn": { "message": "Confirmer" },
   "onboardingHeading": { "message": "Bienvenue dans YouTubeMyTube" },
   "onboardingBody": {
-    "message": "Choisissez une section à gauche pour bloquer des chaînes, des vidéos, des commentaires ou des zones entières. Vous pouvez aussi bloquer directement depuis YouTube via le menu du lecteur ou le popup de la barre d'outils. Les modifications sont appliquées lorsque vous cliquez sur Enregistrer."
+    "message": "Choisissez une section à gauche pour bloquer des chaînes, des vidéos, des commentaires ou des zones entières. Le contenu peut aussi être bloqué directement depuis YouTube via le menu du lecteur ou le popup de la barre d'outils."
   },
   "onboardingDismiss": { "message": "Compris" },
 
@@ -73,13 +73,13 @@
   "thTitle": { "message": "Titre" },
   "titleFiltersLabel": { "message": "Filtrage flou des vidéos" },
   "titleFiltersHelp": {
-    "message": "Mots-clés ou /regex/flags, un par ligne. Comparés aux titres des vignettes."
+    "message": "Mots-clés ou drapeaux regex, comparés aux titres des vignettes. Un par ligne."
   },
   "titleFiltersPlaceholder": { "message": "clickbait\n/\\bspoilers?\\b/i" },
 
   "commentFiltersLabel": { "message": "Filtrage flou des commentaires" },
   "commentFiltersHelp": {
-    "message": "Mots-clés ou /regex/flags, un par ligne. Comparés aux auteurs et au texte des commentaires."
+    "message": "Mots-clés ou drapeaux regex, comparés aux auteurs et au texte des commentaires. Un par ligne."
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
@@ -119,13 +119,19 @@
   "areaHomePageTitle": { "message": "Page d'accueil" },
   "areaHomePageSub": { "message": "Masque le fil d'accueil de YouTube." },
   "areaTrendingPageTitle": { "message": "Page Tendances" },
-  "areaTrendingPageSub": { "message": "Redirige /feed/trending." },
+  "areaTrendingPageSub": {
+    "message": "Redirige youtube.com/feed/trending vers la page d'accueil."
+  },
   "areaExplorePageTitle": { "message": "Page Explorer" },
-  "areaExplorePageSub": { "message": "Redirige /feed/explore." },
+  "areaExplorePageSub": { "message": "Redirige youtube.com/feed/explore vers la page d'accueil." },
   "areaSubscriptionsPageTitle": { "message": "Page Abonnements" },
-  "areaSubscriptionsPageSub": { "message": "Redirige /feed/subscriptions." },
+  "areaSubscriptionsPageSub": {
+    "message": "Redirige youtube.com/feed/subscriptions vers la page d'accueil."
+  },
   "areaShortsPageTitle": { "message": "Pages Shorts" },
-  "areaShortsPageSub": { "message": "Redirige /shorts et les liens directs vers les Shorts." },
+  "areaShortsPageSub": {
+    "message": "Redirige youtube.com/shorts et les liens Shorts directs vers la page d'accueil."
+  },
   "areaShortsShelfTitle": { "message": "Étagères Shorts" },
   "areaShortsShelfSub": { "message": "Masque les carrousels Shorts sur tout le site." },
   "areaMixPlaylistsTitle": { "message": "Contenu Mix" },
@@ -140,12 +146,10 @@
   "areaRelatedVideosSub": { "message": "Masque la barre latérale des pages de visionnage." },
   "areaPromoSectionsTitle": { "message": "Bannières promotionnelles" },
   "areaPromoSectionsSub": {
-    "message": "Masque les bannières promotionnelles et les étagères de découverte comme Premium, les adhésions et Explorer plus de sujets."
+    "message": "Masque les bannières et les étagères de découverte, comme Premium, les adhésions et Explorer plus de sujets."
   },
   "areaPaidVideosTitle": { "message": "Vidéos payantes" },
-  "areaPaidVideosSub": {
-    "message": "Masquer les films et séries payants."
-  },
+  "areaPaidVideosSub": { "message": "Masquer les vidéos payantes." },
 
   "reasonVideoBlocked": { "message": "Cette vidéo est bloquée." },
   "reasonChannelBlocked": { "message": "Cette chaîne est bloquée." },
@@ -246,6 +250,6 @@
   },
   "importTooLarge": { "message": "Fichier trop volumineux pour l’importation." },
   "confirmImport": {
-    "message": "Importer ce fichier ? Les modifications non enregistrées seront perdues."
+    "message": "Importer ce fichier ? Les modifications non enregistrées seront remplacées."
   }
 }

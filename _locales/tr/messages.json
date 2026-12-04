@@ -27,21 +27,21 @@
   "unsavedChanges": { "message": "Kaydedilmemiş değişiklikler" },
   "save": { "message": "Kaydet" },
   "discard": { "message": "Değişiklikleri geri al" },
-  "saveFailed": { "message": "Değişiklikler kaydedilemedi. Düzenlemeleriniz hâlâ kaydedilmedi." },
+  "saveFailed": { "message": "Değişiklikler kaydedilemedi. Düzenlemeler hâlâ kaydedilmedi." },
   "loadFailed": { "message": "Kaydedilen ayarlar yüklenemedi. Bu sayfayı yeniden açın." },
   "reload": { "message": "Yeniden yükle" },
   "conflictWarning": {
     "message": "Ayarlar başka bir sekmede veya YouTube menüsünden değiştirildi. Korumak için yeniden yükleyin, üzerine yazmak için kaydedin."
   },
   "permissionWarning": {
-    "message": "YouTubeMyTube'nin YouTube erişimi yok, bu yüzden hiçbir şey engellenmiyor. Tarayıcının uzantı ayarlarından youtube.com erişimine izin verin, ardından YouTube sekmelerini yenileyin."
+    "message": "YouTubeMyTube'ye YouTube'a erişim izni verilmedi. Tarayıcının uzantı ayarlarından erişime izin verin, ardından sekmeleri yenileyin."
   },
   "confirmReset": { "message": "Tüm ayarlar ve filtreler sıfırlansın mı?" },
   "cancelBtn": { "message": "İptal" },
   "confirmBtn": { "message": "Onayla" },
   "onboardingHeading": { "message": "YouTubeMyTube'a hoş geldiniz" },
   "onboardingBody": {
-    "message": "Kanalları, videoları, yorumları veya tüm alanları engellemek için soldan bir bölüm seçin. Ayrıca oynatıcı menüsünü veya araç çubuğu açılır penceresini kullanarak doğrudan YouTube'da da engelleyebilirsiniz. Değişiklikler Kaydet'e bastığınızda uygulanır."
+    "message": "Kanalları, videoları, yorumları veya tüm alanları engellemek için soldan bir bölüm seçin. İçerik ayrıca oynatıcı menüsü veya araç çubuğu açılır penceresi kullanılarak doğrudan YouTube'da da engellenebilir."
   },
   "onboardingDismiss": { "message": "Anladım" },
 
@@ -69,13 +69,13 @@
   "thTitle": { "message": "Başlık" },
   "titleFiltersLabel": { "message": "Videoları bulanık filtrele" },
   "titleFiltersHelp": {
-    "message": "Anahtar sözcükler veya /regex/flags, satır başına bir tane. Kart başlıklarıyla eşleştirilir."
+    "message": "Anahtar sözcükler veya regex bayrakları, kart başlıklarıyla eşleştirilir. Satır başına bir tane."
   },
   "titleFiltersPlaceholder": { "message": "clickbait\n/\\bspoilers?\\b/i" },
 
   "commentFiltersLabel": { "message": "Yorumları bulanık filtrele" },
   "commentFiltersHelp": {
-    "message": "Anahtar sözcükler veya /regex/flags, satır başına bir tane. Yorum yazarları ve metniyle eşleştirilir."
+    "message": "Anahtar sözcükler veya regex bayrakları, yorum yazarları ve metniyle eşleştirilir. Satır başına bir tane."
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
@@ -111,13 +111,17 @@
   "areaHomePageTitle": { "message": "Ana sayfa" },
   "areaHomePageSub": { "message": "YouTube ana akışını gizle." },
   "areaTrendingPageTitle": { "message": "Trendler sayfası" },
-  "areaTrendingPageSub": { "message": "/feed/trending'e yönlendir." },
+  "areaTrendingPageSub": { "message": "youtube.com/feed/trending'i ana sayfaya yönlendir." },
   "areaExplorePageTitle": { "message": "Keşfet sayfası" },
-  "areaExplorePageSub": { "message": "/feed/explore'a yönlendir." },
+  "areaExplorePageSub": { "message": "youtube.com/feed/explore'u ana sayfaya yönlendir." },
   "areaSubscriptionsPageTitle": { "message": "Abonelikler sayfası" },
-  "areaSubscriptionsPageSub": { "message": "/feed/subscriptions'a yönlendir." },
+  "areaSubscriptionsPageSub": {
+    "message": "youtube.com/feed/subscriptions'ı ana sayfaya yönlendir."
+  },
   "areaShortsPageTitle": { "message": "Shorts sayfaları" },
-  "areaShortsPageSub": { "message": "/shorts ve doğrudan Short bağlantılarına yönlendir." },
+  "areaShortsPageSub": {
+    "message": "youtube.com/shorts ve doğrudan Short bağlantılarını ana sayfaya yönlendir."
+  },
   "areaShortsShelfTitle": { "message": "Shorts rafları" },
   "areaShortsShelfSub": { "message": "Site genelinde Shorts karusellerini gizle." },
   "areaMixPlaylistsTitle": { "message": "Mix içeriği" },
@@ -132,12 +136,10 @@
   "areaRelatedVideosSub": { "message": "İzleme sayfası kenar çubuğunu gizle." },
   "areaPromoSectionsTitle": { "message": "Promosyon banner'ları" },
   "areaPromoSectionsSub": {
-    "message": "Premium, üyelikler ve Daha fazla konu keşfet gibi promosyon banner'larını ve keşif raflarını gizle."
+    "message": "Premium, üyelikler ve Daha fazla konu keşfet gibi banner'ları ve keşif raflarını gizle."
   },
   "areaPaidVideosTitle": { "message": "Ücretli videolar" },
-  "areaPaidVideosSub": {
-    "message": "Ücretli filmleri ve dizileri gizle."
-  },
+  "areaPaidVideosSub": { "message": "Ücretli videoları gizle." },
 
   "reasonVideoBlocked": { "message": "Bu video engellendi." },
   "reasonChannelBlocked": { "message": "Bu kanal engellendi." },
@@ -236,6 +238,6 @@
   },
   "importTooLarge": { "message": "Dosya içe aktarılamayacak kadar büyük." },
   "confirmImport": {
-    "message": "Bu dosya içe aktarılsın mı? Kaydedilmemiş değişiklikler kaybolacak."
+    "message": "Bu dosya içe aktarılsın mı? Kaydedilmemiş değişiklikler değiştirilecek."
   }
 }

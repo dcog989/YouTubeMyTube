@@ -27,21 +27,21 @@
   "unsavedChanges": { "message": "सहेजे नहीं गए बदलाव" },
   "save": { "message": "सहेजें" },
   "discard": { "message": "परिवर्तन रद्द करें" },
-  "saveFailed": { "message": "परिवर्तन सहेजे नहीं जा सके। आपके संपादन अभी भी सहेजे नहीं गए हैं।" },
+  "saveFailed": { "message": "परिवर्तन सहेजे नहीं जा सके। संपादन अभी भी सहेजे नहीं गए हैं।" },
   "loadFailed": { "message": "सहेजी गई सेटिंग्स लोड नहीं हो सकीं। यह पृष्ठ फिर से खोलें।" },
   "reload": { "message": "फिर लोड करें" },
   "conflictWarning": {
     "message": "सेटिंग्स किसी दूसरे टैब में या YouTube मेन्यू से बदल गई हैं। उन्हें रखने के लिए फिर लोड करें, या उन्हें बदलने के लिए सहेजें।"
   },
   "permissionWarning": {
-    "message": "YouTubeMyTube के पास YouTube तक पहुँच नहीं है, इसलिए कुछ भी ब्लॉक नहीं हो रहा है। ब्राउज़र की एक्सटेंशन सेटिंग्स में youtube.com तक पहुँच दें, फिर YouTube टैब फिर से लोड करें।"
+    "message": "YouTubeMyTube को YouTube तक पहुँचने की अनुमति नहीं दी गई है। ब्राउज़र की एक्सटेंशन सेटिंग्स में पहुँच दें, फिर टैब फिर से लोड करें।"
   },
   "confirmReset": { "message": "सभी सेटिंग्स और फ़िल्टर रीसेट करें?" },
   "cancelBtn": { "message": "रद्द करें" },
   "confirmBtn": { "message": "पुष्टि करें" },
   "onboardingHeading": { "message": "YouTubeMyTube में आपका स्वागत है" },
   "onboardingBody": {
-    "message": "चैनल, वीडियो, टिप्पणियाँ या पूरे क्षेत्र ब्लॉक करने के लिए बाईं ओर एक अनुभाग चुनें। आप प्लेयर मेनू या टूलबार पॉपअप से सीधे YouTube पर भी ब्लॉक कर सकते हैं। Save दबाने पर बदलाव लागू होते हैं।"
+    "message": "चैनल, वीडियो, टिप्पणियाँ या पूरे क्षेत्र ब्लॉक करने के लिए बाईं ओर एक अनुभाग चुनें। सामग्री को प्लेयर मेनू या टूलबार पॉपअप से सीधे YouTube पर भी ब्लॉक किया जा सकता है।"
   },
   "onboardingDismiss": { "message": "समझ गया" },
 
@@ -69,13 +69,13 @@
   "thTitle": { "message": "शीर्षक" },
   "titleFiltersLabel": { "message": "फ़ज़ी वीडियो फ़िल्टर" },
   "titleFiltersHelp": {
-    "message": "कीवर्ड या /regex/flags, प्रति पंक्ति एक। कार्ड शीर्षकों से मिलान किया जाता है।"
+    "message": "कीवर्ड या regex फ़्लैग, कार्ड शीर्षकों से मिलान किए जाते हैं। प्रति पंक्ति एक।"
   },
   "titleFiltersPlaceholder": { "message": "clickbait\n/\\bspoilers?\\b/i" },
 
   "commentFiltersLabel": { "message": "फ़ज़ी टिप्पणी फ़िल्टर" },
   "commentFiltersHelp": {
-    "message": "कीवर्ड या /regex/flags, प्रति पंक्ति एक। टिप्पणी लेखकों और टेक्स्ट से मिलान किया जाता है।"
+    "message": "कीवर्ड या regex फ़्लैग, टिप्पणी लेखकों और टेक्स्ट से मिलान किए जाते हैं। प्रति पंक्ति एक।"
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
@@ -111,13 +111,17 @@
   "areaHomePageTitle": { "message": "होम पेज" },
   "areaHomePageSub": { "message": "YouTube होम फ़ीड छिपाएँ।" },
   "areaTrendingPageTitle": { "message": "ट्रेंडिंग पेज" },
-  "areaTrendingPageSub": { "message": "/feed/trending पर रीडायरेक्ट करें।" },
+  "areaTrendingPageSub": { "message": "youtube.com/feed/trending को होम पेज पर रीडायरेक्ट करें।" },
   "areaExplorePageTitle": { "message": "एक्सप्लोर पेज" },
-  "areaExplorePageSub": { "message": "/feed/explore पर रीडायरेक्ट करें।" },
+  "areaExplorePageSub": { "message": "youtube.com/feed/explore को होम पेज पर रीडायरेक्ट करें।" },
   "areaSubscriptionsPageTitle": { "message": "सदस्यता पेज" },
-  "areaSubscriptionsPageSub": { "message": "/feed/subscriptions पर रीडायरेक्ट करें।" },
+  "areaSubscriptionsPageSub": {
+    "message": "youtube.com/feed/subscriptions को होम पेज पर रीडायरेक्ट करें।"
+  },
   "areaShortsPageTitle": { "message": "Shorts पेज" },
-  "areaShortsPageSub": { "message": "/shorts और सीधे Short लिंक पर रीडायरेक्ट करें।" },
+  "areaShortsPageSub": {
+    "message": "youtube.com/shorts और सीधे Short लिंक को होम पेज पर रीडायरेक्ट करें।"
+  },
   "areaShortsShelfTitle": { "message": "Shorts शेल्फ़" },
   "areaShortsShelfSub": { "message": "पूरी साइट पर Shorts कैरोसेल छिपाएँ।" },
   "areaMixPlaylistsTitle": { "message": "मिक्स सामग्री" },
@@ -130,12 +134,10 @@
   "areaRelatedVideosSub": { "message": "वॉच पेज का साइडबार छिपाएँ।" },
   "areaPromoSectionsTitle": { "message": "प्रोमो बैनर" },
   "areaPromoSectionsSub": {
-    "message": "प्रोमो बैनर और खोज शेल्फ़ जैसे Premium, सदस्यताएँ और और विषय एक्सप्लोर करें छिपाएँ।"
+    "message": "बैनर और खोज शेल्फ़ छिपाएँ, जैसे Premium, सदस्यताएँ तथा और विषय एक्सप्लोर करें।"
   },
   "areaPaidVideosTitle": { "message": "भुगतान वाले वीडियो" },
-  "areaPaidVideosSub": {
-    "message": "भुगतान करके देखने वाली फ़िल्में और शो छिपाएँ।"
-  },
+  "areaPaidVideosSub": { "message": "भुगतान करके देखने वाले वीडियो छिपाएँ।" },
 
   "reasonVideoBlocked": { "message": "यह वीडियो ब्लॉक है।" },
   "reasonChannelBlocked": { "message": "यह चैनल ब्लॉक है।" },
@@ -227,5 +229,5 @@
   "importNative": { "message": "YouTubeMyTube सेटिंग्स आयात की गईं।" },
   "importUnknown": { "message": "यह फ़ाइल YouTubeMyTube या BlockTube बैकअप नहीं है।" },
   "importTooLarge": { "message": "यह फ़ाइल आयात करने के लिए बहुत बड़ी है।" },
-  "confirmImport": { "message": "यह फ़ाइल आयात करें? सहेजे न गए बदलाव खो जाएँगे।" }
+  "confirmImport": { "message": "यह फ़ाइल आयात करें? सहेजे न गए बदलाव प्रतिस्थापित कर दिए जाएँगे।" }
 }

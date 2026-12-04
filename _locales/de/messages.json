@@ -28,7 +28,7 @@
   "save": { "message": "Speichern" },
   "discard": { "message": "Änderungen verwerfen" },
   "saveFailed": {
-    "message": "Änderungen konnten nicht gespeichert werden. Deine Bearbeitungen bleiben ungespeichert."
+    "message": "Änderungen konnten nicht gespeichert werden. Änderungen bleiben ungespeichert."
   },
   "loadFailed": {
     "message": "Gespeicherte Einstellungen konnten nicht geladen werden. Öffne diese Seite erneut."
@@ -38,14 +38,14 @@
     "message": "Die Einstellungen wurden in einem anderen Tab oder über das YouTube-Menü geändert. Lade neu, um sie zu behalten, oder speichere, um sie zu überschreiben."
   },
   "permissionWarning": {
-    "message": "YouTubeMyTube hat keinen Zugriff auf YouTube, daher wird nichts blockiert. Erlaube den Website-Zugriff auf youtube.com in den Erweiterungseinstellungen des Browsers und lade die YouTube-Tabs neu."
+    "message": "YouTubeMyTube wurde keine Berechtigung für den Zugriff auf YouTube erteilt. Erlaube den Zugriff in den Erweiterungseinstellungen des Browsers und lade die Tabs neu."
   },
   "confirmReset": { "message": "Alle Einstellungen und Filter zurücksetzen?" },
   "cancelBtn": { "message": "Abbrechen" },
   "confirmBtn": { "message": "Bestätigen" },
   "onboardingHeading": { "message": "Willkommen bei YouTubeMyTube" },
   "onboardingBody": {
-    "message": "Wähle links einen Bereich, um Kanäle, Videos, Kommentare oder ganze Seiten zu blockieren. Du kannst auch direkt auf YouTube über das Player-Menü oder das Symbol in der Symbolleiste blockieren. Änderungen werden mit „Speichern“ übernommen."
+    "message": "Wähle links einen Abschnitt, um Kanäle, Videos, Kommentare oder ganze Bereiche zu blockieren. Inhalte lassen sich auch direkt auf YouTube über das Player-Menü oder das Symbol in der Symbolleiste blockieren."
   },
   "onboardingDismiss": { "message": "Verstanden" },
 
@@ -73,13 +73,13 @@
   "thTitle": { "message": "Titel" },
   "titleFiltersLabel": { "message": "Videos unscharf filtern" },
   "titleFiltersHelp": {
-    "message": "Schlüsselwörter oder /regex/flags, eines pro Zeile. Abgleich mit Kartentiteln."
+    "message": "Schlüsselwörter oder Regex-Flags, abgeglichen mit Kartentiteln. Eines pro Zeile."
   },
   "titleFiltersPlaceholder": { "message": "clickbait\n/\\bspoilers?\\b/i" },
 
   "commentFiltersLabel": { "message": "Kommentare unscharf filtern" },
   "commentFiltersHelp": {
-    "message": "Schlüsselwörter oder /regex/flags, eines pro Zeile. Abgleich mit Kommentarautoren und -text."
+    "message": "Schlüsselwörter oder Regex-Flags, abgeglichen mit Kommentarautoren und -text. Eines pro Zeile."
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
@@ -119,13 +119,17 @@
   "areaHomePageTitle": { "message": "Startseite" },
   "areaHomePageSub": { "message": "Blendet den YouTube-Startfeed aus." },
   "areaTrendingPageTitle": { "message": "Trending-Seite" },
-  "areaTrendingPageSub": { "message": "Leitet /feed/trending um." },
+  "areaTrendingPageSub": { "message": "Leitet youtube.com/feed/trending zur Startseite um." },
   "areaExplorePageTitle": { "message": "Entdecken-Seite" },
-  "areaExplorePageSub": { "message": "Leitet /feed/explore um." },
+  "areaExplorePageSub": { "message": "Leitet youtube.com/feed/explore zur Startseite um." },
   "areaSubscriptionsPageTitle": { "message": "Abos-Seite" },
-  "areaSubscriptionsPageSub": { "message": "Leitet /feed/subscriptions um." },
+  "areaSubscriptionsPageSub": {
+    "message": "Leitet youtube.com/feed/subscriptions zur Startseite um."
+  },
   "areaShortsPageTitle": { "message": "Shorts-Seiten" },
-  "areaShortsPageSub": { "message": "Leitet /shorts und direkte Short-Links um." },
+  "areaShortsPageSub": {
+    "message": "Leitet youtube.com/shorts und direkte Short-Links zur Startseite um."
+  },
   "areaShortsShelfTitle": { "message": "Shorts-Regale" },
   "areaShortsShelfSub": { "message": "Blendet Shorts-Karussells auf der ganzen Website aus." },
   "areaMixPlaylistsTitle": { "message": "Mix-Inhalte" },
@@ -138,12 +142,10 @@
   "areaRelatedVideosSub": { "message": "Blendet die Seitenleiste der Watch-Seite aus." },
   "areaPromoSectionsTitle": { "message": "Werbebanner" },
   "areaPromoSectionsSub": {
-    "message": "Blendet Werbebanner und Entdecken-Regale wie Premium, Mitgliedschaften und Weitere Themen entdecken aus."
+    "message": "Blendet Banner und Entdecken-Regale aus, etwa Premium, Mitgliedschaften und Weitere Themen entdecken."
   },
   "areaPaidVideosTitle": { "message": "Kostenpflichtige Videos" },
-  "areaPaidVideosSub": {
-    "message": "Kostenpflichtige Filme und Serien ausblenden."
-  },
+  "areaPaidVideosSub": { "message": "Kostenpflichtige Videos ausblenden." },
 
   "reasonVideoBlocked": { "message": "Dieses Video ist blockiert." },
   "reasonChannelBlocked": { "message": "Dieser Kanal ist blockiert." },
@@ -244,6 +246,6 @@
   },
   "importTooLarge": { "message": "Die Datei ist zu groß für den Import." },
   "confirmImport": {
-    "message": "Diese Datei importieren? Nicht gespeicherte Änderungen gehen verloren."
+    "message": "Diese Datei importieren? Nicht gespeicherte Änderungen werden ersetzt."
   }
 }

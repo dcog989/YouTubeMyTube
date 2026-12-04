@@ -27,7 +27,7 @@
   "unsavedChanges": { "message": "Niezapisane zmiany" },
   "save": { "message": "Zapisz" },
   "discard": { "message": "Odrzuć zmiany" },
-  "saveFailed": { "message": "Nie udało się zapisać zmian. Twoje zmiany pozostają niezapisane." },
+  "saveFailed": { "message": "Nie udało się zapisać zmian. Zmiany pozostają niezapisane." },
   "loadFailed": {
     "message": "Nie udało się wczytać zapisanych ustawień. Otwórz tę stronę ponownie."
   },
@@ -36,14 +36,14 @@
     "message": "Ustawienia zmieniono w innej karcie lub z menu YouTube. Odśwież, aby je zachować, albo zapisz, aby je nadpisać."
   },
   "permissionWarning": {
-    "message": "YouTubeMyTube nie ma dostępu do YouTube, więc nic nie jest blokowane. Zezwól na dostęp do youtube.com w ustawieniach rozszerzeń przeglądarki, a następnie odśwież karty YouTube."
+    "message": "YouTubeMyTube nie ma uprawnień dostępu do YouTube. Zezwól na dostęp w ustawieniach rozszerzeń przeglądarki, a następnie odśwież karty."
   },
   "confirmReset": { "message": "Zresetować wszystkie ustawienia i filtry?" },
   "cancelBtn": { "message": "Anuluj" },
   "confirmBtn": { "message": "Potwierdź" },
   "onboardingHeading": { "message": "Witamy w YouTubeMyTube" },
   "onboardingBody": {
-    "message": "Wybierz sekcję po lewej, aby blokować kanały, filmy, komentarze lub całe obszary. Możesz też blokować bezpośrednio na YouTube, korzystając z menu odtwarzacza lub wyskakującego okienka na pasku narzędzi. Zmiany są stosowane po kliknięciu Zapisz."
+    "message": "Wybierz sekcję po lewej, aby blokować kanały, filmy, komentarze lub całe obszary. Treści można też blokować bezpośrednio na YouTube, korzystając z menu odtwarzacza lub wyskakującego okienka na pasku narzędzi."
   },
   "onboardingDismiss": { "message": "Rozumiem" },
 
@@ -71,13 +71,13 @@
   "thTitle": { "message": "Tytuł" },
   "titleFiltersLabel": { "message": "Filtrowanie filmów rozmyte" },
   "titleFiltersHelp": {
-    "message": "Słowa kluczowe lub /regex/flags, po jednym w wierszu. Dopasowywane do tytułów kart."
+    "message": "Słowa kluczowe lub flagi regex, dopasowywane do tytułów kart. Po jednym w wierszu."
   },
   "titleFiltersPlaceholder": { "message": "clickbait\n/\\bspoilers?\\b/i" },
 
   "commentFiltersLabel": { "message": "Filtrowanie komentarzy rozmyte" },
   "commentFiltersHelp": {
-    "message": "Słowa kluczowe lub /regex/flags, po jednym w wierszu. Dopasowywane do autorów i treści komentarzy."
+    "message": "Słowa kluczowe lub flagi regex, dopasowywane do autorów i treści komentarzy. Po jednym w wierszu."
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
@@ -115,13 +115,17 @@
   "areaHomePageTitle": { "message": "Strona główna" },
   "areaHomePageSub": { "message": "Ukryj kanał główny YouTube." },
   "areaTrendingPageTitle": { "message": "Strona Na czasie" },
-  "areaTrendingPageSub": { "message": "Przekieruj /feed/trending." },
+  "areaTrendingPageSub": { "message": "Przekieruj youtube.com/feed/trending na stronę główną." },
   "areaExplorePageTitle": { "message": "Strona Odkrywaj" },
-  "areaExplorePageSub": { "message": "Przekieruj /feed/explore." },
+  "areaExplorePageSub": { "message": "Przekieruj youtube.com/feed/explore na stronę główną." },
   "areaSubscriptionsPageTitle": { "message": "Strona subskrypcji" },
-  "areaSubscriptionsPageSub": { "message": "Przekieruj /feed/subscriptions." },
+  "areaSubscriptionsPageSub": {
+    "message": "Przekieruj youtube.com/feed/subscriptions na stronę główną."
+  },
   "areaShortsPageTitle": { "message": "Strony Shorts" },
-  "areaShortsPageSub": { "message": "Przekieruj /shorts i bezpośrednie linki Shorts." },
+  "areaShortsPageSub": {
+    "message": "Przekieruj youtube.com/shorts i bezpośrednie linki Shorts na stronę główną."
+  },
   "areaShortsShelfTitle": { "message": "Półki Shorts" },
   "areaShortsShelfSub": { "message": "Ukryj karuzele Shorts w całej witrynie." },
   "areaMixPlaylistsTitle": { "message": "Treści Mix" },
@@ -134,12 +138,10 @@
   "areaRelatedVideosSub": { "message": "Ukryj pasek boczny strony oglądania." },
   "areaPromoSectionsTitle": { "message": "Banery promocyjne" },
   "areaPromoSectionsSub": {
-    "message": "Ukryj banery promocyjne i półki odkrywania, takie jak Premium, członkostwa i Odkrywaj więcej tematów."
+    "message": "Ukryj banery i półki odkrywania, takie jak Premium, członkostwa i Odkrywaj więcej tematów."
   },
   "areaPaidVideosTitle": { "message": "Płatne filmy" },
-  "areaPaidVideosSub": {
-    "message": "Ukryj płatne filmy i seriale."
-  },
+  "areaPaidVideosSub": { "message": "Ukryj płatne filmy." },
 
   "reasonVideoBlocked": { "message": "Ten film jest zablokowany." },
   "reasonChannelBlocked": { "message": "Ten kanał jest zablokowany." },
@@ -233,5 +235,5 @@
     "message": "Ten plik nie jest kopią zapasową YouTubeMyTube ani BlockTube."
   },
   "importTooLarge": { "message": "Plik jest zbyt duży, aby go zaimportować." },
-  "confirmImport": { "message": "Zaimportować ten plik? Niezapisane zmiany zostaną utracone." }
+  "confirmImport": { "message": "Zaimportować ten plik? Niezapisane zmiany zostaną zastąpione." }
 }

@@ -28,7 +28,7 @@
   "save": { "message": "Opslaan" },
   "discard": { "message": "Wijzigingen verwerpen" },
   "saveFailed": {
-    "message": "Wijzigingen konden niet worden opgeslagen. Je bewerkingen blijven onopgeslagen."
+    "message": "Wijzigingen konden niet worden opgeslagen. Bewerkingen blijven onopgeslagen."
   },
   "loadFailed": {
     "message": "Opgeslagen instellingen konden niet worden geladen. Open deze pagina opnieuw."
@@ -38,14 +38,14 @@
     "message": "De instellingen zijn gewijzigd in een ander tabblad of via het YouTube-menu. Herlaad om ze te behouden, of sla op om ze te overschrijven."
   },
   "permissionWarning": {
-    "message": "YouTubeMyTube heeft geen toegang tot YouTube, dus er wordt niets geblokkeerd. Sta toegang tot youtube.com toe in de extensie-instellingen van de browser en herlaad de YouTube-tabbladen."
+    "message": "YouTubeMyTube heeft geen toestemming gekregen voor toegang tot YouTube. Sta toegang toe in de extensie-instellingen van de browser en herlaad de tabbladen."
   },
   "confirmReset": { "message": "Alle instellingen en filters resetten?" },
   "cancelBtn": { "message": "Annuleren" },
   "confirmBtn": { "message": "Bevestigen" },
   "onboardingHeading": { "message": "Welkom bij YouTubeMyTube" },
   "onboardingBody": {
-    "message": "Kies links een sectie om kanalen, video's, reacties of hele gebieden te blokkeren. Je kunt ook direct op YouTube blokkeren via het spelermenu of de pop-up in de werkbalk. Wijzigingen worden toegepast wanneer je op Opslaan klikt."
+    "message": "Kies links een sectie om kanalen, video's, reacties of hele gebieden te blokkeren. Inhoud kan ook direct op YouTube worden geblokkeerd via het spelermenu of de pop-up in de werkbalk."
   },
   "onboardingDismiss": { "message": "Begrepen" },
 
@@ -73,13 +73,13 @@
   "thTitle": { "message": "Titel" },
   "titleFiltersLabel": { "message": "Video's fuzzy filteren" },
   "titleFiltersHelp": {
-    "message": "Trefwoorden of /regex/flags, één per regel. Vergeleken met kaarttitels."
+    "message": "Trefwoorden of regex-flags, vergeleken met kaarttitels. Eén per regel."
   },
   "titleFiltersPlaceholder": { "message": "clickbait\n/\\bspoilers?\\b/i" },
 
   "commentFiltersLabel": { "message": "Reacties fuzzy filteren" },
   "commentFiltersHelp": {
-    "message": "Trefwoorden of /regex/flags, één per regel. Vergeleken met auteurs en tekst van reacties."
+    "message": "Trefwoorden of regex-flags, vergeleken met auteurs en tekst van reacties. Eén per regel."
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
@@ -117,13 +117,21 @@
   "areaHomePageTitle": { "message": "Startpagina" },
   "areaHomePageSub": { "message": "Verberg de YouTube-startfeed." },
   "areaTrendingPageTitle": { "message": "Trendingpagina" },
-  "areaTrendingPageSub": { "message": "Verwijs door naar /feed/trending." },
+  "areaTrendingPageSub": {
+    "message": "Verwijst youtube.com/feed/trending door naar de startpagina."
+  },
   "areaExplorePageTitle": { "message": "Verkennen-pagina" },
-  "areaExplorePageSub": { "message": "Verwijs door naar /feed/explore." },
+  "areaExplorePageSub": {
+    "message": "Verwijst youtube.com/feed/explore door naar de startpagina."
+  },
   "areaSubscriptionsPageTitle": { "message": "Abonnementenpagina" },
-  "areaSubscriptionsPageSub": { "message": "Verwijs door naar /feed/subscriptions." },
+  "areaSubscriptionsPageSub": {
+    "message": "Verwijst youtube.com/feed/subscriptions door naar de startpagina."
+  },
   "areaShortsPageTitle": { "message": "Shorts-pagina's" },
-  "areaShortsPageSub": { "message": "Verwijs door naar /shorts en directe Short-links." },
+  "areaShortsPageSub": {
+    "message": "Verwijst youtube.com/shorts en directe Short-links door naar de startpagina."
+  },
   "areaShortsShelfTitle": { "message": "Shorts-schappen" },
   "areaShortsShelfSub": { "message": "Verberg Shorts-carrousels op de hele site." },
   "areaMixPlaylistsTitle": { "message": "Mix-inhoud" },
@@ -136,12 +144,10 @@
   "areaRelatedVideosSub": { "message": "Verberg de zijbalk van de watchpagina." },
   "areaPromoSectionsTitle": { "message": "Promobanners" },
   "areaPromoSectionsSub": {
-    "message": "Verberg promobanners en ontdekkingsschappen zoals Premium, lidmaatschappen en Meer onderwerpen verkennen."
+    "message": "Verbergt banners en ontdekkingsschappen, zoals Premium, lidmaatschappen en Meer onderwerpen verkennen."
   },
   "areaPaidVideosTitle": { "message": "Betaalde video's" },
-  "areaPaidVideosSub": {
-    "message": "Verberg betaalde films en series."
-  },
+  "areaPaidVideosSub": { "message": "Verberg betaalde video's." },
 
   "reasonVideoBlocked": { "message": "Deze video is geblokkeerd." },
   "reasonChannelBlocked": { "message": "Dit kanaal is geblokkeerd." },
@@ -240,6 +246,6 @@
   },
   "importTooLarge": { "message": "Dat bestand is te groot om te importeren." },
   "confirmImport": {
-    "message": "Dit bestand importeren? Niet-opgeslagen wijzigingen gaan verloren."
+    "message": "Dit bestand importeren? Niet-opgeslagen wijzigingen worden vervangen."
   }
 }

@@ -28,7 +28,7 @@
   "save": { "message": "Salva" },
   "discard": { "message": "Annulla modifiche" },
   "saveFailed": {
-    "message": "Impossibile salvare le modifiche. Le tue modifiche restano non salvate."
+    "message": "Impossibile salvare le modifiche. Le modifiche restano non salvate."
   },
   "loadFailed": {
     "message": "Impossibile caricare le impostazioni salvate. Riapri questa pagina."
@@ -38,14 +38,14 @@
     "message": "Le impostazioni sono cambiate in un'altra scheda o dal menu di YouTube. Ricarica per conservarle o salva per sovrascriverle."
   },
   "permissionWarning": {
-    "message": "YouTubeMyTube non ha accesso a YouTube, quindi non viene bloccato nulla. Consenti l'accesso a youtube.com nelle impostazioni delle estensioni del browser, poi ricarica le schede di YouTube."
+    "message": "YouTubeMyTube non ha l'autorizzazione per accedere a YouTube. Consenti l'accesso nelle impostazioni delle estensioni del browser, poi ricarica le schede."
   },
   "confirmReset": { "message": "Reimpostare tutte le impostazioni e i filtri?" },
   "cancelBtn": { "message": "Annulla" },
   "confirmBtn": { "message": "Conferma" },
   "onboardingHeading": { "message": "Benvenuto in YouTubeMyTube" },
   "onboardingBody": {
-    "message": "Scegli una sezione a sinistra per bloccare canali, video, commenti o intere aree. Puoi anche bloccare direttamente da YouTube usando il menu del player o il popup della barra degli strumenti. Le modifiche vengono applicate quando premi Salva."
+    "message": "Scegli una sezione a sinistra per bloccare canali, video, commenti o intere aree. I contenuti possono anche essere bloccati direttamente da YouTube usando il menu del player o il popup della barra degli strumenti."
   },
   "onboardingDismiss": { "message": "Ho capito" },
 
@@ -73,13 +73,13 @@
   "thTitle": { "message": "Titolo" },
   "titleFiltersLabel": { "message": "Filtro fuzzy dei video" },
   "titleFiltersHelp": {
-    "message": "Parole chiave o /regex/flags, una per riga. Confrontate con i titoli delle schede."
+    "message": "Parole chiave o flag regex, confrontate con i titoli delle schede. Una per riga."
   },
   "titleFiltersPlaceholder": { "message": "clickbait\n/\\bspoilers?\\b/i" },
 
   "commentFiltersLabel": { "message": "Filtro fuzzy dei commenti" },
   "commentFiltersHelp": {
-    "message": "Parole chiave o /regex/flags, una per riga. Confrontate con autori e testo dei commenti."
+    "message": "Parole chiave o flag regex, confrontate con autori e testo dei commenti. Una per riga."
   },
   "commentFiltersPlaceholder": { "message": "spammer\n/free\\s+crypto/i" },
 
@@ -119,13 +119,19 @@
   "areaHomePageTitle": { "message": "Home page" },
   "areaHomePageSub": { "message": "Nasconde il feed della home di YouTube." },
   "areaTrendingPageTitle": { "message": "Pagina Tendenze" },
-  "areaTrendingPageSub": { "message": "Reindirizza /feed/trending." },
+  "areaTrendingPageSub": {
+    "message": "Reindirizza youtube.com/feed/trending alla pagina iniziale."
+  },
   "areaExplorePageTitle": { "message": "Pagina Esplora" },
-  "areaExplorePageSub": { "message": "Reindirizza /feed/explore." },
+  "areaExplorePageSub": { "message": "Reindirizza youtube.com/feed/explore alla pagina iniziale." },
   "areaSubscriptionsPageTitle": { "message": "Pagina Iscrizioni" },
-  "areaSubscriptionsPageSub": { "message": "Reindirizza /feed/subscriptions." },
+  "areaSubscriptionsPageSub": {
+    "message": "Reindirizza youtube.com/feed/subscriptions alla pagina iniziale."
+  },
   "areaShortsPageTitle": { "message": "Pagine Short" },
-  "areaShortsPageSub": { "message": "Reindirizza /shorts e i link diretti agli Short." },
+  "areaShortsPageSub": {
+    "message": "Reindirizza youtube.com/shorts e i link diretti agli Short alla pagina iniziale."
+  },
   "areaShortsShelfTitle": { "message": "Scaffali Short" },
   "areaShortsShelfSub": { "message": "Nasconde i caroselli Short in tutto il sito." },
   "areaMixPlaylistsTitle": { "message": "Contenuti Mix" },
@@ -142,12 +148,10 @@
   },
   "areaPromoSectionsTitle": { "message": "Banner promozionali" },
   "areaPromoSectionsSub": {
-    "message": "Nasconde banner promozionali e scaffali di scoperta come Premium, abbonamenti ed Esplora altri argomenti."
+    "message": "Nasconde banner e scaffali di scoperta, come Premium, abbonamenti ed Esplora altri argomenti."
   },
   "areaPaidVideosTitle": { "message": "Video a pagamento" },
-  "areaPaidVideosSub": {
-    "message": "Nascondi film e serie a pagamento."
-  },
+  "areaPaidVideosSub": { "message": "Nascondi video a pagamento." },
 
   "reasonVideoBlocked": { "message": "Questo video è bloccato." },
   "reasonChannelBlocked": { "message": "Questo canale è bloccato." },
@@ -245,5 +249,7 @@
     "message": "Il file non è un backup YouTubeMyTube o BlockTube."
   },
   "importTooLarge": { "message": "Il file è troppo grande per l’importazione." },
-  "confirmImport": { "message": "Importare questo file? Le modifiche non salvate andranno perse." }
+  "confirmImport": {
+    "message": "Importare questo file? Le modifiche non salvate verranno sostituite."
+  }
 }
