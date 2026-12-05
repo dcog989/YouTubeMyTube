@@ -230,11 +230,12 @@ html.ytb-hide-mixes
     ytd-radio-renderer,
     ytd-compact-radio-renderer,
     ytm-radio-renderer,
-    ytm-compact-radio-renderer,
-    yt-lockup-view-model:has(yt-collection-thumbnail-view-model):has(a[href*="list=RD"])
+    ytm-compact-radio-renderer
   ),
+/* :has() cannot nest, so the mix lockup is matched on its own; a nested check
+   through the rich item invalidated the whole rule. */
 html.ytb-hide-mixes
-  yt-lockup-view-model:has(yt-collection-thumbnail-view-model):has(a[href*="list=RD"]),
+yt-lockup-view-model:has(yt-collection-thumbnail-view-model):has(a[href*="list=RD"]),
 html.ytb-hide-mixes .ytp-videowall-still[data-is-mix="true"],
 html.ytb-hide-mixes a[data-is-list="true"] {
   display: none !important;
