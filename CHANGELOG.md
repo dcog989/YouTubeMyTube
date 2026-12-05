@@ -3,6 +3,18 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.23.2 - 2026-12-05
+#### Bug Fixes
+- (**content**) keep the mix-card rule valid - (3292caf) - dcog989
+- (**taplo**) match excludes in nested directories - (9dd4cba) - dcog989
+#### Continuous Integration
+- (**deps**) bump the actions group with 2 updates - (e0036c7) - dependabot[bot]
+#### Miscellaneous Chores
+- (**i18n**) refine UI labels, descriptions - (725fcd9) - dcog989
+- updates - (ec5b87b) - dcog989
+
+- - -
+
 ## v0.23.1 - 2026-12-04
 #### Bug Fixes
 - stop treating every radio-seeded video as a mix - (349d9d1) - dcog989
