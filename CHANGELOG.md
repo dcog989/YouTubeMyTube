@@ -3,6 +3,16 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.23.3 - 2026-12-08
+#### Bug Fixes
+- (**content**) hide paid movie search cards - (906a59a) - dcog989
+- (**menu**) re-inject when the shared popup reopens without a re-render - (86b1919) - dcog989
+#### Miscellaneous Chores
+- exclude .copier-answers.yml from yamlfmt - (8cbf9e0) - dcog989
+- updates - (d3b2da3) - dcog989
+
+- - -
+
 ## v0.23.2 - 2026-12-05
 #### Bug Fixes
 - (**content**) keep the mix-card rule valid - (3292caf) - dcog989
