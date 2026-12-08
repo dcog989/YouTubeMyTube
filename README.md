@@ -1,6 +1,6 @@
 # YouTubeMyTube
 
-Firefox / Chrome extension that blocks YouTube videos, channels, users, Shorts, comments.
+A browser extension to block YouTube videos, channels, users, Shorts, comments. Available for [Firefox](#Firefox) and [Chrome](#Chrome).
 
 ![screenshot](assets/screen-1.webp)
 
@@ -10,7 +10,7 @@ Firefox / Chrome extension that blocks YouTube videos, channels, users, Shorts, 
 - Block videos by ID or title.
 - Block comments by author or content.
 - Block content-areas: home feed, Shorts, Trending, Explore, Subscriptions, Mix content, comments, live chat, paid videos.
-- Block/Unblock entries via YouTube `...` menus or the toolbar popup.
+- Block/Unblock entries via YouTube `...` menus or browser toolbar popup.
 - Instant filter for channel and video lists.
 - Import/export settings; supports import of *BlockTube* backups.
 - Automatic backup of last non-empty filters; only removed on *Reset* or uninstall.
@@ -23,7 +23,7 @@ Firefox / Chrome extension that blocks YouTube videos, channels, users, Shorts, 
 
 ### Firefox
 
-[Install from Mozilla Addons](https://addons.mozilla.org/en-GB/firefox/addon/youtubemytube/)
+[Install from Mozilla Addons](https://addons.mozilla.org/en-US/firefox/addon/youtubemytube/)
 
 ### Chrome
 
@@ -82,4 +82,4 @@ Temporary load it in Firefox: `about:debugging#/runtime/this-firefox` → Load T
 
 ## License
 
-[GNU GPL-3.0](LICENSE).
+[GNU GPL v3](LICENSE).
