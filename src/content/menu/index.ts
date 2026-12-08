@@ -57,6 +57,26 @@ export function createMenuInjector(deps: {
     }
   }
 
+  // The shared popup can reopen without re-stamping its rows: applying YouTube
+  // search filters re-renders the cards but keeps one popup and its old items,
+  // so no child is added and a popup without our rows would never get them.
+  // Watch the popup's visibility to catch every open, whatever rendered it.
+  function observePopupOpens(): void {
+    const observer = new MutationObserver((records) => {
+      for (const record of records) {
+        const popup = record.target;
+        if (!(popup instanceof Element) || !popup.matches(MENU_POPUP_SELECTOR)) continue;
+        if (popup.getAttribute('aria-hidden') === 'true') continue;
+        batcher.add(popup);
+      }
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['aria-hidden'],
+      subtree: true,
+    });
+  }
+
   function handleInjectedClick(event: MouseEvent): void {
     const target = eventTarget(event);
     if (!target) return;
@@ -84,6 +104,7 @@ export function createMenuInjector(deps: {
     window.addEventListener('pointerdown', refreshTriggeredMenu, true);
     // Keyboard activation fires a click without a pointerdown; rebuild for it too.
     window.addEventListener('click', refreshTriggeredMenu, true);
+    observePopupOpens();
     observeRoot(document.documentElement, (element) => batcher.add(element));
     scanExisting(document, MENU_ITEM_SELECTOR, (element) => batcher.add(element));
   }
