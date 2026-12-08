@@ -297,3 +297,9 @@ html.ytb-hide-paid
   ):has(.ytBadgeShapeCommerce) {
   display: none !important;
 }
+
+/* Search movie cards signal a purchase through #offer-buttons rather than the
+   commerce badge that free-with-ads cards use. */
+html.ytb-hide-paid :is(ytd-movie-renderer, ytd-compact-movie-renderer):has(#offer-buttons button) {
+  display: none !important;
+}
