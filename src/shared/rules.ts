@@ -186,6 +186,8 @@ function mergeChannelEntry(stored: ChannelEntry, meta: ChannelEntry): void {
   if (meta.id) stored.id = meta.id.trim();
   if (meta.name && !stored.name) stored.name = meta.name.trim();
   if (meta.handle) stored.handle = normalizeHandle(meta.handle);
+  if (stored.id && stored.name) delete stored.lookupFailed;
+  else if (meta.lookupFailed) stored.lookupFailed = true;
 }
 
 // Batch add with the same merge rules as `addChannel`, but indexed so importing

@@ -54,15 +54,22 @@ function pickChannels(value: unknown): ChannelEntry[] {
 function pickVideos(value: unknown): VideoEntry[] {
   if (!Array.isArray(value)) return [];
   const result: VideoEntry[] = [];
-  const ids = new Set<string>();
+  const byId = new Map<string, VideoEntry>();
   for (const item of value) {
     if (!isRecord(item)) continue;
     const id = pickString(item.id);
     const title = pickString(item.title);
-    if (!id || ids.has(id)) continue;
-    ids.add(id);
+    if (!id) continue;
+    const existing = byId.get(id);
+    if (existing) {
+      if (!existing.title && title) existing.title = title;
+      if (existing.title) delete existing.lookupFailed;
+      else if (item.lookupFailed === true) existing.lookupFailed = true;
+      continue;
+    }
     const entry: VideoEntry = { id, title };
-    if (item.lookupFailed === true) entry.lookupFailed = true;
+    if (item.lookupFailed === true && !title) entry.lookupFailed = true;
+    byId.set(id, entry);
     result.push(entry);
   }
   return result;

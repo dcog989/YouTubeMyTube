@@ -44,6 +44,54 @@ describe('normalizeState', () => {
     expect(state.rules.videos).toEqual([{ id: 'abc', title: 'A' }]);
   });
 
+  it('merges duplicate video rows instead of dropping their title', () => {
+    const state = normalizeState({
+      rules: {
+        videos: [
+          { id: 'abc', title: '', lookupFailed: true },
+          { id: 'abc', title: 'A' },
+        ],
+      },
+    });
+    expect(state.rules.videos).toEqual([{ id: 'abc', title: 'A' }]);
+  });
+
+  it('keeps a video failure flag while duplicates carry no title', () => {
+    const state = normalizeState({
+      rules: {
+        videos: [
+          { id: 'abc', title: '' },
+          { id: 'abc', title: '', lookupFailed: true },
+        ],
+      },
+    });
+    expect(state.rules.videos).toEqual([{ id: 'abc', title: '', lookupFailed: true }]);
+  });
+
+  it('merges duplicate channel rows and keeps the failure flag only while incomplete', () => {
+    const completed = normalizeState({
+      rules: {
+        channels: [
+          { id: 'UC1', name: '', handle: '', lookupFailed: true },
+          { id: 'UC1', name: 'Music', handle: '' },
+        ],
+      },
+    });
+    expect(completed.rules.channels).toEqual([{ id: 'UC1', name: 'Music', handle: '' }]);
+
+    const incomplete = normalizeState({
+      rules: {
+        channels: [
+          { id: 'UC1', name: '', handle: '' },
+          { id: 'UC1', name: '', handle: '', lookupFailed: true },
+        ],
+      },
+    });
+    expect(incomplete.rules.channels).toEqual([
+      { id: 'UC1', name: '', handle: '', lookupFailed: true },
+    ]);
+  });
+
   it('normalizes channel handles so they are not double-prefixed', () => {
     const state = normalizeState({ rules: { channels: [{ id: '', handle: '@Foo' }] } });
     expect(state.rules.channels[0]).toEqual({ id: '', name: '', handle: 'foo' });
