@@ -3,9 +3,8 @@ import {
   applyChannelIdEdit,
   applyVideoIdEdit,
   channelAddStep,
-  videoLookupApplies,
+  pendingChannel,
 } from '../src/options/lookup';
-import { defaultRules } from '../src/shared/defaults';
 
 const before = { id: '', name: '', handle: 'somechannel' };
 const stored = { id: '', name: '', handle: 'somechannel' };
@@ -45,14 +44,16 @@ describe('channelAddStep', () => {
   });
 });
 
-describe('videoLookupApplies', () => {
-  it('skips a video that was removed or had its id edited', () => {
-    const rules = defaultRules();
-    const entry = { id: 'abc', title: '' };
-    rules.videos.push(entry);
-    expect(videoLookupApplies(rules, entry, 'abc')).toBe(true);
-    expect(videoLookupApplies(rules, entry, 'different')).toBe(false);
-    expect(videoLookupApplies(rules, { id: 'gone', title: '' }, 'gone')).toBe(false);
+describe('pendingChannel', () => {
+  it('finds the pending row after the rules object is replaced', () => {
+    const channels = [{ id: '', name: '', handle: 'somechannel' }];
+    const cloned = structuredClone(channels);
+    expect(pendingChannel(cloned, before)).toBe(cloned[0]);
+  });
+
+  it('returns undefined when the row was edited or removed', () => {
+    expect(pendingChannel([{ ...stored, handle: 'other' }], before)).toBeUndefined();
+    expect(pendingChannel([], before)).toBeUndefined();
   });
 });
 

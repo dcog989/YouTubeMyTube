@@ -1,5 +1,5 @@
 import { type ChannelMeta, parseBlockInput } from '../shared/resolve';
-import type { ChannelEntry, FilterRules, VideoEntry } from '../shared/types';
+import type { ChannelEntry, VideoEntry } from '../shared/types';
 import { CHANNEL_ID, normalizeHandle, parseYouTubeUrl } from '../shared/url';
 
 export interface ChannelSnapshot {
@@ -26,8 +26,14 @@ export function channelAddStep(
   return handle && !meta.name && !meta.id ? 'not-found' : 'apply';
 }
 
-export function videoLookupApplies(rules: FilterRules, entry: VideoEntry, id: string): boolean {
-  return rules.videos.includes(entry) && entry.id === id;
+export function pendingChannel(
+  channels: ChannelEntry[],
+  before: ChannelSnapshot,
+): ChannelEntry | undefined {
+  return channels.find(
+    (channel) =>
+      channel.id === before.id && channel.name === before.name && channel.handle === before.handle,
+  );
 }
 
 interface ChannelIdEdit {

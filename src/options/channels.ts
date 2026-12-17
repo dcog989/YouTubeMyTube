@@ -5,9 +5,9 @@ import type { ChannelEntry } from '../shared/types';
 import { byId } from '../shared/ui';
 import { setStatus } from './dom';
 import { createEntityPanel, removeLabelFor } from './entity-table';
-import { applyChannelIdEdit, channelAddStep } from './lookup';
+import { applyChannelIdEdit, channelAddStep, pendingChannel } from './lookup';
 import { createTableSorter, type SortColumns } from './sort';
-import { getDraft, setDirty } from './state';
+import { draftMatchesSaved, getDraft, setDirty } from './state';
 
 function channelValue(channel: ChannelEntry, key: string): string {
   if (key === 'name') return channel.name;
@@ -56,39 +56,47 @@ export function renderChannels(force = false): void {
   panel.render(force);
 }
 
+let legacyAddInFlight = false;
+
 // Legacy /c/ and /user/ URLs carry no id or handle, so the page has to say
 // which channel they belong to before an entry can be added.
 async function addLegacyChannel(path: string, raw: string): Promise<void> {
-  setStatus('channel-status', t('channelsLooking'), true);
-
-  let meta: ChannelMeta | null;
+  if (legacyAddInFlight) return;
+  legacyAddInFlight = true;
   try {
-    meta = await resolveChannelMeta({ path });
-  } catch {
-    setStatus('channel-status', t('channelsLookupFailed'), false);
-    return;
-  }
-  if (!meta || (!meta.id && !meta.name && !meta.handle)) {
-    setStatus('channel-status', t('channelsNotFound', raw), false);
-    return;
-  }
+    setStatus('channel-status', t('channelsLooking'), true);
 
-  const added = addChannelRule(getDraft().rules, {
-    id: meta.id,
-    name: meta.name,
-    handle: meta.handle,
-  });
-  if (!added) {
-    setStatus('channel-status', t('channelsAlready'), false);
-    return;
-  }
+    let meta: ChannelMeta | null;
+    try {
+      meta = await resolveChannelMeta({ path });
+    } catch {
+      setStatus('channel-status', t('channelsLookupFailed'), false);
+      return;
+    }
+    if (!meta || (!meta.id && !meta.name && !meta.handle)) {
+      setStatus('channel-status', t('channelsNotFound', raw), false);
+      return;
+    }
 
-  // The lookup can take seconds; a value typed meanwhile must survive it.
-  const input = byId<HTMLInputElement>('channel-add');
-  if (input.value.trim() === raw) input.value = '';
-  renderChannels(true);
-  setDirty(true);
-  setStatus('channel-status', meta.name ? t('addedNamed', meta.name) : t('channelsAdded'), true);
+    const added = addChannelRule(getDraft().rules, {
+      id: meta.id,
+      name: meta.name,
+      handle: meta.handle,
+    });
+    if (!added) {
+      setStatus('channel-status', t('channelsAlready'), false);
+      return;
+    }
+
+    // The lookup can take seconds; a value typed meanwhile must survive it.
+    const input = byId<HTMLInputElement>('channel-add');
+    if (input.value.trim() === raw) input.value = '';
+    renderChannels();
+    setDirty(true);
+    setStatus('channel-status', meta.name ? t('addedNamed', meta.name) : t('channelsAdded'), true);
+  } finally {
+    legacyAddInFlight = false;
+  }
 }
 
 export async function addChannel(): Promise<void> {
@@ -110,48 +118,59 @@ export async function addChannel(): Promise<void> {
   const handle = parsed.handle ?? '';
   const name = parsed.name ?? '';
   const entry: ChannelEntry = { id, name, handle };
+  const previous = findChannel(draft.rules, entry);
+  const previousSnapshot: ChannelEntry | null = previous ? { ...previous } : null;
   if (!addChannelRule(draft.rules, entry)) {
     setStatus('channel-status', t('channelsAlready'), false);
     return;
   }
+  const previousKept = previous ? draft.rules.channels.includes(previous) : false;
 
   input.value = '';
   setDirty(true);
 
   const stored = findChannel(draft.rules, entry);
   if (!stored) {
-    renderChannels(true);
+    renderChannels();
     setStatus('channel-status', t('channelsAdded'), true);
     return;
   }
 
   setStatus('channel-status', t('channelsLooking'), true);
 
-  const liveChannels = (): ChannelEntry[] | null => {
-    const channels = getDraft().rules.channels;
-    return channels.includes(stored) ? channels : null;
-  };
   const before = { id: stored.id, name: stored.name, handle: stored.handle };
 
   try {
     const bareHandle =
       Boolean(handle) && !raw.startsWith('@') && !raw.includes('/') && !raw.includes(':');
     const meta = await resolveChannelMeta({ id, handle, name });
-    const channels = liveChannels();
-    const step = channelAddStep(channels ? stored : undefined, before, handle, meta);
-    if (step === 'stale' || !channels) {
+    const channels = getDraft().rules.channels;
+    const current = pendingChannel(channels, before);
+    const step = channelAddStep(current, before, handle, meta);
+    if (step === 'stale' || !current) {
       setStatus('channel-status', '', true);
       return;
     }
     if (step === 'not-found') {
-      const index = channels.indexOf(stored);
-      if (index !== -1) channels.splice(index, 1);
+      if (previousSnapshot && previousKept) {
+        current.id = previousSnapshot.id;
+        current.name = previousSnapshot.name;
+        current.handle = previousSnapshot.handle;
+        if (previousSnapshot.lookupFailed) current.lookupFailed = true;
+        else delete current.lookupFailed;
+      } else if (!previousSnapshot) {
+        const index = channels.indexOf(current);
+        if (index !== -1) channels.splice(index, 1);
+      }
       renderChannels();
-      setDirty(true);
+      setDirty(!draftMatchesSaved());
       setStatus('channel-status', t('channelsNotFound', bareHandle ? raw : `@${handle}`), false);
       return;
     }
-    const outcome = applyResolvedMeta(getDraft().rules, stored, meta);
+    const outcome = applyResolvedMeta(getDraft().rules, current, meta);
+    if (outcome === 'merged' && !current.name && (current.id || current.handle)) {
+      current.lookupFailed = true;
+    }
     renderChannels();
     setDirty(true);
     if (outcome === 'conflict') {
@@ -160,7 +179,7 @@ export async function addChannel(): Promise<void> {
     }
     setStatus(
       'channel-status',
-      stored.name ? t('addedNamed', stored.name) : t('channelsAdded'),
+      current.name ? t('addedNamed', current.name) : t('channelsAdded'),
       true,
     );
   } catch {

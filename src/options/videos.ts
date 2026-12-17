@@ -1,11 +1,11 @@
 import { t } from '../shared/i18n';
 import { parseBlockInput, resolveVideoTitle } from '../shared/resolve';
-import { addVideo as addVideoRule } from '../shared/rules';
+import { addVideo as addVideoRule, findVideo } from '../shared/rules';
 import type { VideoEntry } from '../shared/types';
 import { byId } from '../shared/ui';
 import { setStatus } from './dom';
 import { createEntityPanel, removeLabelFor } from './entity-table';
-import { applyVideoIdEdit, videoLookupApplies } from './lookup';
+import { applyVideoIdEdit } from './lookup';
 import { createTableSorter, type SortColumns } from './sort';
 import { getDraft, setDirty } from './state';
 
@@ -72,14 +72,20 @@ export async function addVideo(): Promise<void> {
   const id = entry.id;
   try {
     const title = await resolveVideoTitle(id);
-    if (!videoLookupApplies(getDraft().rules, entry, id)) {
+    const video = findVideo(getDraft().rules, id);
+    if (!video) {
       setStatus('video-status', '', true);
       return;
     }
-    if (title) entry.title = title;
+    if (title) {
+      video.title = title;
+      delete video.lookupFailed;
+    } else {
+      video.lookupFailed = true;
+    }
     renderVideos();
     setDirty(true);
-    setStatus('video-status', entry.title ? t('addedNamed', entry.title) : t('videosAdded'), true);
+    setStatus('video-status', video.title ? t('addedNamed', video.title) : t('videosAdded'), true);
   } catch {
     renderVideos();
     setStatus('video-status', t('videosFetchFailed'), false);

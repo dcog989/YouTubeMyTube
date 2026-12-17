@@ -3,6 +3,7 @@ import {
   beginSave,
   commit,
   discardChanges,
+  draftMatchesSaved,
   failSave,
   finishSave,
   getDraft,
@@ -55,6 +56,15 @@ describe('options draft saving', () => {
     mocks.elements.clear();
     commit(defaultState());
     setDirty(false);
+  });
+
+  it('reports when the draft matches the saved snapshot again', () => {
+    commit(defaultState());
+    expect(draftMatchesSaved()).toBe(true);
+    getDraft().rules.videos.push({ id: 'aaaaaaaaaaa', title: '' });
+    expect(draftMatchesSaved()).toBe(false);
+    getDraft().rules.videos.splice(0, 1);
+    expect(draftMatchesSaved()).toBe(true);
   });
 
   it('lets the caller clear the dirty flag when the draft matches the worker write', () => {

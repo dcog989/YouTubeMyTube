@@ -29,6 +29,10 @@ export function isDirty(): boolean {
   return dirty;
 }
 
+export function draftMatchesSaved(): boolean {
+  return JSON.stringify(normalizeState(draft)) === savedSnapshot;
+}
+
 export function isSaving(): boolean {
   return saving;
 }
