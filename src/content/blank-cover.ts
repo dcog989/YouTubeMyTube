@@ -65,6 +65,7 @@ export function createBlankCover(options: {
   let playerBox: HTMLElement | null = null;
   let currentKey: string | null = null;
   let lease: PlaybackLease | null = null;
+  let retryReason: Reason | undefined;
 
   function thumbnailForPage(): string {
     const videoId = parseYouTubeUrl(window.location.href).videoId;
@@ -136,6 +137,7 @@ export function createBlankCover(options: {
     observer = null;
     playerBox = null;
     currentKey = null;
+    retryReason = undefined;
     cover?.remove();
     cover = null;
   }
@@ -152,11 +154,12 @@ export function createBlankCover(options: {
   // document_start can run before <body> exists; the class already hides the
   // video, so retry until the cover has a host instead of waiting for `load`.
   function retryWhenBody(reason?: Reason): void {
+    retryReason = reason;
     if (bodyFrame !== 0) return;
     bodyFrame = requestAnimationFrame(() => {
       bodyFrame = 0;
-      if (document.body) set(true, reason);
-      else retryWhenBody(reason);
+      if (document.body) set(true, retryReason);
+      else retryWhenBody(retryReason);
     });
   }
 
@@ -172,6 +175,8 @@ export function createBlankCover(options: {
     const passive = parseYouTubeUrl(window.location.href).kind === 'shorts';
     if (cover) cover.classList.toggle(PASSIVE_COVER_CLASS, passive);
     if (cover?.isConnected && key !== null && currentKey === key) {
+      // Same rule reason on a new video: refresh the thumbnail before returning.
+      cover.style.setProperty('--ytb-thumbnail', thumbnailForPage());
       // The player can appear after the first placement attempt; keep following it.
       watchBox();
       place();

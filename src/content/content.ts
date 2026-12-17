@@ -6,7 +6,6 @@ import { onLocalStorageChanged, readState, readStateConfirmed } from '../shared/
 import type { BlockerState } from '../shared/types';
 import { parseYouTubeUrl } from '../shared/url';
 import { applyAreas } from './apply-areas';
-import { VIDEO_BLANK_CLASS } from './blank-cover';
 import { forEachShadowRoot, hasAncestorIn } from './dom';
 import { currentContext } from './entity';
 import { createEvaluator, PENDING_KINDS } from './evaluate';
@@ -24,11 +23,15 @@ import { applyDecision, store } from './store';
 const SETTLE_REFRESH_MS = [3000, 10000];
 
 async function init(): Promise<void> {
-  // Hide the player before storage responds and again on SPA navigation; the
-  // evaluator releases it once a final decision is possible, so a blocked video
-  // never reaches the screen. Music has no player microdata to decide from, so
-  // it would stay hidden.
+  // Show the pending blank cover before storage responds and again on SPA
+  // navigation; its playback lease pauses the video, and the evaluator replaces
+  // or clears it once a final decision is possible, so a blocked video never
+  // reaches the screen or plays audio. Music has no player microdata to decide
+  // from, so it would stay hidden.
   const onMusic = window.location.hostname === 'music.youtube.com';
+
+  const guard = createPlaybackGuard();
+  const overlay = createOverlayFeedback(guard, (state) => applyState(state));
 
   function hidePendingPlayer(): void {
     if (onMusic) return;
@@ -36,13 +39,11 @@ async function init(): Promise<void> {
     // Before storage answers there is no snapshot yet, so the cover is applied.
     if (snapshot && !snapshot.state.settings.enabled) return;
     if (!PENDING_KINDS.has(parseYouTubeUrl(window.location.href).kind)) return;
-    document.documentElement.classList.add(VIDEO_BLANK_CLASS);
+    overlay.requestBlank(true);
   }
 
   hidePendingPlayer();
 
-  const guard = createPlaybackGuard();
-  const overlay = createOverlayFeedback(guard, (state) => applyState(state));
   const channelCache = createChannelCache();
   const evaluator = createEvaluator({ store, overlay });
   const filter = createFilterEngine({ store, channelCache, evaluate: () => evaluator.schedule() });
