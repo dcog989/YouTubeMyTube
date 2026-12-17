@@ -32,9 +32,10 @@ const SUPPORTED_KINDS: ReadonlySet<ParsedUrl['kind']> = new Set([
 
 const VIDEO_KINDS: ReadonlySet<ParsedUrl['kind']> = new Set(['video', 'shorts', 'live', 'embed']);
 
-// Hide before the first decision on pages that render a player early. The
-// Shorts cover is passive, so the pager still scrolls while it is shown.
-export const PENDING_KINDS: ReadonlySet<ParsedUrl['kind']> = new Set(['video', 'live', 'shorts']);
+// Hide before the first decision on pages that render a player early. Shorts
+// swap videos by scrolling without a navigation, so holding them pending would
+// flash and pause every new Short; a blocked Short is covered once matched.
+export const PENDING_KINDS: ReadonlySet<ParsedUrl['kind']> = new Set(['video', 'live']);
 
 // A full-page overlay would swallow the Shorts pager's scroll input, and the
 // full-page channel overlay hides the page UI a video block only needs to cover.
@@ -55,8 +56,11 @@ export function needsIdentity(rules: CompiledRules): boolean {
 // Every field the rules depend on must be present: a title says nothing about a
 // channel-id rule, and a channel says nothing about a title filter.
 export function hasRequiredIdentity(entity: Entity, rules: CompiledRules): boolean {
-  if (rules.channelIds.size > 0 && !entity.channelId) return false;
-  if (rules.handles.size > 0 && !entity.handle) return false;
+  // Channel entries with both an id and a handle populate both sets, but either
+  // form identifies the page; requiring both held every Shorts video pending.
+  if (rules.channelIds.size > 0 || rules.handles.size > 0) {
+    if (!entity.channelId && !entity.handle) return false;
+  }
   if (rules.channelNames.size > 0) {
     // A strong identity skips strong name rules; only weak name-only rows still
     // read the display name once the id or handle is known.

@@ -67,7 +67,7 @@ describe('createEvaluator', () => {
   it('clears the channel overlay and blanks while the required identity is missing', () => {
     const state = defaultState();
     state.rules.channels.push({ id: BLOCKED_CHANNEL, name: 'Blocked', handle: '' });
-    stubWindow('https://www.youtube.com/shorts/abcdefghijk');
+    stubWindow('https://www.youtube.com/watch?v=abcdefghijk');
     context({ videoId: 'abcdefghijk' });
     const overlay = makeOverlay();
     const evaluator = createEvaluator({ store: makeStore(state), overlay });
@@ -78,6 +78,18 @@ describe('createEvaluator', () => {
     expect(overlay.requestBlank).toHaveBeenCalledTimes(1);
     expect(overlay.requestBlank).toHaveBeenCalledWith(true);
     expect(overlay.showChannel).not.toHaveBeenCalled();
+  });
+
+  it('does not hold a Shorts video pending while its identity is missing', () => {
+    const state = defaultState();
+    state.rules.channels.push({ id: BLOCKED_CHANNEL, name: 'Blocked', handle: '' });
+    stubWindow('https://www.youtube.com/shorts/abcdefghijk');
+    context({ videoId: 'abcdefghijk' });
+    const overlay = makeOverlay();
+    createEvaluator({ store: makeStore(state), overlay }).schedule();
+
+    expect(overlay.clear).toHaveBeenCalledTimes(1);
+    expect(overlay.requestBlank).not.toHaveBeenCalled();
   });
 
   it('blanks a blocked video and takes over a blocked channel page', () => {

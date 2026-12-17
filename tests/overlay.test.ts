@@ -126,8 +126,8 @@ describe('decidePage', () => {
 
   it('holds the player only while a video identity is missing and within the wait', () => {
     const waiting = facts({
-      kind: 'shorts',
-      path: '/shorts/abcdefghijk',
+      kind: 'video',
+      path: '/watch',
       needsIdentity: true,
       hasIdentity: false,
     });
@@ -136,6 +136,20 @@ describe('decidePage', () => {
       action: 'clear',
       resetIdentity: false,
     });
+  });
+
+  it('never delays a Shorts video for a missing identity', () => {
+    expect(
+      decidePage(
+        facts({
+          kind: 'shorts',
+          path: '/shorts/abcdefghijk',
+          href: 'https://www.youtube.com/shorts/abcdefghijk',
+          needsIdentity: true,
+          hasIdentity: false,
+        }),
+      ),
+    ).toEqual({ action: 'clear', resetIdentity: false });
   });
 
   it('does not hold a channel page for a missing identity', () => {
@@ -178,6 +192,14 @@ describe('page identity requirements', () => {
     expect(needsIdentity(channelId)).toBe(true);
     expect(hasRequiredIdentity({ title: 'A video' }, channelId)).toBe(false);
     expect(hasRequiredIdentity({ channelId: 'UCuAXFkgsw1L7xaCfnd5JJOw' }, channelId)).toBe(true);
+
+    const eitherForm = rules({
+      channelIds: new Set(['UCuAXFkgsw1L7xaCfnd5JJOw']),
+      handles: new Set(['blocked']),
+    });
+    expect(hasRequiredIdentity({ handle: 'blocked' }, eitherForm)).toBe(true);
+    expect(hasRequiredIdentity({ channelId: 'UCuAXFkgsw1L7xaCfnd5JJOw' }, eitherForm)).toBe(true);
+    expect(hasRequiredIdentity({ title: 'A video' }, eitherForm)).toBe(false);
 
     const title = rules({ titleFilters: ['spoiler'] });
     expect(hasRequiredIdentity({ channelId: 'UCuAXFkgsw1L7xaCfnd5JJOw' }, title)).toBe(false);
