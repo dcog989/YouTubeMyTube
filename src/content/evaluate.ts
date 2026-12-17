@@ -42,7 +42,7 @@ export function blockSurface(kind: ParsedUrl['kind']): 'blank' | 'channel' {
   return VIDEO_KINDS.has(kind) ? 'blank' : 'channel';
 }
 
-function needsIdentity(rules: CompiledRules): boolean {
+export function needsIdentity(rules: CompiledRules): boolean {
   return (
     rules.channelIds.size > 0 ||
     rules.handles.size > 0 ||
@@ -52,8 +52,20 @@ function needsIdentity(rules: CompiledRules): boolean {
   );
 }
 
-function hasPageIdentity(entity: Entity): boolean {
-  return Boolean(entity.channelId || entity.handle || entity.channelName || entity.title);
+// Every field the rules depend on must be present: a title says nothing about a
+// channel-id rule, and a channel says nothing about a title filter.
+export function hasRequiredIdentity(entity: Entity, rules: CompiledRules): boolean {
+  if (rules.channelIds.size > 0 && !entity.channelId) return false;
+  if (rules.handles.size > 0 && !entity.handle) return false;
+  if (rules.channelNames.size > 0) {
+    // A strong identity skips strong name rules; only weak name-only rows still
+    // read the display name once the id or handle is known.
+    const strong = Boolean(entity.channelId || entity.handle);
+    if ((!strong || rules.weakChannelNames.size > 0) && !entity.channelName) return false;
+  }
+  if (rules.titleFilters.length > 0 && !entity.title) return false;
+  if (rules.channelFilters.length > 0 && !entity.channelName && !entity.handle) return false;
+  return true;
 }
 
 function isRelevantNode(node: Element): boolean {
@@ -78,7 +90,7 @@ export interface PageFacts {
   blocked: Reason | null;
   // Whether the rules need the page's channel or title to decide.
   needsIdentity: boolean;
-  // Whether the page exposes a channel or title yet.
+  // Whether the page exposes every channel or title field the rules need.
   hasIdentity: boolean;
   // Time since the video the tab shows was first evaluated.
   waitedMs: number;
@@ -152,7 +164,7 @@ export function createEvaluator(deps: { store: Store; overlay: OverlayFeedback }
       videoId: parsed.videoId ?? null,
       blocked: result.blocked ? result.reason : null,
       needsIdentity: needsIdentity(compiled),
-      hasIdentity: hasPageIdentity(entity),
+      hasIdentity: hasRequiredIdentity(entity, compiled),
       waitedMs: performance.now() - identityWaitStart,
     });
     lastIdentity = decision.action === 'clear' && decision.resetIdentity ? null : entityKey(entity);
@@ -165,6 +177,8 @@ export function createEvaluator(deps: { store: Store; overlay: OverlayFeedback }
         deps.overlay.clear();
         return;
       case 'pending':
+        deps.overlay.clearChannel();
+        deps.overlay.requestBlank(true);
         recheck.schedule();
         return;
       case 'blank':

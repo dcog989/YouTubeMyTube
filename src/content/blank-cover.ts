@@ -60,6 +60,7 @@ export function createBlankCover(options: {
 
   let cover: HTMLElement | null = null;
   let observer: ResizeObserver | null = null;
+  let findObserver: MutationObserver | null = null;
   let placeFrame = 0;
   let bodyFrame = 0;
   let playerBox: HTMLElement | null = null;
@@ -72,10 +73,17 @@ export function createBlankCover(options: {
     return videoId ? `url("${THUMBNAIL_ORIGIN}/${videoId}/hqdefault.jpg")` : 'none';
   }
 
+  function isSizedBox(box: HTMLElement | null): box is HTMLElement {
+    if (!box) return false;
+    const rect = box.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  }
+
   function resolvePlayerBox(): HTMLElement | null {
-    if (playerBox?.isConnected) return playerBox;
+    if (playerBox?.isConnected && isSizedBox(playerBox)) return playerBox;
+    playerBox = null;
     const found = findPlayerBox();
-    playerBox = found && found.getBoundingClientRect().width > 0 ? found : null;
+    if (isSizedBox(found)) playerBox = found;
     return found;
   }
 
@@ -101,22 +109,51 @@ export function createBlankCover(options: {
     });
   }
 
-  function retryPlace(attempts: number): void {
-    if (!cover) return;
-    const box = resolvePlayerBox();
-    if (box) place();
-    if (box && box.getBoundingClientRect().width > 0) return;
-    if (attempts <= 0) return;
-    requestAnimationFrame(() => retryPlace(attempts - 1));
+  function stopFindingPlayer(): void {
+    findObserver?.disconnect();
+    findObserver = null;
   }
 
-  function watchBox(): void {
+  // An element can be inserted long after the cover, so keep watching the DOM
+  // until a player box exists instead of giving up after a few frames.
+  function watchForPlayer(): void {
+    if (findObserver || !document.body || typeof MutationObserver === 'undefined') return;
+    findObserver = new MutationObserver(() => {
+      if (!cover) return;
+      const box = resolvePlayerBox();
+      if (!box) return;
+      stopFindingPlayer();
+      watchBox(box);
+      place();
+    });
+    findObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'id', 'is-active'],
+    });
+  }
+
+  function trackPlayerBox(attempts: number): void {
+    if (!cover) return;
+    const box = resolvePlayerBox();
+    if (box) {
+      stopFindingPlayer();
+      watchBox(box);
+      place();
+    } else {
+      watchForPlayer();
+    }
+    if (isSizedBox(box) || attempts <= 0) return;
+    requestAnimationFrame(() => trackPlayerBox(attempts - 1));
+  }
+
+  function watchBox(target: HTMLElement | null = resolvePlayerBox()): void {
     observer?.disconnect();
     observer = null;
-    const box = resolvePlayerBox();
-    if (!box || typeof ResizeObserver === 'undefined') return;
+    if (!target || typeof ResizeObserver === 'undefined') return;
     observer = new ResizeObserver(() => place());
-    observer.observe(box);
+    observer.observe(target);
   }
 
   function clear(): void {
@@ -133,6 +170,7 @@ export function createBlankCover(options: {
       cancelAnimationFrame(placeFrame);
       placeFrame = 0;
     }
+    stopFindingPlayer();
     observer?.disconnect();
     observer = null;
     playerBox = null;
@@ -171,15 +209,16 @@ export function createBlankCover(options: {
       return;
     }
 
+    // Re-resolve on every decision: in-page navigation can swap the active
+    // player while the old element stays connected.
+    playerBox = null;
     const key = reason ? reasonKey(reason) : null;
     const passive = parseYouTubeUrl(window.location.href).kind === 'shorts';
     if (cover) cover.classList.toggle(PASSIVE_COVER_CLASS, passive);
     if (cover?.isConnected && key !== null && currentKey === key) {
       // Same rule reason on a new video: refresh the thumbnail before returning.
       cover.style.setProperty('--ytb-thumbnail', thumbnailForPage());
-      // The player can appear after the first placement attempt; keep following it.
-      watchBox();
-      place();
+      trackPlayerBox(10);
       return;
     }
 
@@ -200,14 +239,13 @@ export function createBlankCover(options: {
       document.body.prepend(cover);
       window.addEventListener('resize', schedulePlace, true);
       window.addEventListener('scroll', schedulePlace, true);
-      retryPlace(10);
     }
 
     cover?.style.setProperty('--ytb-thumbnail', thumbnailForPage());
     if (reason) renderContent(reason);
+    else cover?.replaceChildren();
     currentKey = key;
-    watchBox();
-    place();
+    trackPlayerBox(10);
   }
 
   return { set, clear };
