@@ -64,7 +64,7 @@ afterEach(() => {
 });
 
 describe('createEvaluator', () => {
-  it('clears the channel overlay and blanks while the required identity is missing', () => {
+  it('waits for a missing identity without covering the player', () => {
     const state = defaultState();
     state.rules.channels.push({ id: BLOCKED_CHANNEL, name: 'Blocked', handle: '' });
     stubWindow('https://www.youtube.com/watch?v=abcdefghijk');
@@ -75,8 +75,7 @@ describe('createEvaluator', () => {
     evaluator.schedule();
 
     expect(overlay.clearChannel).toHaveBeenCalledTimes(1);
-    expect(overlay.requestBlank).toHaveBeenCalledTimes(1);
-    expect(overlay.requestBlank).toHaveBeenCalledWith(true);
+    expect(overlay.requestBlank).not.toHaveBeenCalled();
     expect(overlay.showChannel).not.toHaveBeenCalled();
   });
 

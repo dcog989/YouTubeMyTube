@@ -4,11 +4,10 @@ import { normalizeState } from '../shared/normalize';
 import { onRuntimeMessage } from '../shared/runtime';
 import { onLocalStorageChanged, readState, readStateConfirmed } from '../shared/state';
 import type { BlockerState } from '../shared/types';
-import { parseYouTubeUrl } from '../shared/url';
 import { applyAreas } from './apply-areas';
 import { forEachShadowRoot, hasAncestorIn } from './dom';
 import { currentContext } from './entity';
-import { createEvaluator, PENDING_KINDS } from './evaluate';
+import { createEvaluator } from './evaluate';
 import { createFilterEngine } from './filter';
 import { createMenuInjector } from './menu';
 import { createChannelCache } from './menu/channel-cache';
@@ -23,27 +22,8 @@ import { applyDecision, store } from './store';
 const SETTLE_REFRESH_MS = [3000, 10000];
 
 async function init(): Promise<void> {
-  // Show the pending blank cover before storage responds and again on SPA
-  // navigation; its playback lease pauses the video, and the evaluator replaces
-  // or clears it once a final decision is possible, so a blocked video never
-  // reaches the screen or plays audio. Music has no player microdata to decide
-  // from, so it would stay hidden.
-  const onMusic = window.location.hostname === 'music.youtube.com';
-
   const guard = createPlaybackGuard();
   const overlay = createOverlayFeedback(guard, (state) => applyState(state));
-
-  function hidePendingPlayer(): void {
-    if (onMusic) return;
-    const snapshot = store.getSnapshot();
-    // Before storage answers there is no snapshot yet, so the cover is applied.
-    if (snapshot && !snapshot.state.settings.enabled) return;
-    if (!PENDING_KINDS.has(parseYouTubeUrl(window.location.href).kind)) return;
-    overlay.requestBlank(true);
-  }
-
-  hidePendingPlayer();
-
   const channelCache = createChannelCache();
   const evaluator = createEvaluator({ store, overlay });
   const filter = createFilterEngine({ store, channelCache, evaluate: () => evaluator.schedule() });
@@ -119,9 +99,6 @@ async function init(): Promise<void> {
   window.addEventListener('load', () => {
     void refresh();
   });
-  // Start hiding before YouTube swaps the player for the new page, so a blocked
-  // video reached in-app never plays into the first evaluation.
-  window.addEventListener('yt-navigate-start', hidePendingPlayer);
   window.addEventListener('yt-navigate-finish', () => {
     // SPA navigation changes the page identity without a network request, so
     // neither DNR nor the mutation observer re-decides the block.
@@ -132,7 +109,6 @@ async function init(): Promise<void> {
     if (document.visibilityState === 'visible') void refresh();
   });
   window.addEventListener('popstate', () => {
-    hidePendingPlayer();
     filter.rescan();
   });
 }

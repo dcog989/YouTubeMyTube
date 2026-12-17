@@ -32,9 +32,9 @@ const SUPPORTED_KINDS: ReadonlySet<ParsedUrl['kind']> = new Set([
 
 const VIDEO_KINDS: ReadonlySet<ParsedUrl['kind']> = new Set(['video', 'shorts', 'live', 'embed']);
 
-// Hide before the first decision on pages that render a player early. Shorts
-// swap videos by scrolling without a navigation, so holding them pending would
-// flash and pause every new Short; a blocked Short is covered once matched.
+// Wait for identity before deciding on pages that render a player early, without
+// covering the player yet so allowed videos never flash a blurred cover. Shorts
+// swap videos by scrolling, so they are never held pending.
 export const PENDING_KINDS: ReadonlySet<ParsedUrl['kind']> = new Set(['video', 'live']);
 
 // A full-page overlay would swallow the Shorts pager's scroll input, and the
@@ -182,7 +182,6 @@ export function createEvaluator(deps: { store: Store; overlay: OverlayFeedback }
         return;
       case 'pending':
         deps.overlay.clearChannel();
-        deps.overlay.requestBlank(true);
         recheck.schedule();
         return;
       case 'blank':
