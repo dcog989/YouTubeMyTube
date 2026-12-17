@@ -191,6 +191,14 @@ describe('service worker', () => {
     await sendMutation(mock, { kind: 'blockVideo', entry: { id: VIDEO_C, title: '' } });
     expect(JSON.stringify(mock.updates)).not.toContain(VIDEO_A);
     expect(JSON.stringify(mock.dynamicRules)).toContain(VIDEO_C);
+
+    mock.updates.length = 0;
+    const shifted = stateWith([VIDEO_A, VIDEO_B, VIDEO_C]);
+    shifted.areas.trendingPage = true;
+    await sendMutation(mock, { kind: 'replaceState', state: shifted });
+    expect(JSON.stringify(mock.updates)).not.toContain(VIDEO_A);
+    expect(JSON.stringify(mock.dynamicRules)).toContain(VIDEO_B);
+    expect(JSON.stringify(mock.dynamicRules)).toContain('https://www.youtube.com/');
   });
 
   it('ignores a mutation from another extension', async () => {

@@ -7,7 +7,7 @@ import {
 } from '../shared/backup';
 import { MUTATE_REQUEST } from '../shared/constants';
 import { defaultState } from '../shared/defaults';
-import { applyDnrRules, buildDnrRules, ruleKey, sameRules } from '../shared/dnr';
+import { applyDnrRules, buildDnrRules, ruleContentKey, sameRules } from '../shared/dnr';
 import { applyMutation, isMutation } from '../shared/mutations';
 import { normalizeState, ruleCount } from '../shared/normalize';
 import { onInstalled, onRuntimeMessage, openOptionsPage } from '../shared/runtime';
@@ -23,7 +23,7 @@ async function doSync(): Promise<void> {
   // Abort on a missing key: a transient empty read must not remove every rule.
   if (!state) return;
   const { rules: planned, dropped } = buildDnrRules(state);
-  const addRules = planned.filter((rule) => !rejectedRuleKeys.has(ruleKey(rule)));
+  const addRules = planned.filter((rule) => !rejectedRuleKeys.has(ruleContentKey(rule)));
   const existing = await browser.declarativeNetRequest.getDynamicRules();
   if (sameRules(existing, addRules)) return;
   if (dropped > 0) {
@@ -32,11 +32,11 @@ async function doSync(): Promise<void> {
     );
   }
   const removeRuleIds = existing.map((rule) => rule.id);
-  const failedRuleIds = await applyDnrRules(removeRuleIds, addRules);
+  const failedRuleIds = await applyDnrRules(removeRuleIds, addRules, existing);
   if (failedRuleIds.length > 0) {
     const failed = new Set(failedRuleIds);
     for (const rule of addRules) {
-      if (failed.has(rule.id)) rejectedRuleKeys.add(ruleKey(rule));
+      if (failed.has(rule.id)) rejectedRuleKeys.add(ruleContentKey(rule));
     }
     console.warn(
       `YouTubeMyTube: ${failedRuleIds.length} DNR rule(s) were rejected by the browser and skipped.`,

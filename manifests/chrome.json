@@ -48,7 +48,9 @@
       "matches": [
         "https://www.youtube.com/*",
         "https://m.youtube.com/*",
-        "https://music.youtube.com/*"
+        "https://music.youtube.com/*",
+        "https://youtube-nocookie.com/*",
+        "https://www.youtube-nocookie.com/*"
       ]
     }
   ],

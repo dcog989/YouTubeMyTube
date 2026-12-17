@@ -53,11 +53,15 @@ function dnrRule(id: number, entry: DnrPlanEntry): DnrRule {
   };
 }
 
+// Privacy-enhanced embeds live on a separate host with no content script, so
+// direct main-frame navigation to them needs its own host pattern.
+const EMBED_HOST_PATTERN = String.raw`^https?://(?:(?:www|m|music)\.youtube\.com|(?:www\.)?youtube-nocookie\.com)`;
+
 // Watch, live and Shorts pages render the in-page player cover. Only embeds
 // keep the redirect: the content script does not run inside the iframe.
 function videoIdPattern(videoId: string): string {
   const id = escapeRegExp(videoId);
-  return `${YOUTUBE_HOST_PATTERN}/embed/${id}(?:[/?#]|$)`;
+  return `${EMBED_HOST_PATTERN}/embed/${id}(?:[/?#]|$)`;
 }
 
 // Embeds inside another site's page are sub-frame requests, which the
@@ -245,6 +249,12 @@ export function ruleKey(rule: DnrRule): string {
   return JSON.stringify(canonicalize(rule));
 }
 
+// Rule ids come from plan position and shift when an earlier rule changes, so
+// rejections are keyed by the rule content without its id.
+export function ruleContentKey(rule: DnrRule): string {
+  return ruleKey({ ...rule, id: 0 });
+}
+
 export function sameRules(existing: DnrRule[], next: DnrRule[]): boolean {
   if (existing.length !== next.length) return false;
   const existingById = new Map(existing.map((rule) => [rule.id, rule]));
@@ -281,6 +291,7 @@ async function addRuleChunk(rules: DnrRule[], failedRuleIds: number[]): Promise<
 export async function applyDnrRules(
   removeRuleIds: number[],
   addRules: DnrRule[],
+  existingRules: DnrRule[],
 ): Promise<number[]> {
   try {
     await browser.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules });
@@ -294,6 +305,14 @@ export async function applyDnrRules(
   const failedRuleIds: number[] = [];
   for (let index = 0; index < addRules.length; index += DNR_RETRY_CHUNK_SIZE) {
     await addRuleChunk(addRules.slice(index, index + DNR_RETRY_CHUNK_SIZE), failedRuleIds);
+  }
+  // Every rule failing means a browser-wide error, not a bad rule: restore the
+  // previous rules and fail the sync so the next run retries them.
+  if (addRules.length > 0 && failedRuleIds.length === addRules.length) {
+    if (existingRules.length > 0) {
+      await browser.declarativeNetRequest.updateDynamicRules({ addRules: existingRules });
+    }
+    throw new Error(`all ${failedRuleIds.length} DNR rule(s) were rejected`);
   }
   return failedRuleIds;
 }

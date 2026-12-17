@@ -7,6 +7,7 @@ import {
   countDnrRules,
   type DnrRule,
   dnrOverflow,
+  ruleContentKey,
   sameRules,
 } from '../src/shared/dnr';
 import type { ChannelEntry, VideoEntry } from '../src/shared/types';
@@ -104,6 +105,14 @@ describe('buildDnrRules', () => {
       expect(embed.action).toEqual({ type: 'block' });
       expect(embed.priority).toBe(2);
     }
+  });
+
+  it('redirects direct main-frame embeds on youtube-nocookie.com', () => {
+    const { rules } = buildDnrRules(stateWith({ videos: [video(VIDEO_A)] }));
+    const regex = new RegExp(rules[0]?.condition.regexFilter ?? '');
+    expect(regex.test(`https://www.youtube-nocookie.com/embed/${VIDEO_A}`)).toBe(true);
+    expect(regex.test(`https://youtube-nocookie.com/embed/${VIDEO_A}`)).toBe(true);
+    expect(regex.test(`https://www.youtube.com/embed/${VIDEO_A}`)).toBe(true);
   });
 
   it('uses a domain-anchored urlFilter for channel ids', () => {
@@ -253,7 +262,7 @@ describe('applyDnrRules', () => {
     const update = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal('browser', { declarativeNetRequest: { updateDynamicRules: update } });
     const { rules } = buildDnrRules(stateWith({ videos: [video(VIDEO_A), video(VIDEO_B)] }));
-    const failed = await applyDnrRules([9], rules);
+    const failed = await applyDnrRules([9], rules, []);
     expect(failed).toEqual([]);
     expect(update).toHaveBeenCalledTimes(1);
     vi.unstubAllGlobals();
@@ -272,10 +281,48 @@ describe('applyDnrRules', () => {
       for (const rule of options.addRules ?? []) applied.push(rule.id);
     });
     vi.stubGlobal('browser', { declarativeNetRequest: { updateDynamicRules: update } });
-    const failed = await applyDnrRules([9], rules);
+    const failed = await applyDnrRules([9], rules, []);
     expect(failed).toEqual([badId]);
     expect(applied).toEqual(rules.map((rule) => rule.id).filter((id) => id !== badId));
     vi.unstubAllGlobals();
+  });
+
+  it('restores existing rules and throws when every rule is rejected', async () => {
+    const existing = buildDnrRules(stateWith({ videos: [video(VIDEO_C)] })).rules;
+    const { rules } = buildDnrRules(stateWith({ videos: [video(VIDEO_A)] }));
+    const current: DnrRule[] = [...existing];
+    const update = vi.fn(async (options: { removeRuleIds?: number[]; addRules?: DnrRule[] }) => {
+      if (options.addRules?.some((rule) => JSON.stringify(rule).includes(VIDEO_A))) {
+        throw new Error('browser unavailable');
+      }
+      for (const id of options.removeRuleIds ?? []) {
+        const index = current.findIndex((rule) => rule.id === id);
+        if (index !== -1) current.splice(index, 1);
+      }
+      current.push(...(options.addRules ?? []));
+    });
+    vi.stubGlobal('browser', { declarativeNetRequest: { updateDynamicRules: update } });
+    await expect(
+      applyDnrRules(
+        existing.map((rule) => rule.id),
+        rules,
+        existing,
+      ),
+    ).rejects.toThrow('all 3 DNR rule(s) were rejected');
+    expect(current).toEqual(existing);
+    vi.unstubAllGlobals();
+  });
+});
+
+describe('ruleContentKey', () => {
+  it('ignores the rule id', () => {
+    const rule: DnrRule = {
+      id: 1,
+      priority: 2,
+      action: { type: 'block' },
+      condition: { urlFilter: '||youtube.com/embed/x^', resourceTypes: ['sub_frame'] },
+    };
+    expect(ruleContentKey(rule)).toBe(ruleContentKey({ ...rule, id: 7 }));
   });
 });
 
