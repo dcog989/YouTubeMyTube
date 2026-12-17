@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { backfillMissing } from '../src/options/backfill';
 import { getDraft, setDraft } from '../src/options/state';
 import { defaultState } from '../src/shared/defaults';
@@ -31,6 +31,10 @@ describe('backfillMissing', () => {
     setDraft(defaultState());
   });
 
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('keeps an entry retryable and writes nothing when a lookup fails', async () => {
     const state = defaultState();
     state.rules.channels.push({ id: 'UCtrailing', name: '', handle: '' });
@@ -53,7 +57,8 @@ describe('backfillMissing', () => {
     expect(mocks.resolveChannelMeta).not.toHaveBeenCalled();
   });
 
-  it('persists a whole batch of fixes once', async () => {
+  it('caps a run at 25 fixes and persists them once', async () => {
+    vi.useFakeTimers();
     const state = defaultState();
     const ids = Array.from({ length: 26 }, (_, index) => String(index).padStart(11, '0'));
     for (const id of ids) state.rules.videos.push({ id, title: '' });
@@ -61,11 +66,42 @@ describe('backfillMissing', () => {
     mocks.resolveVideoTitle.mockResolvedValue('A Title');
     mocks.requestMutation.mockResolvedValue(null);
 
-    await backfillMissing();
+    const run = backfillMissing();
+    await vi.runAllTimersAsync();
+    await run;
 
     expect(mocks.requestMutation).toHaveBeenCalledTimes(1);
     const mutation = mocks.requestMutation.mock.calls[0]?.[0];
-    expect(mutation.fixes).toHaveLength(26);
+    expect(mutation.fixes).toHaveLength(25);
+    expect(getDraft().rules.videos[25]?.title).toBe('');
+  });
+
+  it('runs again when called while a run is in flight', async () => {
+    vi.useFakeTimers();
+    const state = defaultState();
+    for (let index = 0; index < 25; index += 1) {
+      state.rules.videos.push({ id: String(index).padStart(11, '0'), title: '' });
+    }
+    setDraft(state);
+    mocks.dirty.value = true;
+    let scheduled = false;
+    mocks.resolveVideoTitle.mockImplementation(async () => {
+      if (!scheduled) {
+        scheduled = true;
+        queueMicrotask(() => {
+          getDraft().rules.videos.push({ id: 'zzzzzzzzzzz', title: '' });
+          void backfillMissing();
+        });
+      }
+      return 'A Title';
+    });
+
+    const run = backfillMissing();
+    await vi.runAllTimersAsync();
+    await run;
+
+    expect(getDraft().rules.videos).toHaveLength(26);
+    expect(getDraft().rules.videos.every((video) => video.title === 'A Title')).toBe(true);
   });
 
   it('applies fixes to the draft when it has unsaved edits', async () => {

@@ -6,11 +6,12 @@ import { delay } from '../shared/storage-ext';
 import type { ChannelEntry, VideoEntry } from '../shared/types';
 import { commit, getDraft, getRevision, isDirty, isSaving, notify } from './state';
 
-const MAX_BACKFILL_LOOKUPS = 100;
-const BACKFILL_LOOKUP_DELAY = 100;
+const MAX_BACKFILL_LOOKUPS = 25;
+const BACKFILL_LOOKUP_DELAY = 250;
 const MAX_CONSECUTIVE_FAILURES = 3;
 
 let inFlight: Promise<void> | null = null;
+let rerun = false;
 
 interface ChannelTarget {
   kind: 'channel';
@@ -145,10 +146,22 @@ async function resolveTargets(targets: BackfillTarget[]): Promise<ResolveOutcome
 }
 
 export function backfillMissing(): Promise<void> {
-  if (inFlight) return inFlight;
-  inFlight = runBackfill().finally(() => {
-    inFlight = null;
-  });
+  if (inFlight) {
+    rerun = true;
+    return inFlight;
+  }
+  inFlight = (async () => {
+    try {
+      do {
+        rerun = false;
+        await runBackfill();
+      } while (rerun);
+    } catch (error) {
+      console.error('Backfill failed', error);
+    } finally {
+      inFlight = null;
+    }
+  })();
   return inFlight;
 }
 
