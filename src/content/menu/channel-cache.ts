@@ -4,6 +4,8 @@ import type { Entity } from '../../shared/types';
 export interface ChannelCache {
   get(videoId: string): ChannelMeta | undefined;
   request(videoId: string): Promise<void> | null;
+  // Milliseconds left before a backed-off lookup may be requested again.
+  retryDelay(videoId: string): number;
 }
 
 // Fill a card's missing channel identity from a lookup that already resolved.
@@ -68,12 +70,17 @@ export function createChannelCache(): ChannelCache {
     evictExcess(retryAfter);
   }
 
-  function isBackedOff(videoId: string): boolean {
+  function remainingBackoff(videoId: string): number {
     const until = retryAfter.get(videoId);
-    if (until === undefined) return false;
-    if (until > Date.now()) return true;
+    if (until === undefined) return 0;
+    const remaining = until - Date.now();
+    if (remaining > 0) return remaining;
     retryAfter.delete(videoId);
-    return false;
+    return 0;
+  }
+
+  function isBackedOff(videoId: string): boolean {
+    return remainingBackoff(videoId) > 0;
   }
 
   return {
@@ -110,6 +117,9 @@ export function createChannelCache(): ChannelCache {
 
       pending.set(videoId, promise);
       return promise;
+    },
+    retryDelay(videoId) {
+      return remainingBackoff(videoId);
     },
   };
 }

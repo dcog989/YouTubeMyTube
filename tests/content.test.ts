@@ -198,6 +198,8 @@ describe('createChannelCache', () => {
     await failed;
 
     expect(cache.request('video0')).toBeNull();
+    expect(cache.retryDelay('video0')).toBeGreaterThan(0);
+    expect(cache.retryDelay('video1')).toBe(0);
 
     const next = cache.request('video1');
     expect(resolveVideoChannel).toHaveBeenCalledWith('video1');

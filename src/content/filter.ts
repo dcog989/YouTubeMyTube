@@ -22,6 +22,10 @@ export interface FilterEngine {
   rescan(): void;
 }
 
+// A dropped lookup waits for a queue slot to free; a failed one waits for the
+// cache's own backoff through ChannelCache.retryDelay.
+const CHANNEL_QUEUE_RETRY_MS = 1000;
+
 // Reels are the Shorts pager's scroll items. Hiding one collapses its snap
 // point and stalls paging, so the evaluator blanks the active reel instead.
 function isReel(element: Element): boolean {
@@ -44,6 +48,7 @@ export function createFilterEngine(deps: {
 }): FilterEngine {
   let seen = new WeakMap<Element, string>();
   const { channelCache } = deps;
+  const retryTimers = new Set<number>();
 
   function setHidden(element: Element, hidden: boolean): void {
     element.classList.toggle(HIDDEN_CLASS, hidden);
@@ -70,6 +75,25 @@ export function createFilterEngine(deps: {
     return parent ? (closestAcrossShadow(parent, CARD_SELECTOR) ?? node) : node;
   }
 
+  function clearRetry(): void {
+    for (const timer of retryTimers) window.clearTimeout(timer);
+    retryTimers.clear();
+  }
+
+  function scheduleRetry(card: Element, videoId: string): void {
+    if (!card.isConnected) return;
+    const backoff = channelCache.retryDelay(videoId);
+    const delayMs = backoff > 0 ? backoff : CHANNEL_QUEUE_RETRY_MS;
+    const timer = window.setTimeout(() => {
+      retryTimers.delete(timer);
+      const snapshot = deps.store.getSnapshot();
+      if (!snapshot || !card.isConnected) return;
+      seen.delete(card);
+      processNode(card, snapshot.state, snapshot.compiled);
+    }, delayMs);
+    retryTimers.add(timer);
+  }
+
   function requestChannel(card: Element, entity: Entity, compiled: CompiledRules): void {
     if (!entity.videoId || entity.channelId || entity.handle) return;
     // Shorts lockups and end-screen stills name only the video; their channel
@@ -77,10 +101,15 @@ export function createFilterEngine(deps: {
     if (!entity.isShorts && !card.matches(END_SCREEN_SELECTOR)) return;
     if (!hasChannelRules(compiled)) return;
     const pending = channelCache.request(entity.videoId);
-    if (!pending) return;
+    if (!pending) {
+      if (!channelCache.get(entity.videoId)) scheduleRetry(card, entity.videoId);
+      return;
+    }
     void pending.then(() => {
       const snapshot = deps.store.getSnapshot();
-      if (snapshot && card.isConnected) processNode(card, snapshot.state, snapshot.compiled);
+      if (!snapshot || !card.isConnected) return;
+      seen.delete(card);
+      processNode(card, snapshot.state, snapshot.compiled);
     });
   }
 
@@ -141,6 +170,7 @@ export function createFilterEngine(deps: {
   function rescan(): void {
     clearHidden();
     seen = new WeakMap<Element, string>();
+    clearRetry();
     const snapshot = deps.store.getSnapshot();
     if (snapshot?.state.settings.enabled) {
       scan(document, snapshot.state, snapshot.compiled);
