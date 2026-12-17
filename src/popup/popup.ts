@@ -1,4 +1,5 @@
 import { CONTEXT_REQUEST } from '../shared/constants';
+import { defaultState } from '../shared/defaults';
 import { localizeDocument, t } from '../shared/i18n';
 import { ruleCount } from '../shared/normalize';
 import { resolveChannelMeta } from '../shared/resolve';
@@ -27,8 +28,10 @@ interface ActiveContext {
   title: string | null;
 }
 
-let state: BlockerState;
+let state: BlockerState = defaultState();
+let stateRevision = 0;
 let busy = false;
+let detectToken = 0;
 let activeContext: ActiveContext = {
   videoId: null,
   channelId: null,
@@ -59,35 +62,7 @@ function renderContext(): void {
   channelButton.textContent = t(channel ? 'menuUnblockChannel' : 'popupBlockChannel');
 }
 
-async function detectActiveTab(): Promise<void> {
-  activeContext = {
-    videoId: null,
-    channelId: null,
-    handle: null,
-    channelName: null,
-    title: null,
-  };
-
-  const tab = await queryActiveTab();
-  const parsed = tab?.url ? parseYouTubeUrl(tab.url) : { kind: 'other' as const };
-  if (parsed.videoId) activeContext.videoId = parsed.videoId;
-  if (parsed.channelId) activeContext.channelId = parsed.channelId;
-  if (parsed.handle) activeContext.handle = parsed.handle.toLowerCase();
-
-  // A channel page answers with its name and the identity the header carries,
-  // so the popup does not have to block from the URL form alone.
-  if (tab?.id !== undefined && parsed.kind !== 'other') {
-    const context = await sendTabMessage<Entity>(tab.id, { type: CONTEXT_REQUEST });
-    if (context?.channelId && !activeContext.channelId) {
-      activeContext.channelId = context.channelId;
-    }
-    if (context?.handle && !activeContext.handle) {
-      activeContext.handle = context.handle.toLowerCase();
-    }
-    if (context?.channelName) activeContext.channelName = context.channelName;
-    if (context?.title) activeContext.title = context.title;
-  }
-
+function renderContextLabel(): void {
   const { videoId, channelId, handle, channelName } = activeContext;
   const label = byId('context-label');
   if (videoId) {
@@ -99,7 +74,46 @@ async function detectActiveTab(): Promise<void> {
   } else if (channelName) {
     label.textContent = t('contextChannel', channelName);
   }
+}
 
+async function detectActiveTab(): Promise<void> {
+  const token = ++detectToken;
+  activeContext = {
+    videoId: null,
+    channelId: null,
+    handle: null,
+    channelName: null,
+    title: null,
+  };
+  renderContext();
+
+  const tab = await queryActiveTab().catch(() => undefined);
+  if (token !== detectToken) return;
+  const parsed = tab?.url ? parseYouTubeUrl(tab.url) : { kind: 'other' as const };
+  if (parsed.videoId) activeContext.videoId = parsed.videoId;
+  if (parsed.channelId) activeContext.channelId = parsed.channelId;
+  if (parsed.handle) activeContext.handle = parsed.handle.toLowerCase();
+
+  // The URL already identifies the page; show its actions before asking the
+  // content script, whose tab may be busy on the main thread.
+  renderContextLabel();
+  renderContext();
+
+  // A channel page answers with its name and the identity the header carries,
+  // so the popup does not have to block from the URL form alone.
+  if (tab?.id === undefined || parsed.kind === 'other') return;
+  const context = await sendTabMessage<Entity>(tab.id, { type: CONTEXT_REQUEST });
+  if (token !== detectToken) return;
+  if (context?.channelId && !activeContext.channelId) {
+    activeContext.channelId = context.channelId;
+  }
+  if (context?.handle && !activeContext.handle) {
+    activeContext.handle = context.handle.toLowerCase();
+  }
+  if (context?.channelName) activeContext.channelName = context.channelName;
+  if (context?.title) activeContext.title = context.title;
+
+  renderContextLabel();
   renderContext();
 }
 
@@ -115,6 +129,8 @@ async function applyMutation(mutation: Promise<BlockerState | null>): Promise<vo
   status.textContent = '';
   status.hidden = true;
   state = next;
+  stateRevision += 1;
+  byId<HTMLInputElement>('enabled').checked = next.settings.enabled;
   renderCounts();
   renderContext();
 }
@@ -194,12 +210,21 @@ function registerHandlers(): void {
 async function init(): Promise<void> {
   document.documentElement.lang = browser.i18n.getUILanguage();
   localizeDocument();
-  state = await loadState();
-  applyTheme(state.settings.theme);
   byId<HTMLInputElement>('enabled').checked = state.settings.enabled;
   renderCounts();
   registerHandlers();
-  await detectActiveTab();
+
+  const context = detectActiveTab();
+  const revision = stateRevision;
+  const loaded = await loadState();
+  applyTheme(loaded.settings.theme);
+  if (stateRevision === revision) {
+    state = loaded;
+    byId<HTMLInputElement>('enabled').checked = loaded.settings.enabled;
+    renderCounts();
+    renderContext();
+  }
+  await context;
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') void detectActiveTab();
   });
