@@ -23,13 +23,14 @@
   box-sizing: border-box;
 }
 
-html,
-body {
+html {
   height: 100%;
   margin: 0;
 }
 
 body {
+  min-height: 100%;
+  margin: 0;
   display: grid;
   place-items: center;
   background: var(--bg);

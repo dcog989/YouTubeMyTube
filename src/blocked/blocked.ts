@@ -21,9 +21,6 @@ async function render(): Promise<void> {
   document.documentElement.lang = browser.i18n.getUILanguage();
   localizeDocument();
   const reason = reasonFromQuery();
-  const state = await loadState();
-
-  applyTheme(state.settings.theme);
 
   const title = document.getElementById('blocked-title');
   if (title) title.textContent = reasonLabel(reason, FALLBACK_MESSAGE);
@@ -64,6 +61,9 @@ async function render(): Promise<void> {
   document.getElementById('blocked-options')?.addEventListener('click', () => {
     openOptionsPage();
   });
+
+  const state = await loadState();
+  applyTheme(state.settings.theme);
 }
 
 void render();
