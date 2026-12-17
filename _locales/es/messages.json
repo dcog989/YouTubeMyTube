@@ -54,7 +54,7 @@
   "goBack": { "message": "Volver" },
 
   "channelBlockLabel": { "message": "Bloquear un canal" },
-  "channelAddPlaceholder": { "message": "https://www.youtube.com/@handle" },
+  "channelAddPlaceholder": { "message": "Añade un nombre de canal, URL, @handle o ID..." },
   "channelSearchPlaceholder": { "message": "Filtrar canales..." },
   "videoSearchPlaceholder": { "message": "Filtrar vídeos..." },
   "thChannelId": { "message": "ID del canal" },
@@ -67,7 +67,7 @@
   "channelFiltersPlaceholder": { "message": "Canal de ejemplo\n/\\bdrama\\b/i" },
 
   "videoBlockLabel": { "message": "Bloquear un vídeo" },
-  "videoAddPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
+  "videoAddPlaceholder": { "message": "Añade la URL o el ID del vídeo..." },
   "testUrlPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
   "thVideoId": { "message": "ID del vídeo" },
   "thTitle": { "message": "Título" },
@@ -112,7 +112,7 @@
   "backupRestored": { "message": "Copia de seguridad automática restaurada." },
   "resetBtn": { "message": "Restablecer todo" },
   "dataHelp": {
-    "message": "Los ajustes se guardan localmente en tu navegador. La importación acepta ajustes de YouTubeMyTube o una copia de seguridad de BlockTube: el formato se detecta automáticamente y las entradas de BlockTube se combinan con tus filtros existentes."
+    "message": "Nota: La importación también acepta copias de seguridad de BlockTube. Los filtros se deduplican y se combinan."
   },
 
   "areasBlockLabel": { "message": "Bloquear secciones" },
@@ -203,7 +203,9 @@
   },
   "invalidPatterns": { "message": "Patrones no válidos ignorados: $1" },
 
-  "channelsPasteInvalid": { "message": "Pega la URL de un canal, un @handle o un ID de canal UC." },
+  "channelsPasteInvalid": {
+    "message": "Pega la URL de un canal, un @handle, un ID de canal UC o un nombre de canal."
+  },
   "channelsAlready": { "message": "Ese canal ya está bloqueado." },
   "channelsNotFound": { "message": "No se encontró ningún canal para $1." },
   "notFound": { "message": "No encontrado" },

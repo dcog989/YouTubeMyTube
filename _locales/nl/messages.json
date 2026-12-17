@@ -54,7 +54,7 @@
   "goBack": { "message": "Terug" },
 
   "channelBlockLabel": { "message": "Een kanaal blokkeren" },
-  "channelAddPlaceholder": { "message": "https://www.youtube.com/@handle" },
+  "channelAddPlaceholder": { "message": "Kanaalnaam, URL, @handle of ID toevoegen..." },
   "channelSearchPlaceholder": { "message": "Kanalen filteren..." },
   "videoSearchPlaceholder": { "message": "Video's filteren..." },
   "thChannelId": { "message": "Kanaal-ID" },
@@ -67,7 +67,7 @@
   "channelFiltersPlaceholder": { "message": "Voorbeeldkanaal\n/\\bdrama\\b/i" },
 
   "videoBlockLabel": { "message": "Een video blokkeren" },
-  "videoAddPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
+  "videoAddPlaceholder": { "message": "Video-URL of ID toevoegen..." },
   "testUrlPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
   "thVideoId": { "message": "Video-ID" },
   "thTitle": { "message": "Titel" },
@@ -110,7 +110,7 @@
   "backupRestored": { "message": "Automatische back-up hersteld." },
   "resetBtn": { "message": "Alles resetten" },
   "dataHelp": {
-    "message": "Instellingen worden lokaal in je browser opgeslagen. Importeren accepteert YouTubeMyTube-instellingen of een BlockTube-back-up — het formaat wordt automatisch herkend en BlockTube-items worden samengevoegd met je bestaande filters."
+    "message": "Let op: importeren accepteert ook BlockTube-back-ups. Filters worden ontdubbeld en samengevoegd."
   },
 
   "areasBlockLabel": { "message": "Secties blokkeren" },
@@ -204,7 +204,7 @@
   "invalidPatterns": { "message": "Ongeldige patronen genegeerd: $1" },
 
   "channelsPasteInvalid": {
-    "message": "Plak een kanaal-URL, @handle of UC-kanaal-ID."
+    "message": "Plak een kanaal-URL, @handle, UC-kanaal-ID of kanaalnaam."
   },
   "channelsAlready": { "message": "Dat kanaal is al geblokkeerd." },
   "channelsNotFound": { "message": "Geen kanaal gevonden voor $1." },

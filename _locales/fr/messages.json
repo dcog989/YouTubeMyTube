@@ -54,7 +54,9 @@
   "goBack": { "message": "Retour" },
 
   "channelBlockLabel": { "message": "Bloquer une chaîne" },
-  "channelAddPlaceholder": { "message": "https://www.youtube.com/@handle" },
+  "channelAddPlaceholder": {
+    "message": "Ajoutez un nom de chaîne, une URL, un @handle ou un ID..."
+  },
   "channelSearchPlaceholder": { "message": "Filtrer les chaînes..." },
   "videoSearchPlaceholder": { "message": "Filtrer les vidéos..." },
   "thChannelId": { "message": "ID de la chaîne" },
@@ -67,7 +69,7 @@
   "channelFiltersPlaceholder": { "message": "Chaîne d'exemple\n/\\bdrama\\b/i" },
 
   "videoBlockLabel": { "message": "Bloquer une vidéo" },
-  "videoAddPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
+  "videoAddPlaceholder": { "message": "Ajoutez l'URL ou l'ID d'une vidéo..." },
   "testUrlPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
   "thVideoId": { "message": "ID de la vidéo" },
   "thTitle": { "message": "Titre" },
@@ -112,7 +114,7 @@
   "backupRestored": { "message": "Sauvegarde automatique restaurée." },
   "resetBtn": { "message": "Tout réinitialiser" },
   "dataHelp": {
-    "message": "Les paramètres sont stockés localement dans votre navigateur. L'import accepte les paramètres YouTubeMyTube ou une sauvegarde BlockTube — le format est détecté automatiquement, et les entrées BlockTube sont fusionnées dans vos filtres existants."
+    "message": "Remarque : l'import accepte aussi les sauvegardes BlockTube. Les filtres sont dédupliqués et fusionnés."
   },
 
   "areasBlockLabel": { "message": "Bloquer des sections" },
@@ -206,7 +208,7 @@
   "invalidPatterns": { "message": "Motifs non valides ignorés : $1" },
 
   "channelsPasteInvalid": {
-    "message": "Collez l'URL d'une chaîne, un @handle ou un ID de chaîne UC."
+    "message": "Collez l'URL d'une chaîne, un @handle, un ID de chaîne UC ou un nom de chaîne."
   },
   "channelsAlready": { "message": "Cette chaîne est déjà bloquée." },
   "channelsNotFound": { "message": "Aucune chaîne trouvée pour $1." },

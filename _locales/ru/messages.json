@@ -52,7 +52,7 @@
   "goBack": { "message": "Назад" },
 
   "channelBlockLabel": { "message": "Заблокировать канал" },
-  "channelAddPlaceholder": { "message": "https://www.youtube.com/@handle" },
+  "channelAddPlaceholder": { "message": "Добавьте название канала, URL, @handle или ID..." },
   "channelSearchPlaceholder": { "message": "Фильтр каналов..." },
   "videoSearchPlaceholder": { "message": "Фильтр видео..." },
   "thChannelId": { "message": "ID канала" },
@@ -65,7 +65,7 @@
   "channelFiltersPlaceholder": { "message": "Пример канала\n/\\bdrama\\b/i" },
 
   "videoBlockLabel": { "message": "Заблокировать видео" },
-  "videoAddPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
+  "videoAddPlaceholder": { "message": "Добавьте URL или ID видео..." },
   "testUrlPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
   "thVideoId": { "message": "ID видео" },
   "thTitle": { "message": "Название" },
@@ -108,7 +108,7 @@
   "backupRestored": { "message": "Автоматическая резервная копия восстановлена." },
   "resetBtn": { "message": "Сбросить всё" },
   "dataHelp": {
-    "message": "Настройки хранятся локально в браузере. Импорт принимает настройки YouTubeMyTube или резервную копию BlockTube — формат определяется автоматически, а записи BlockTube объединяются с вашими существующими фильтрами."
+    "message": "Примечание: импорт также принимает резервные копии BlockTube. Фильтры дедуплицируются и объединяются."
   },
 
   "areasBlockLabel": { "message": "Блокировать разделы" },
@@ -199,7 +199,9 @@
   },
   "invalidPatterns": { "message": "Недопустимые шаблоны проигнорированы: $1" },
 
-  "channelsPasteInvalid": { "message": "Вставьте URL канала, @handle или ID канала UC." },
+  "channelsPasteInvalid": {
+    "message": "Вставьте URL канала, @handle, ID канала UC или название канала."
+  },
   "channelsAlready": { "message": "Этот канал уже заблокирован." },
   "channelsNotFound": { "message": "Канал для $1 не найден." },
   "notFound": { "message": "Не найдено" },

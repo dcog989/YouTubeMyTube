@@ -50,7 +50,7 @@
   "goBack": { "message": "返回" },
 
   "channelBlockLabel": { "message": "屏蔽频道" },
-  "channelAddPlaceholder": { "message": "https://www.youtube.com/@handle" },
+  "channelAddPlaceholder": { "message": "添加频道名称、URL、@handle 或 ID..." },
   "channelSearchPlaceholder": { "message": "筛选频道..." },
   "videoSearchPlaceholder": { "message": "筛选视频..." },
   "thChannelId": { "message": "频道 ID" },
@@ -63,7 +63,7 @@
   "channelFiltersPlaceholder": { "message": "示例频道\n/\\bdrama\\b/i" },
 
   "videoBlockLabel": { "message": "屏蔽视频" },
-  "videoAddPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
+  "videoAddPlaceholder": { "message": "添加视频 URL 或 ID..." },
   "testUrlPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
   "thVideoId": { "message": "视频 ID" },
   "thTitle": { "message": "标题" },
@@ -100,7 +100,7 @@
   "backupRestored": { "message": "已恢复自动备份。" },
   "resetBtn": { "message": "全部重置" },
   "dataHelp": {
-    "message": "设置存储在浏览器本地。导入支持 YouTubeMyTube 设置或 BlockTube 备份——格式会自动检测，BlockTube 条目会合并到现有过滤器中。"
+    "message": "注意：导入也支持 BlockTube 备份。过滤器会去重并合并。"
   },
 
   "areasBlockLabel": { "message": "屏蔽区块" },
@@ -183,7 +183,7 @@
   },
   "invalidPatterns": { "message": "已忽略无效模式：$1" },
 
-  "channelsPasteInvalid": { "message": "粘贴频道 URL、@handle 或 UC 频道 ID。" },
+  "channelsPasteInvalid": { "message": "粘贴频道 URL、@handle、UC 频道 ID 或频道名称。" },
   "channelsAlready": { "message": "该频道已被屏蔽。" },
   "channelsNotFound": { "message": "未找到 $1 的频道。" },
   "notFound": { "message": "未找到" },

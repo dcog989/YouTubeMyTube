@@ -54,7 +54,7 @@
   "goBack": { "message": "Voltar" },
 
   "channelBlockLabel": { "message": "Bloquear um canal" },
-  "channelAddPlaceholder": { "message": "https://www.youtube.com/@handle" },
+  "channelAddPlaceholder": { "message": "Adicione nome do canal, URL, @handle ou ID..." },
   "channelSearchPlaceholder": { "message": "Filtrar canais..." },
   "videoSearchPlaceholder": { "message": "Filtrar vídeos..." },
   "thChannelId": { "message": "ID do canal" },
@@ -67,7 +67,7 @@
   "channelFiltersPlaceholder": { "message": "Canal de exemplo\n/\\bdrama\\b/i" },
 
   "videoBlockLabel": { "message": "Bloquear um vídeo" },
-  "videoAddPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
+  "videoAddPlaceholder": { "message": "Adicione a URL ou o ID do vídeo..." },
   "testUrlPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
   "thVideoId": { "message": "ID do vídeo" },
   "thTitle": { "message": "Título" },
@@ -110,7 +110,7 @@
   "backupRestored": { "message": "Backup automático restaurado." },
   "resetBtn": { "message": "Redefinir tudo" },
   "dataHelp": {
-    "message": "As configurações são armazenadas localmente no navegador. A importação aceita configurações do YouTubeMyTube ou um backup do BlockTube — o formato é detectado automaticamente, e as entradas do BlockTube são mescladas aos seus filtros existentes."
+    "message": "Observação: a importação também aceita backups do BlockTube. Os filtros são deduplicados e mesclados."
   },
 
   "areasBlockLabel": { "message": "Bloquear seções" },
@@ -205,7 +205,9 @@
   },
   "invalidPatterns": { "message": "Padrões inválidos ignorados: $1" },
 
-  "channelsPasteInvalid": { "message": "Cole a URL de um canal, um @handle ou um ID de canal UC." },
+  "channelsPasteInvalid": {
+    "message": "Cole a URL de um canal, um @handle, um ID de canal UC ou um nome de canal."
+  },
   "channelsAlready": { "message": "Esse canal já está bloqueado." },
   "channelsNotFound": { "message": "Nenhum canal encontrado para $1." },
   "notFound": { "message": "Não encontrado" },

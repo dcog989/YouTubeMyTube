@@ -50,7 +50,7 @@
   "goBack": { "message": "رجوع" },
 
   "channelBlockLabel": { "message": "حظر قناة" },
-  "channelAddPlaceholder": { "message": "https://www.youtube.com/@handle" },
+  "channelAddPlaceholder": { "message": "أضف اسم قناة أو عنوان URL أو @handle أو معرّف..." },
   "channelSearchPlaceholder": { "message": "تصفية القنوات..." },
   "videoSearchPlaceholder": { "message": "تصفية الفيديوهات..." },
   "thChannelId": { "message": "معرّف القناة" },
@@ -63,7 +63,7 @@
   "channelFiltersPlaceholder": { "message": "قناة مثال\n/\\bdrama\\b/i" },
 
   "videoBlockLabel": { "message": "حظر فيديو" },
-  "videoAddPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
+  "videoAddPlaceholder": { "message": "أضف عنوان URL للفيديو أو معرّفه..." },
   "testUrlPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
   "thVideoId": { "message": "معرّف الفيديو" },
   "thTitle": { "message": "العنوان" },
@@ -104,7 +104,7 @@
   "backupRestored": { "message": "تمت استعادة النسخة الاحتياطية التلقائية." },
   "resetBtn": { "message": "إعادة تعيين الكل" },
   "dataHelp": {
-    "message": "تُخزَّن الإعدادات محليًا في متصفحك. يقبل الاستيراد إعدادات YouTubeMyTube أو نسخة احتياطية من BlockTube — يتم اكتشاف التنسيق تلقائيًا، وتُدمج إدخالات BlockTube في فلاترك الحالية."
+    "message": "ملاحظة: يقبل الاستيراد أيضًا نسخ BlockTube الاحتياطية. تُزال تكرارات الفلاتر وتُدمج."
   },
 
   "areasBlockLabel": { "message": "حظر الأقسام" },
@@ -193,7 +193,9 @@
   },
   "invalidPatterns": { "message": "تم تجاهل الأنماط غير الصالحة: $1" },
 
-  "channelsPasteInvalid": { "message": "الصق عنوان URL لقناة أو @handle أو معرّف قناة UC." },
+  "channelsPasteInvalid": {
+    "message": "الصق عنوان URL لقناة أو @handle أو معرّف قناة UC أو اسم قناة."
+  },
   "channelsAlready": { "message": "هذه القناة محظورة بالفعل." },
   "channelsNotFound": { "message": "لم يتم العثور على قناة لـ $1." },
   "notFound": { "message": "غير موجود" },

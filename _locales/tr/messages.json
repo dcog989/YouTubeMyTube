@@ -50,7 +50,7 @@
   "goBack": { "message": "Geri" },
 
   "channelBlockLabel": { "message": "Kanal engelle" },
-  "channelAddPlaceholder": { "message": "https://www.youtube.com/@handle" },
+  "channelAddPlaceholder": { "message": "Kanal adı, URL, @handle veya ID ekleyin..." },
   "channelSearchPlaceholder": { "message": "Kanalları filtrele..." },
   "videoSearchPlaceholder": { "message": "Videoları filtrele..." },
   "thChannelId": { "message": "Kanal kimliği" },
@@ -63,7 +63,7 @@
   "channelFiltersPlaceholder": { "message": "Örnek Kanal\n/\\bdrama\\b/i" },
 
   "videoBlockLabel": { "message": "Video engelle" },
-  "videoAddPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
+  "videoAddPlaceholder": { "message": "Video URL'si veya ID ekleyin..." },
   "testUrlPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
   "thVideoId": { "message": "Video kimliği" },
   "thTitle": { "message": "Başlık" },
@@ -104,7 +104,7 @@
   "backupRestored": { "message": "Otomatik yedek geri yüklendi." },
   "resetBtn": { "message": "Tümünü sıfırla" },
   "dataHelp": {
-    "message": "Ayarlar tarayıcınızda yerel olarak saklanır. İçe aktarma, YouTubeMyTube ayarlarını veya bir BlockTube yedeğini kabul eder — biçim otomatik algılanır ve BlockTube girdileri mevcut filtrelerinizle birleştirilir."
+    "message": "Not: İçe aktarma BlockTube yedeklerini de kabul eder. Filtrelerin yinelenenleri kaldırılır ve birleştirilir."
   },
 
   "areasBlockLabel": { "message": "Bölümleri engelle" },
@@ -194,7 +194,7 @@
   "invalidPatterns": { "message": "Geçersiz desenler yok sayıldı: $1" },
 
   "channelsPasteInvalid": {
-    "message": "Bir kanal URL'si, @handle veya UC kanal kimliği yapıştırın."
+    "message": "Bir kanal URL'si, @handle, UC kanal kimliği veya kanal adı yapıştırın."
   },
   "channelsAlready": { "message": "Bu kanal zaten engelli." },
   "channelsNotFound": { "message": "$1 için kanal bulunamadı." },

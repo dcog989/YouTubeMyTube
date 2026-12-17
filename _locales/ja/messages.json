@@ -52,7 +52,7 @@
   "goBack": { "message": "戻る" },
 
   "channelBlockLabel": { "message": "チャンネルをブロック" },
-  "channelAddPlaceholder": { "message": "https://www.youtube.com/@handle" },
+  "channelAddPlaceholder": { "message": "チャンネル名、URL、@handle、ID を追加..." },
   "channelSearchPlaceholder": { "message": "チャンネルを絞り込む..." },
   "videoSearchPlaceholder": { "message": "動画を絞り込む..." },
   "thChannelId": { "message": "チャンネル ID" },
@@ -65,7 +65,7 @@
   "channelFiltersPlaceholder": { "message": "サンプルチャンネル\n/\\bdrama\\b/i" },
 
   "videoBlockLabel": { "message": "動画をブロック" },
-  "videoAddPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
+  "videoAddPlaceholder": { "message": "動画の URL または ID を追加..." },
   "testUrlPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
   "thVideoId": { "message": "動画 ID" },
   "thTitle": { "message": "タイトル" },
@@ -106,7 +106,7 @@
   "backupRestored": { "message": "自動バックアップを復元しました。" },
   "resetBtn": { "message": "すべてリセット" },
   "dataHelp": {
-    "message": "設定はブラウザーにローカル保存されます。インポートは YouTubeMyTube 設定または BlockTube バックアップに対応しています。形式は自動的に判別され、BlockTube のエントリは既存のフィルターにマージされます。"
+    "message": "注: インポートは BlockTube バックアップにも対応しています。フィルターは重複を除いてマージされます。"
   },
 
   "areasBlockLabel": { "message": "セクションをブロック" },
@@ -200,7 +200,7 @@
   "invalidPatterns": { "message": "無効なパターンは無視されました: $1" },
 
   "channelsPasteInvalid": {
-    "message": "チャンネルの URL、@handle、または UC チャンネル ID を貼り付けてください。"
+    "message": "チャンネルの URL、@handle、UC チャンネル ID、またはチャンネル名を貼り付けてください。"
   },
   "channelsAlready": { "message": "そのチャンネルはすでにブロックされています。" },
   "channelsNotFound": { "message": "$1 のチャンネルが見つかりませんでした。" },

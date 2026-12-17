@@ -50,7 +50,7 @@
   "goBack": { "message": "Kembali" },
 
   "channelBlockLabel": { "message": "Blokir saluran" },
-  "channelAddPlaceholder": { "message": "https://www.youtube.com/@handle" },
+  "channelAddPlaceholder": { "message": "Tambahkan nama saluran, URL, @handle, atau ID..." },
   "channelSearchPlaceholder": { "message": "Filter saluran..." },
   "videoSearchPlaceholder": { "message": "Filter video..." },
   "thChannelId": { "message": "ID saluran" },
@@ -63,7 +63,7 @@
   "channelFiltersPlaceholder": { "message": "Contoh Saluran\n/\\bdrama\\b/i" },
 
   "videoBlockLabel": { "message": "Blokir video" },
-  "videoAddPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
+  "videoAddPlaceholder": { "message": "Tambahkan URL atau ID video..." },
   "testUrlPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
   "thVideoId": { "message": "ID video" },
   "thTitle": { "message": "Judul" },
@@ -104,7 +104,7 @@
   "backupRestored": { "message": "Cadangan otomatis dipulihkan." },
   "resetBtn": { "message": "Reset semua" },
   "dataHelp": {
-    "message": "Pengaturan disimpan secara lokal di browser Anda. Impor menerima pengaturan YouTubeMyTube atau cadangan BlockTube — formatnya dideteksi secara otomatis, dan entri BlockTube digabungkan ke filter yang sudah ada."
+    "message": "Catatan: Impor juga menerima cadangan BlockTube. Filter dideduplikasi dan digabungkan."
   },
 
   "areasBlockLabel": { "message": "Blokir bagian" },
@@ -191,7 +191,9 @@
   },
   "invalidPatterns": { "message": "Pola tidak valid diabaikan: $1" },
 
-  "channelsPasteInvalid": { "message": "Tempel URL saluran, @handle, atau ID saluran UC." },
+  "channelsPasteInvalid": {
+    "message": "Tempel URL saluran, @handle, ID saluran UC, atau nama saluran."
+  },
   "channelsAlready": { "message": "Saluran itu sudah diblokir." },
   "channelsNotFound": { "message": "Tidak ada saluran yang ditemukan untuk $1." },
   "notFound": { "message": "Tidak ditemukan" },

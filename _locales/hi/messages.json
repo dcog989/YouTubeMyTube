@@ -50,7 +50,7 @@
   "goBack": { "message": "वापस जाएँ" },
 
   "channelBlockLabel": { "message": "चैनल ब्लॉक करें" },
-  "channelAddPlaceholder": { "message": "https://www.youtube.com/@handle" },
+  "channelAddPlaceholder": { "message": "चैनल नाम, URL, @handle या ID जोड़ें..." },
   "channelSearchPlaceholder": { "message": "चैनल फ़िल्टर करें..." },
   "videoSearchPlaceholder": { "message": "वीडियो फ़िल्टर करें..." },
   "thChannelId": { "message": "चैनल ID" },
@@ -63,7 +63,7 @@
   "channelFiltersPlaceholder": { "message": "उदाहरण चैनल\n/\\bdrama\\b/i" },
 
   "videoBlockLabel": { "message": "वीडियो ब्लॉक करें" },
-  "videoAddPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
+  "videoAddPlaceholder": { "message": "वीडियो URL या ID जोड़ें..." },
   "testUrlPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
   "thVideoId": { "message": "वीडियो ID" },
   "thTitle": { "message": "शीर्षक" },
@@ -104,7 +104,7 @@
   "backupRestored": { "message": "स्वचालित बैकअप पुनर्स्थापित किया गया।" },
   "resetBtn": { "message": "सब कुछ रीसेट करें" },
   "dataHelp": {
-    "message": "सेटिंग्स आपके ब्राउज़र में स्थानीय रूप से संग्रहीत होती हैं। आयात YouTubeMyTube सेटिंग्स या BlockTube बैकअप स्वीकार करता है — प्रारूप स्वतः पहचाना जाता है, और BlockTube प्रविष्टियाँ आपके मौजूदा फ़िल्टर में मिला दी जाती हैं।"
+    "message": "नोट: आयात BlockTube बैकअप भी स्वीकार करता है। डुप्लिकेट फ़िल्टर हटाकर उन्हें मिला दिया जाता है।"
   },
 
   "areasBlockLabel": { "message": "अनुभाग ब्लॉक करें" },
@@ -191,7 +191,7 @@
   },
   "invalidPatterns": { "message": "अमान्य पैटर्न अनदेखे किए गए: $1" },
 
-  "channelsPasteInvalid": { "message": "चैनल URL, @handle या UC चैनल ID पेस्ट करें।" },
+  "channelsPasteInvalid": { "message": "चैनल URL, @handle, UC चैनल ID या चैनल नाम पेस्ट करें।" },
   "channelsAlready": { "message": "यह चैनल पहले से ब्लॉक है।" },
   "channelsNotFound": { "message": "$1 के लिए कोई चैनल नहीं मिला।" },
   "notFound": { "message": "नहीं मिला" },

@@ -52,7 +52,7 @@
   "goBack": { "message": "Wstecz" },
 
   "channelBlockLabel": { "message": "Zablokuj kanał" },
-  "channelAddPlaceholder": { "message": "https://www.youtube.com/@handle" },
+  "channelAddPlaceholder": { "message": "Dodaj nazwę kanału, URL, @handle lub ID..." },
   "channelSearchPlaceholder": { "message": "Filtruj kanały..." },
   "videoSearchPlaceholder": { "message": "Filtruj filmy..." },
   "thChannelId": { "message": "Identyfikator kanału" },
@@ -65,7 +65,7 @@
   "channelFiltersPlaceholder": { "message": "Przykładowy kanał\n/\\bdrama\\b/i" },
 
   "videoBlockLabel": { "message": "Zablokuj film" },
-  "videoAddPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
+  "videoAddPlaceholder": { "message": "Dodaj URL lub ID filmu..." },
   "testUrlPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
   "thVideoId": { "message": "Identyfikator filmu" },
   "thTitle": { "message": "Tytuł" },
@@ -108,7 +108,7 @@
   "backupRestored": { "message": "Przywrócono automatyczną kopię zapasową." },
   "resetBtn": { "message": "Resetuj wszystko" },
   "dataHelp": {
-    "message": "Ustawienia są przechowywane lokalnie w przeglądarce. Import obsługuje ustawienia YouTubeMyTube lub kopię zapasową BlockTube — format jest wykrywany automatycznie, a wpisy BlockTube są scalane z istniejącymi filtrami."
+    "message": "Uwaga: import obsługuje też kopie zapasowe BlockTube. Filtry są deduplikowane i scalane."
   },
 
   "areasBlockLabel": { "message": "Blokuj sekcje" },
@@ -195,7 +195,9 @@
   },
   "invalidPatterns": { "message": "Nieprawidłowe wzorce zostały zignorowane: $1" },
 
-  "channelsPasteInvalid": { "message": "Wklej URL kanału, @handle lub identyfikator kanału UC." },
+  "channelsPasteInvalid": {
+    "message": "Wklej URL kanału, @handle, identyfikator kanału UC lub nazwę kanału."
+  },
   "channelsAlready": { "message": "Ten kanał jest już zablokowany." },
   "channelsNotFound": { "message": "Nie znaleziono kanału dla $1." },
   "notFound": { "message": "Nie znaleziono" },

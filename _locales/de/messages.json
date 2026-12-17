@@ -54,7 +54,7 @@
   "goBack": { "message": "Zurück" },
 
   "channelBlockLabel": { "message": "Kanal blockieren" },
-  "channelAddPlaceholder": { "message": "https://www.youtube.com/@handle" },
+  "channelAddPlaceholder": { "message": "Kanalnamen, URL, @Handle oder ID hinzufügen..." },
   "channelSearchPlaceholder": { "message": "Kanäle filtern..." },
   "videoSearchPlaceholder": { "message": "Videos filtern..." },
   "thChannelId": { "message": "Kanal-ID" },
@@ -67,7 +67,7 @@
   "channelFiltersPlaceholder": { "message": "Beispielkanal\n/\\bdrama\\b/i" },
 
   "videoBlockLabel": { "message": "Video blockieren" },
-  "videoAddPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
+  "videoAddPlaceholder": { "message": "Video-URL oder ID hinzufügen..." },
   "testUrlPlaceholder": { "message": "https://www.youtube.com/watch?v=..." },
   "thVideoId": { "message": "Video-ID" },
   "thTitle": { "message": "Titel" },
@@ -112,7 +112,7 @@
   "backupRestored": { "message": "Automatische Sicherung wiederhergestellt." },
   "resetBtn": { "message": "Alles zurücksetzen" },
   "dataHelp": {
-    "message": "Die Einstellungen werden lokal in deinem Browser gespeichert. Der Import akzeptiert YouTubeMyTube-Einstellungen oder ein BlockTube-Backup – das Format wird automatisch erkannt, und BlockTube-Einträge werden in deine vorhandenen Filter eingefügt."
+    "message": "Hinweis: Der Import akzeptiert auch BlockTube-Backups. Filter werden dedupliziert und zusammengeführt."
   },
 
   "areasBlockLabel": { "message": "Bereiche blockieren" },
@@ -202,7 +202,7 @@
   "invalidPatterns": { "message": "Ungültige Muster ignoriert: $1" },
 
   "channelsPasteInvalid": {
-    "message": "Füge eine Kanal-URL, ein @Handle oder eine UC-Kanal-ID ein."
+    "message": "Füge eine Kanal-URL, ein @Handle, eine UC-Kanal-ID oder einen Kanalnamen ein."
   },
   "channelsAlready": { "message": "Dieser Kanal ist bereits blockiert." },
   "channelsNotFound": { "message": "Kein Kanal für $1 gefunden." },
