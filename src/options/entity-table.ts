@@ -59,6 +59,9 @@ export function renderEntityTable<T>(options: EntityTableOptions<T>): void {
       autocomplete: 'off',
     });
     idInput.addEventListener('input', () => options.setId(item, idInput.value.trim()));
+    idInput.addEventListener('blur', () => {
+      idInput.value = options.idOf(item);
+    });
 
     const remove = h('button', {
       type: 'button',
@@ -87,15 +90,27 @@ export function renderEntityTable<T>(options: EntityTableOptions<T>): void {
 // filter, the focused-row guard and the remove/refocus step stay here.
 export function createEntityPanel<T>(panel: EntityPanelOptions<T>): EntityPanel {
   let filter = '';
+  let refreshOnLeave = false;
+  let focusoutWired = false;
 
   function render(force = false): void {
     const body = byId(panel.bodyId);
+    if (!focusoutWired) {
+      focusoutWired = true;
+      body.addEventListener('focusout', (event) => {
+        const next = event.relatedTarget;
+        if (next instanceof Node && body.contains(next)) return;
+        if (refreshOnLeave) render(true);
+      });
+    }
     // Re-rendering while the user types in a row replaces the input and drops
-    // the caret, so a dirty focused table waits for the next render.
+    // the caret, so a dirty focused table waits for focus to leave.
     if (!force && isDirty() && body.contains(document.activeElement)) {
+      refreshOnLeave = true;
       updateCounts();
       return;
     }
+    refreshOnLeave = false;
     const term = filter;
     const items = panel
       .items()
@@ -107,7 +122,10 @@ export function createEntityPanel<T>(panel: EntityPanelOptions<T>): EntityPanel 
       items: panel.sort(items),
       idOf: panel.idOf,
       setId: (item, value) => {
-        if (panel.editId(item, value)) setDirty(true);
+        if (panel.editId(item, value)) {
+          setDirty(true);
+          refreshOnLeave = true;
+        }
       },
       idLabel: panel.idLabel,
       columns: panel.columns,
