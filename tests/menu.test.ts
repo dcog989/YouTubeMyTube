@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { actionsFor } from '../src/content/menu/actions';
+import { actionsFor, type MenuAction, matchingAction } from '../src/content/menu/actions';
 import type { FilterRules } from '../src/shared/types';
 
 function rules(overrides: Partial<FilterRules> = {}): FilterRules {
@@ -39,5 +39,31 @@ describe('actionsFor', () => {
 
   it('returns no actions when the entity has no identity', () => {
     expect(actionsFor({}, rules())).toEqual([]);
+  });
+});
+
+describe('matchingAction', () => {
+  const block: MenuAction = {
+    label: 'Block video',
+    mode: 'block',
+    kind: 'video',
+    entry: { id: 'abcdefghijk', title: '' },
+  };
+
+  it('returns the fresh action when the kind and mode still match', () => {
+    const fresh: MenuAction = {
+      ...block,
+      entry: { id: 'abcdefghijk', title: 'A title' },
+    };
+    expect(matchingAction(block, [fresh])).toBe(fresh);
+  });
+
+  it('returns null when another tab flipped the block mode', () => {
+    const fresh: MenuAction = { ...block, mode: 'unblock', label: 'Unblock video' };
+    expect(matchingAction(block, [fresh])).toBeNull();
+  });
+
+  it('returns null when the fresh entity has no action of that kind', () => {
+    expect(matchingAction(block, [])).toBeNull();
   });
 });

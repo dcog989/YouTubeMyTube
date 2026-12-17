@@ -20,6 +20,11 @@ export interface ChannelMenuAction extends MenuActionBase {
 
 export type MenuAction = VideoMenuAction | ChannelMenuAction;
 
+export function matchingAction(stored: MenuAction, fresh: MenuAction[]): MenuAction | null {
+  const match = fresh.find((action) => action.kind === stored.kind);
+  return match && match.mode === stored.mode ? match : null;
+}
+
 export function actionsFor(entity: Entity, rules: FilterRules): MenuAction[] {
   const actions: MenuAction[] = [];
 

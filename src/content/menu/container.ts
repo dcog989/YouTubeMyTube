@@ -1,4 +1,4 @@
-import { closestAcrossShadow } from '../dom';
+import { closestAcrossShadow, deepQueryAll } from '../dom';
 import { MENU_ITEM_SELECTOR, MENU_POPUP_SELECTOR } from './selectors';
 
 export type MenuContainer = Element | ShadowRoot;
@@ -22,7 +22,7 @@ export function popupOf(container: MenuContainer): Element | null {
 }
 
 export function menuItemHost(scope: Element, fallback: MenuContainer): MenuContainer {
-  const items = scope.querySelectorAll(MENU_ITEM_SELECTOR);
+  const items = deepQueryAll(scope, MENU_ITEM_SELECTOR);
   const last = items[items.length - 1];
   return (last ? parentContainer(last) : null) ?? fallback;
 }

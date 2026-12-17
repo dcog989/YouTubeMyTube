@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createBatcher } from '../src/content/batch';
-import { createChannelCache } from '../src/content/menu/channel-cache';
+import { createChannelCache, withCachedChannel } from '../src/content/menu/channel-cache';
 import { createPlaybackGuard } from '../src/content/playback';
 import { applyDecision } from '../src/content/store';
 import { defaultState } from '../src/shared/defaults';
@@ -175,6 +175,30 @@ describe('createChannelCache', () => {
     await vi.waitFor(() =>
       expect(cache.get('video0')).toEqual({ id: 'UCa', name: 'A', handle: '' }),
     );
+  });
+
+  it('returns an existing pending request when the queue is full', () => {
+    resolveVideoChannel.mockImplementation(() => new Promise(() => {}));
+    const cache = createChannelCache();
+    const requests = Array.from({ length: 104 }, (_, index) => cache.request(`video${index}`));
+
+    expect(resolveVideoChannel).toHaveBeenCalledTimes(4);
+    expect(cache.request('video4')).toBe(requests[4]);
+  });
+
+  it('fills a card from cached channel metadata only when identity is missing', async () => {
+    resolveVideoChannel.mockResolvedValue({ id: 'UCa', name: 'A', handle: 'a' });
+    const cache = createChannelCache();
+    await cache.request('video0');
+
+    expect(withCachedChannel(cache, { videoId: 'video0' })).toEqual({
+      videoId: 'video0',
+      channelId: 'UCa',
+      handle: 'a',
+      channelName: 'A',
+    });
+    const existing = { videoId: 'video0', channelId: 'UCb', channelName: 'B', handle: 'b' };
+    expect(withCachedChannel(cache, existing)).toBe(existing);
   });
 
   it('backs off a failed lookup and frees its slot', async () => {

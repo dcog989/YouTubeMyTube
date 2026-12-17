@@ -1,5 +1,5 @@
 import { createBatcher } from '../batch';
-import { closestAcrossShadow, eventTarget } from '../dom';
+import { closestAcrossShadow, deepQuery, deepQueryAll, eventTarget } from '../dom';
 import type { FilterEngine } from '../filter';
 import type { OverlayFeedback } from '../overlay';
 import type { Store } from '../store';
@@ -32,7 +32,9 @@ export function createMenuInjector(deps: {
     if (!owners.isPossible()) return;
     const containers = new Set<MenuContainer>();
     for (const node of nodes) {
-      const item = node.matches(MENU_ITEM_SELECTOR) ? node : node.querySelector(MENU_ITEM_SELECTOR);
+      const item = node.matches(MENU_ITEM_SELECTOR)
+        ? node
+        : deepQuery<Element>(MENU_ITEM_SELECTOR, node);
       const container = item ? parentContainer(item) : null;
       if (container) containers.add(container);
     }
@@ -52,8 +54,8 @@ export function createMenuInjector(deps: {
     if (!target || !closestAcrossShadow(target, MENU_TRIGGER_SELECTOR)) return;
     // Only popups that already hold our items were injected before; leaving the
     // unrelated menus (account, guide) untouched.
-    for (const popup of document.querySelectorAll(MENU_POPUP_SELECTOR)) {
-      if (popup.querySelector(`[${INJECTED_ATTR}]`)) batcher.add(popup);
+    for (const popup of deepQueryAll(document, MENU_POPUP_SELECTOR)) {
+      if (deepQuery(`[${INJECTED_ATTR}]`, popup)) batcher.add(popup);
     }
   }
 
@@ -100,9 +102,15 @@ export function createMenuInjector(deps: {
       (event) => owners.track(event, (element) => batcher.add(element)),
       true,
     );
+    // Keyboard activation fires a click without a pointerdown; track and refresh
+    // it too.
+    window.addEventListener(
+      'click',
+      (event) => owners.track(event, (element) => batcher.add(element)),
+      true,
+    );
     // After the owner tracker, so the refreshed items target this trigger's card.
     window.addEventListener('pointerdown', refreshTriggeredMenu, true);
-    // Keyboard activation fires a click without a pointerdown; rebuild for it too.
     window.addEventListener('click', refreshTriggeredMenu, true);
     observePopupOpens();
     observeRoot(document.documentElement, (element) => batcher.add(element));

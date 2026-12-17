@@ -91,11 +91,11 @@ export function createChannelCache(): ChannelCache {
     },
     request(videoId) {
       if (cache.has(videoId) || isBackedOff(videoId)) return null;
+      const inFlight = pending.get(videoId);
+      if (inFlight) return inFlight;
       // Cards the user already scrolled past would otherwise pile up as queued
       // requests that fire minutes later.
       if (active >= MAX_CONCURRENT_LOOKUPS && queue.length >= MAX_QUEUED_LOOKUPS) return null;
-      const inFlight = pending.get(videoId);
-      if (inFlight) return inFlight;
 
       const promise = new Promise<void>((resolve) => {
         startOrQueue(() => {

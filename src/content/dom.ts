@@ -75,3 +75,12 @@ export function deepQuery<T extends Element = HTMLElement>(
   });
   return found;
 }
+
+export function deepQueryAll<T extends Element = Element>(root: ParentNode, selector: string): T[] {
+  const results = Array.from(root.querySelectorAll<T>(selector));
+  forEachShadowRoot(root, (shadow) => {
+    results.push(...Array.from(shadow.querySelectorAll<T>(selector)));
+    return true;
+  });
+  return results;
+}

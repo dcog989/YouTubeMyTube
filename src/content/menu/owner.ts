@@ -3,6 +3,7 @@ import { CARD_SELECTOR } from '../entity-selectors';
 import { containerStart, type MenuContainer } from './container';
 import {
   INJECTED_ATTR,
+  MENU_EXPANDED_TRIGGER_SELECTOR,
   MENU_HOST_SELECTOR,
   MENU_ITEM_SELECTOR,
   MENU_TRIGGER_SELECTOR,
@@ -21,7 +22,6 @@ export function createOwnerTracker(): OwnerTracker {
   let lastTarget: Element | null = null;
   let observer: MutationObserver | null = null;
   let expandedOpen = false;
-  let triggerPressed = false;
   const shadowOwners = new WeakSet<Element>();
 
   function ownerFrom(scope: Element): Element | null {
@@ -30,13 +30,17 @@ export function createOwnerTracker(): OwnerTracker {
     );
   }
 
-  function expandedOwner(): Element | null {
+  // `open` tells whether a menu trigger is expanded even when it has no card or
+  // page owner, so a stale card cannot stand in for a comment or account menu.
+  function expandedState(): { open: boolean; owner: Element | null } {
+    let open = false;
     for (const expanded of document.querySelectorAll('[aria-expanded="true"]')) {
-      if (!closestAcrossShadow(expanded, MENU_TRIGGER_SELECTOR)) continue;
+      if (!closestAcrossShadow(expanded, MENU_EXPANDED_TRIGGER_SELECTOR)) continue;
+      open = true;
       const owner = ownerFrom(expanded);
-      if (owner) return owner;
+      if (owner) return { open: true, owner };
     }
-    return null;
+    return { open, owner: null };
   }
 
   // Cheap gate for the DOM batcher: scanning every added subtree for menu items
@@ -44,7 +48,7 @@ export function createOwnerTracker(): OwnerTracker {
   // every menu sets aria-expanded (the sheet popups do not), so a recent card
   // click also opens the gate.
   function isPossible(): boolean {
-    return triggerPressed || expandedOpen || lastTarget !== null;
+    return expandedOpen || lastTarget !== null;
   }
 
   function resolve(container: MenuContainer): Element | null {
@@ -56,7 +60,10 @@ export function createOwnerTracker(): OwnerTracker {
 
     // The trigger that is open now is more current than the last card pressed:
     // that press can belong to another card or to the previous page.
-    return expandedOwner() ?? (lastTarget?.isConnected ? lastTarget : null);
+    const expanded = expandedState();
+    if (expanded.owner) return expanded.owner;
+    if (expanded.open) return null;
+    return lastTarget?.isConnected ? lastTarget : null;
   }
 
   function track(event: MouseEvent, onItem: (element: Element) => void): void {
@@ -85,23 +92,17 @@ export function createOwnerTracker(): OwnerTracker {
     }
     lastTarget = owner;
 
-    if (trigger) {
-      triggerPressed = true;
-      if (!shadowOwners.has(owner)) {
-        shadowOwners.add(owner);
-        attachShadows(owner, MENU_ITEM_SELECTOR, onItem);
-      }
+    if (trigger && !shadowOwners.has(owner)) {
+      shadowOwners.add(owner);
+      attachShadows(owner, MENU_ITEM_SELECTOR, onItem);
     }
   }
 
   function init(): void {
     if (observer) return;
     observer = new MutationObserver(() => {
-      expandedOpen = Boolean(document.querySelector('[aria-expanded="true"]'));
-      if (!expandedOpen) {
-        lastTarget = null;
-        triggerPressed = false;
-      }
+      expandedOpen = expandedState().open;
+      if (!expandedOpen) lastTarget = null;
     });
     observer.observe(document.documentElement, {
       attributes: true,
@@ -117,7 +118,7 @@ export function createOwnerTracker(): OwnerTracker {
     track,
     reset: () => {
       lastTarget = null;
-      triggerPressed = false;
+      expandedOpen = false;
     },
   };
 }

@@ -3,13 +3,13 @@ import { getRuntimeUrl } from '../../shared/runtime';
 import type { BlockerState, Entity } from '../../shared/types';
 import { h } from '../../shared/ui';
 import { parseYouTubeUrl } from '../../shared/url';
-import { closestAcrossShadow } from '../dom';
+import { closestAcrossShadow, deepQueryAll } from '../dom';
 import { cardEntity, currentContext } from '../entity';
 import { ACTIVE_REEL_SELECTOR, CARD_SELECTOR, COMMENT_SELECTOR } from '../entity-selectors';
 import type { FilterEngine } from '../filter';
 import type { OverlayFeedback } from '../overlay';
 import type { Store } from '../store';
-import { actionsFor, type MenuAction } from './actions';
+import { actionsFor, type MenuAction, matchingAction } from './actions';
 import { type ChannelCache, withCachedChannel } from './channel-cache';
 import {
   containerStart,
@@ -34,6 +34,31 @@ const MIN_FONT_PX = 14;
 const MAX_FONT_PX = 18;
 const ICON_PATH = 'assets/icons/48.png';
 
+// Row layout and icon sizing live inline so they also apply inside shadow roots,
+// where content.css cannot reach.
+const ROW_STYLE: Partial<CSSStyleDeclaration> = {
+  display: 'flex',
+  alignItems: 'center',
+  boxSizing: 'border-box',
+  width: '100%',
+  minHeight: '40px',
+  padding: '0 16px',
+  color: 'inherit',
+  font: 'inherit',
+  whiteSpace: 'nowrap',
+  cursor: 'pointer',
+  pointerEvents: 'auto',
+};
+const ICON_STYLE: Partial<CSSStyleDeclaration> = {
+  flex: 'none',
+  width: '24px',
+  height: '24px',
+  marginInlineEnd: '16px',
+  objectFit: 'contain',
+};
+const SHADOW_HOVER_CSS =
+  '.ytb-menu-item:hover, .ytb-menu-item:focus-visible { background-color: var(--yt-spec-10-percent-layer, rgba(128, 128, 128, 0.2)); }';
+
 interface MenuItemStyle {
   fontSize: string;
   lineHeight: string;
@@ -52,7 +77,17 @@ function createIcon(): HTMLImageElement {
     className: 'ytb-menu-item-icon',
     src: getRuntimeUrl(ICON_PATH),
     alt: '',
+    style: ICON_STYLE,
   });
+}
+
+function ensureShadowHoverStyle(host: MenuContainer): void {
+  const root = host.getRootNode();
+  if (!(root instanceof ShadowRoot) || root.querySelector('style[data-ytb-menu-style]')) return;
+  const style = document.createElement('style');
+  style.setAttribute('data-ytb-menu-style', '');
+  style.textContent = SHADOW_HOVER_CSS;
+  root.append(style);
 }
 
 export interface Injector {
@@ -91,11 +126,12 @@ export function createInjector(deps: {
     return withCachedChannel(channelCache, entity);
   }
 
-  function requestChannel(videoId: string, container: MenuContainer): void {
+  function requestChannel(videoId: string, owner: Element, container: MenuContainer): void {
     const pending = channelCache.request(videoId);
     if (!pending) return;
     void pending.finally(() => {
       if (container.isConnected) inject(container);
+      if (owner.isConnected && owner.matches(CARD_SELECTOR)) deps.filter.schedule(owner);
     });
   }
 
@@ -114,13 +150,9 @@ export function createInjector(deps: {
     const owner = ownerForItem(item);
     if (!owner) return null;
     const fresh = actionsFor(entityFor(owner), state.rules);
-    const match =
-      stored.kind === 'video'
-        ? fresh.find((action) => action.kind === 'video')
-        : fresh.find((action) => action.kind === 'channel');
     // Another tab may have flipped the block since the label was drawn; acting
     // on the fresh mode would do the opposite of what the item says.
-    return match && match.mode === stored.mode ? match : null;
+    return matchingAction(stored, fresh);
   }
 
   function activateItem(item: Element): void {
@@ -139,8 +171,8 @@ export function createInjector(deps: {
   function itemStyle(scope: Element): MenuItemStyle | null {
     let best: Element | null = null;
     let bestSize = 0;
-    for (const row of scope.querySelectorAll(MENU_ITEM_SELECTOR)) {
-      for (const label of row.querySelectorAll(LABEL_SAMPLE_SELECTOR)) {
+    for (const row of deepQueryAll(scope, MENU_ITEM_SELECTOR)) {
+      for (const label of deepQueryAll(row, LABEL_SAMPLE_SELECTOR)) {
         if (!hasDirectText(label)) continue;
         const size = Number.parseFloat(getComputedStyle(label).fontSize) || 0;
         if (size > bestSize) {
@@ -169,6 +201,7 @@ export function createInjector(deps: {
       [INJECTED_ATTR]: '',
       role: 'menuitem',
       tabIndex: 0,
+      style: ROW_STYLE,
     });
     if (style) {
       item.style.fontSize = style.fontSize;
@@ -189,7 +222,7 @@ export function createInjector(deps: {
   }
 
   function ownedItems(scope: Element, owner: Element): Element[] {
-    return Array.from(scope.querySelectorAll(`[${INJECTED_ATTR}]`)).filter(
+    return deepQueryAll(scope, `[${INJECTED_ATTR}]`).filter(
       (item) => itemState.get(item)?.owner === owner,
     );
   }
@@ -205,7 +238,7 @@ export function createInjector(deps: {
   }
 
   function clearInjected(scope: Element): void {
-    for (const existing of scope.querySelectorAll(`[${INJECTED_ATTR}]`)) existing.remove();
+    for (const existing of deepQueryAll(scope, `[${INJECTED_ATTR}]`)) existing.remove();
   }
 
   function inject(container: MenuContainer): void {
@@ -234,13 +267,13 @@ export function createInjector(deps: {
 
     const host = menuItemHost(scope, container);
 
-    for (const existing of Array.from(scope.querySelectorAll(`[${INJECTED_ATTR}]`))) {
+    for (const existing of deepQueryAll(scope, `[${INJECTED_ATTR}]`)) {
       if (itemState.get(existing)?.owner !== owner) existing.remove();
     }
 
     const entity = entityFor(owner);
     if (entity.videoId && !entity.channelId && !entity.handle) {
-      requestChannel(entity.videoId, container);
+      requestChannel(entity.videoId, owner, container);
     }
 
     const actions = pendingActions(entity);
@@ -255,6 +288,7 @@ export function createInjector(deps: {
     }
     for (const item of owned) item.remove();
 
+    ensureShadowHoverStyle(host);
     const style = itemStyle(scope);
     for (const action of actions) {
       host.appendChild(createItem(action, owner, style));

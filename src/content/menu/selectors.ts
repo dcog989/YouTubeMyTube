@@ -15,12 +15,17 @@ export const MENU_HOST_SELECTOR = [
 
 export const MENU_TRIGGER_SELECTOR = [
   'ytd-menu-renderer',
-  'ytd-menu-renderer button',
-  'ytd-menu-renderer yt-button-shape',
   'yt-button-shape',
   'yt-icon-button',
   'ytm-menu-renderer',
-  'ytm-menu-renderer button',
+  '[aria-haspopup]',
+].join(',');
+
+// Narrower than MENU_TRIGGER_SELECTOR: plain buttons and icon buttons can carry
+// aria-expanded for unrelated controls (for example "Show more").
+export const MENU_EXPANDED_TRIGGER_SELECTOR = [
+  'ytd-menu-renderer',
+  'ytm-menu-renderer',
   '[aria-haspopup]',
 ].join(',');
 
