@@ -3,6 +3,12 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.23.5 - 2026-12-17
+#### Bug Fixes
+- (**content**) stop covering allowed videos while identity is pending - (a5285e3) - dcog989
+
+- - -
+
 ## v0.23.4 - 2026-12-17
 #### Bug Fixes
 - (**backup**) snapshot pre-write state for in-place mutations - (5d5301f) - dcog989
