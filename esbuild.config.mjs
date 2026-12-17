@@ -90,6 +90,7 @@ function copyStaticAssets(browser) {
   }
 
   cpSync(resolve(ROOT, 'assets/icons'), resolve(outDir, 'assets/icons'), { recursive: true });
+  rmSync(resolve(outDir, '_locales'), { recursive: true, force: true });
   cpSync(resolve(ROOT, '_locales'), resolve(outDir, '_locales'), { recursive: true });
   writeFileSync(resolve(outDir, 'manifest.json'), resolveManifest(browser));
 }
@@ -112,15 +113,39 @@ function watchStaticAssets(targets) {
     ...STATIC_ASSETS.map(([source]) => resolve(ROOT, source)),
     ...targets.map((browser) => resolve(ROOT, 'manifests', `${browser}.json`)),
   ];
-  const directories = new Set(sources.map((source) => dirname(source)));
-  directories.add(resolve(ROOT, 'assets/icons'));
-  // Watching `_locales` itself misses edits inside its subdirectories on Linux.
-  for (const entry of readdirSync(resolve(ROOT, '_locales'), { withFileTypes: true })) {
-    if (entry.isDirectory()) directories.add(resolve(ROOT, '_locales', entry.name));
-  }
+  const localesRoot = resolve(ROOT, '_locales');
 
+  /** @type {Map<string, import('node:fs').FSWatcher>} */
+  const watchers = new Map();
   /** @type {ReturnType<typeof setTimeout> | null} */
   let pending = null;
+
+  const syncLocaleWatchers = () => {
+    const current = new Set(
+      readdirSync(localesRoot, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => resolve(localesRoot, entry.name)),
+    );
+    for (const [directory, watcher] of watchers) {
+      if (dirname(directory) === localesRoot && !current.has(directory)) {
+        watcher.close();
+        watchers.delete(directory);
+      }
+    }
+    for (const directory of current) watch(directory);
+  };
+
+  /**
+   * @param {string} directory
+   */
+  const watch = (directory) => {
+    if (watchers.has(directory)) return;
+    watchers.set(
+      directory,
+      fsWatch(directory, () => resync(directory)),
+    );
+  };
+
   /**
    * @param {string} directory
    */
@@ -131,13 +156,17 @@ function watchStaticAssets(targets) {
       for (const browser of targets) {
         copyStaticAssets(browser);
       }
+      syncLocaleWatchers();
       console.log(`Copied static assets after change in ${relative(ROOT, directory)}`);
     }, WATCH_DEBOUNCE_MS);
   };
 
-  for (const directory of directories) {
-    fsWatch(directory, () => resync(directory));
-  }
+  for (const directory of new Set(sources.map((source) => dirname(source)))) watch(directory);
+  watch(resolve(ROOT, 'assets/icons'));
+  // Watching `_locales` itself misses edits inside its subdirectories on Linux, so
+  // watch each locale directory too and refresh that list when folders appear or go.
+  watch(localesRoot);
+  syncLocaleWatchers();
 }
 
 /**
