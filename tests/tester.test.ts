@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evaluateUrl } from '../src/options/tester';
+import { evaluateText, evaluateUrl } from '../src/options/tester';
 import { defaultState } from '../src/shared/defaults';
 
 describe('evaluateUrl', () => {
@@ -84,5 +84,25 @@ describe('evaluateUrl', () => {
     state.areas.trendingPage = true;
 
     expect(evaluateUrl('https://example.com/feed/trending', state)).toEqual({ blocked: false });
+  });
+});
+
+describe('evaluateText', () => {
+  it('matches text rules while blocking is enabled', () => {
+    const state = defaultState();
+    state.rules.titleFilters.push('clickbait');
+
+    expect(evaluateText('A clickbait title', 'title', state)).toEqual({
+      blocked: true,
+      reason: { kind: 'title', value: 'A clickbait title' },
+    });
+  });
+
+  it('reports nothing while blocking is disabled', () => {
+    const state = defaultState();
+    state.settings.enabled = false;
+    state.rules.titleFilters.push('clickbait');
+
+    expect(evaluateText('A clickbait title', 'title', state)).toEqual({ blocked: false });
   });
 });

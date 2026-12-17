@@ -72,6 +72,12 @@ export function testUrl(): void {
   showResult(result.blocked, blockedMessage(result));
 }
 
+export function evaluateText(value: string, type: string, state: BlockerState): MatchResult {
+  if (!state.settings.enabled) return { blocked: false };
+  const entity = { [type]: value } as Entity;
+  return matchEntity(entity, compileRules(state.rules));
+}
+
 export function testText(): void {
   const type = byId<HTMLSelectElement>('test-type').value;
   const value = byId<HTMLInputElement>('test-text').value;
@@ -79,8 +85,7 @@ export function testText(): void {
     showResult(null, '');
     return;
   }
-  const entity = { [type]: value } as Entity;
 
-  const result = matchEntity(entity, compileRules(getDraft().rules));
+  const result = evaluateText(value, type, getDraft());
   showResult(result.blocked, blockedMessage(result));
 }
