@@ -285,21 +285,7 @@ html.ytb-hide-promos ytd-chips-shelf-with-video-shelf-renderer {
   display: none !important;
 }
 
-html.ytb-hide-paid :is(ytd-rich-item-renderer, ytd-grid-item-renderer):has(.ytBadgeShapeCommerce),
-html.ytb-hide-paid
-  :is(
-    ytd-grid-show-renderer,
-    ytd-grid-movie-renderer,
-    ytd-video-renderer,
-    yt-lockup-view-model,
-    ytm-compact-video-renderer,
-    ytm-video-with-context-renderer
-  ):has(.ytBadgeShapeCommerce) {
-  display: none !important;
-}
-
-/* Search movie cards signal a purchase through #offer-buttons rather than the
-   commerce badge that free-with-ads cards use. */
+/* Paid movie cards signal a purchase through #offer-buttons. */
 html.ytb-hide-paid :is(ytd-movie-renderer, ytd-compact-movie-renderer):has(#offer-buttons button) {
   display: none !important;
 }
