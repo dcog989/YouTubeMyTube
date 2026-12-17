@@ -3,6 +3,44 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.23.4 - 2026-12-17
+#### Bug Fixes
+- (**backup**) snapshot pre-write state for in-place mutations - (5d5301f) - dcog989
+- (**blocked**) wire controls before storage and allow scrolling - (004363d) - dcog989
+- (**build**) refresh watched locale assets in dev - (be9cb2a) - dcog989
+- (**content**) stop blanking Shorts while identity resolves - (e26e4d5) - dcog989
+- (**content**) keep blocked pages accurately covered during navigation - (30b68ef) - dcog989
+- (**content**) retry unresolved Shorts channel lookups - (2c0d9fd) - dcog989
+- (**content**) correct card and page entity extraction - (73214b6) - dcog989
+- (**content**) pause the pending blank cover - (1367419) - dcog989
+- (**content**) stop hiding fundraiser videos in paid filter - (7197749) - dcog989
+- (**dnr**) block nocookie embeds and harden rule sync - (398f917) - dcog989
+- (**filters**) scan keywords fully and reject overlapping regex alternatives - (0fc8cf5) - dcog989
+- (**i18n**) sync non-English placeholders and help copy - (6dcaa7b) - dcog989
+- (**import**) harden channel labels and BlockTube parsing - (de8abf3) - dcog989
+- (**menu**) repair shadow menus, owner resolution and lookups - (50c0342) - dcog989
+- (**normalize**) merge duplicate rows without losing metadata - (147c292) - dcog989
+- (**options**) cap and rerun metadata backfill runs - (73d8326) - dcog989
+- (**options**) harden imports and backfill restored backups - (fa9a5d6) - dcog989
+- (**options**) make the text tester respect the blocking toggle - (96cd894) - dcog989
+- (**options**) label pattern controls and clarify confirmations - (77507ad) - dcog989
+- (**options**) reconcile entity table edits after blur - (6004dd2) - dcog989
+- (**options**) keep channel and video lookups safe - (e2d6eea) - dcog989
+- (**options**) harden draft save, conflict and onboarding state - (f63a766) - dcog989
+- (**popup**) render and wire controls before async replies - (72f717b) - dcog989
+- (**resolve**) reject title-only channel pages and retry partial metadata - (1bf8a5e) - dcog989
+- (**rules**) fold merge collisions and clear lookupFailed when complete - (fda7a73) - dcog989
+#### Documentation
+- correct BlockTube mix option limitation - (13fc24e) - dcog989
+#### Tests
+- (**content**) cover page evaluation and overlay flows - (4d632cc) - dcog989
+#### Continuous Integration
+- (**deps**) bump taiki-e/install-action - (c538621) - dependabot[bot]
+#### Miscellaneous Chores
+- updates - (e55a03b) - dcog989
+
+- - -
+
 ## v0.23.3 - 2026-12-08
 #### Bug Fixes
 - (**content**) hide paid movie search cards - (906a59a) - dcog989
