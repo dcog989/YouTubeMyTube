@@ -154,6 +154,28 @@ describe('parseBlockTubeBackup', () => {
     );
   });
 
+  it('reports custom JavaScript added inside the default template', () => {
+    const custom = DEFAULT_JS.replace(
+      'return false;',
+      "if (video.title === 'x') return true;\n  return false;",
+    );
+    const result = parseBlockTubeBackup(backup({ javascript: custom }));
+    expect(result).not.toBeNull();
+    if (!result) return;
+    expect(result.skipped).toContain('importSkipJavascript');
+  });
+
+  it('accepts usable filter lists when options is missing or invalid', () => {
+    const result = parseBlockTubeBackup({ filterData: { videoId: [VIDEO_A] } });
+    expect(result).not.toBeNull();
+    if (!result) return;
+    expect(result.videoIds).toEqual([VIDEO_A]);
+    expect(result.areas).toEqual({});
+    expect(
+      parseBlockTubeBackup({ filterData: { videoId: [VIDEO_A] }, options: [] })?.videoIds,
+    ).toEqual([VIDEO_A]);
+  });
+
   it('notes a configured options password', () => {
     const result = parseBlockTubeBackup({ ...backup(), uiPass: 'secret' });
     expect(result).not.toBeNull();

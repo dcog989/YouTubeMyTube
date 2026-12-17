@@ -6,7 +6,9 @@ import { CHANNEL_ID, HANDLE, normalizeHandle, splitChannelLabel, VIDEO_ID } from
 
 export type ImportedChannelRef = { name: string; handle: string };
 
-const DEFAULT_JAVASCRIPT_MARKER = 'Custom conditions did not match, do not block';
+// BlockTube's stock snippet is comments plus `return false;`; any added statement
+// means the user wrote custom conditions, even if the marker comment remains.
+const STOCK_JAVASCRIPT = /^(?:\([^)]*\)\s*=>\s*\{)?\s*return\s+false;?\s*\}?$/;
 
 const FILTER_LIST_KEYS = ['videoId', 'channelId', 'channelName', 'title', 'comment'] as const;
 
@@ -106,8 +108,11 @@ function splitChannelEntries(entries: string[]): {
 
 function hasAdvancedJavaScript(value: unknown): boolean {
   if (typeof value !== 'string') return false;
-  const trimmed = value.trim();
-  return trimmed.length > 0 && !trimmed.includes(DEFAULT_JAVASCRIPT_MARKER);
+  const code = value
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\/\/.*$/gm, '')
+    .trim();
+  return code.length > 0 && !STOCK_JAVASCRIPT.test(code);
 }
 
 function hasVideoLengthFilter(value: unknown): boolean {
@@ -122,21 +127,16 @@ export function parseBlockTubeBackup(value: unknown): BlockTubeImport | null {
 
   const record = value as Record<string, unknown>;
   const filters = record.filterData;
-  const options = record.options;
-  if (
-    !filters ||
-    typeof filters !== 'object' ||
-    Array.isArray(filters) ||
-    !options ||
-    typeof options !== 'object' ||
-    Array.isArray(options)
-  ) {
-    return null;
-  }
+  if (!filters || typeof filters !== 'object' || Array.isArray(filters)) return null;
 
   const filterData = filters as Record<string, unknown>;
-  const optionData = options as Record<string, unknown>;
   if (!FILTER_LIST_KEYS.some((key) => Array.isArray(filterData[key]))) return null;
+
+  const options = record.options;
+  const optionData: Record<string, unknown> =
+    options && typeof options === 'object' && !Array.isArray(options)
+      ? (options as Record<string, unknown>)
+      : {};
 
   const areas: Partial<AreaFlags> = {};
   if (optionData.trending === true) areas.trendingPage = true;

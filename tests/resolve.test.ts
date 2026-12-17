@@ -66,6 +66,13 @@ describe('parseBlockInput', () => {
     });
   });
 
+  it('keeps a label whole when its trailing @word is not a valid handle', () => {
+    expect(parseBlockInput('Foo @a', 'channel')).toEqual({
+      kind: 'channel',
+      name: 'Foo @a',
+    });
+  });
+
   it('parses legacy /c/ and /user/ channel URLs', () => {
     expect(parseBlockInput('https://www.youtube.com/c/SomeChannel')).toEqual({
       kind: 'channel',

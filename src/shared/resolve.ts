@@ -71,7 +71,8 @@ export function parseBlockInput(input: string, kind?: BlockInputKind): BlockInpu
   // A pasted "Name @handle" keeps the handle so it can be resolved to an id.
   if (kind === 'channel' && !looksLikeUrl(value)) {
     const { name, handle } = splitChannelLabel(value);
-    return handle ? { kind: 'channel', name, handle } : { kind: 'channel', name };
+    if (handle && HANDLE.test(handle)) return { kind: 'channel', name, handle };
+    return { kind: 'channel', name: value };
   }
   return null;
 }
