@@ -104,6 +104,13 @@ describe('importSettings', () => {
     expect(mocks.setStatus).toHaveBeenCalledWith('import-status', expect.any(String), false);
     expect(mocks.setDraft).not.toHaveBeenCalled();
   });
+
+  it('rejects a rules field that is not an object record', async () => {
+    await importSettings(fileOf(JSON.stringify({ rules: [] })));
+
+    expect(mocks.setStatus).toHaveBeenCalledWith('import-status', expect.any(String), false);
+    expect(mocks.setDraft).not.toHaveBeenCalled();
+  });
 });
 
 describe('restoreBackup', () => {
@@ -124,6 +131,7 @@ describe('restoreBackup', () => {
     expect(mocks.setDraft).toHaveBeenCalledWith(saved);
     expect(mocks.setDirty).toHaveBeenCalledWith(true);
     expect(mocks.setStatus).toHaveBeenCalledWith('import-status', expect.any(String), true);
+    expect(mocks.backfillMissing).toHaveBeenCalledTimes(1);
   });
 
   it('reports an empty or missing backup instead of restoring defaults', async () => {

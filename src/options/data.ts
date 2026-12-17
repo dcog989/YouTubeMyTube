@@ -75,6 +75,7 @@ export async function restoreBackup(): Promise<void> {
   notify();
   setDirty(true);
   setStatus('import-status', t('backupRestored'), true);
+  scheduleBackfill();
 }
 
 // `normalizeState` fills every missing section, so a native export only needs a
@@ -82,7 +83,7 @@ export async function restoreBackup(): Promise<void> {
 function isBlockerState(value: unknown): boolean {
   if (!value || typeof value !== 'object') return false;
   const rules = (value as { rules?: unknown }).rules;
-  return Boolean(rules) && typeof rules === 'object';
+  return Boolean(rules) && typeof rules === 'object' && !Array.isArray(rules);
 }
 
 function scheduleBackfill(): void {
