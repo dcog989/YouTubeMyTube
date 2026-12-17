@@ -62,6 +62,10 @@ export interface ParsedUrl {
   handle?: string;
 }
 
+// Keyword filters compile to a lowercase string for a full-text substring
+// check; regex filters keep a bounded RegExp match.
+export type CompiledPattern = string | RegExp;
+
 export interface CompiledRules {
   videoIds: Set<string>;
   channelIds: Set<string>;
@@ -71,7 +75,7 @@ export interface CompiledRules {
   // for every card; strong entries block by name only when the card carries no
   // identity of its own.
   weakChannelNames: Set<string>;
-  titleFilters: RegExp[];
-  channelFilters: RegExp[];
-  commentFilters: RegExp[];
+  titleFilters: CompiledPattern[];
+  channelFilters: CompiledPattern[];
+  commentFilters: CompiledPattern[];
 }

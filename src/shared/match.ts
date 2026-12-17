@@ -1,12 +1,27 @@
 import { AREA_DEFINITIONS } from './areas';
-import type { AreaFlags, AreaKey, CompiledRules, Entity, MatchResult, ParsedUrl } from './types';
+import type {
+  AreaFlags,
+  AreaKey,
+  CompiledPattern,
+  CompiledRules,
+  Entity,
+  MatchResult,
+  ParsedUrl,
+} from './types';
 import { normalizeChannelName, normalizeHandle } from './url';
 
 const MAX_MATCH_LENGTH = 4096;
 
-function matchesAny(patterns: RegExp[], value: string): boolean {
+function matchesAny(patterns: CompiledPattern[], value: string): boolean {
   const bounded = value.slice(0, MAX_MATCH_LENGTH);
-  return patterns.some((pattern) => pattern.test(bounded));
+  let lower: string | null = null;
+  return patterns.some((pattern) => {
+    if (typeof pattern === 'string') {
+      lower ??= value.toLowerCase();
+      return lower.includes(pattern);
+    }
+    return pattern.test(bounded);
+  });
 }
 
 export function matchEntity(entity: Entity, rules: CompiledRules): MatchResult {

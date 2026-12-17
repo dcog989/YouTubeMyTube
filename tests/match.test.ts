@@ -106,10 +106,17 @@ describe('matchEntity', () => {
     expect(matchEntity({ commentAuthor: 'Comedy Central' }, rules).blocked).toBe(false);
   });
 
-  it('caps the tested string length', () => {
-    const rules = rulesWith({ commentFilters: ['needle'] });
-    expect(matchEntity({ commentContent: 'needle' }, rules).blocked).toBe(true);
-    expect(matchEntity({ commentContent: `${'x'.repeat(5000)}needle` }, rules).blocked).toBe(false);
+  it('scans keywords on the full text but caps regex scans', () => {
+    const keywordRules = rulesWith({ commentFilters: ['needle'] });
+    expect(matchEntity({ commentContent: 'needle' }, keywordRules).blocked).toBe(true);
+    expect(matchEntity({ commentContent: `${'x'.repeat(5000)}needle` }, keywordRules).blocked).toBe(
+      true,
+    );
+
+    const regexRules = rulesWith({ commentFilters: ['/needle/'] });
+    expect(matchEntity({ commentContent: `${'x'.repeat(5000)}needle` }, regexRules).blocked).toBe(
+      false,
+    );
   });
 });
 

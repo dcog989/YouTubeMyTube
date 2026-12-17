@@ -65,6 +65,12 @@ describe('parsePattern', () => {
     expect(parsePattern('/(\\d+){2,}/')).toBeNull();
   });
 
+  it('rejects unbounded groups with overlapping alternatives', () => {
+    expect(parsePattern('/(a|aa)+$/')).toBeNull();
+    expect(parsePattern('/(?:ab|a)+/')).toBeNull();
+    expect(parsePattern('/(?<x>a|ab)+/')).toBeNull();
+  });
+
   it('keeps safe groups with quantifiers', () => {
     expect(parsePattern('/(ab)+/')).not.toBeNull();
     expect(parsePattern('/(a+)?/')).not.toBeNull();
@@ -72,6 +78,8 @@ describe('parsePattern', () => {
     expect(parsePattern('/[(a+)+]/')).not.toBeNull();
     expect(parsePattern('/^(\\d{2})+$/')).not.toBeNull();
     expect(parsePattern('/(a{2})+/')).not.toBeNull();
+    expect(parsePattern('/(foo|bar)+/')).not.toBeNull();
+    expect(parsePattern('/(a|aa)?/')).not.toBeNull();
   });
 
   it('returns null for malformed or inactive entries', () => {
@@ -82,8 +90,9 @@ describe('parsePattern', () => {
 });
 
 describe('compilePatterns', () => {
-  it('drops malformed patterns', () => {
-    expect(compilePatterns(['/[unclosed/', 'ok'])).toHaveLength(1);
+  it('drops malformed patterns and keeps keywords as lowercase literals', () => {
+    expect(compilePatterns(['/[unclosed/', 'ok'])).toEqual(['ok']);
+    expect(compilePatterns(['Drama', '/Spoiler/i', '// note'])).toEqual(['drama', /Spoiler/i]);
   });
 });
 

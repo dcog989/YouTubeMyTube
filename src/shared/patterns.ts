@@ -1,3 +1,5 @@
+import type { CompiledPattern } from './types';
+
 export function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -65,25 +67,74 @@ function isExactBrace(source: string, index: number): boolean {
   return /^\{\d+\}$/.test(source.slice(index, end + 1));
 }
 
-// Reject a quantified group that repeats a quantifier, e.g. `(a+)+`. A user or
-// imported regex like that backtracks for seconds and freezes the page, and
-// JavaScript gives no way to time out a running match. This is a heuristic: it
-// catches the common catastrophic forms, not every slow regex.
+interface GroupState {
+  quantified: boolean;
+  modifier: 'none' | 'question' | 'angle' | 'name';
+  // First literal char of each `|` branch, or undefined before the branch has
+  // a token and null when the branch starts with a non-literal token.
+  starts: Array<string | null | undefined>;
+}
+
+function markStart(group: GroupState, char: string | null): void {
+  const index = group.starts.length - 1;
+  if (group.starts[index] === undefined) group.starts[index] = char;
+}
+
+function advanceModifier(group: GroupState, char: string): void {
+  if (group.modifier === 'question') {
+    if (char === '<') group.modifier = 'angle';
+    else if (char === ':' || char === '=' || char === '!') group.modifier = 'none';
+    else group.modifier = 'none';
+    return;
+  }
+  if (group.modifier === 'angle') {
+    group.modifier = char === '=' || char === '!' ? 'none' : 'name';
+    return;
+  }
+  if (char === '>') group.modifier = 'none';
+}
+
+function hasOverlappingAlternatives(starts: Array<string | null | undefined>): boolean {
+  const seen = new Set<string>();
+  for (const start of starts) {
+    if (typeof start !== 'string') continue;
+    if (seen.has(start)) return true;
+    seen.add(start);
+  }
+  return false;
+}
+
+// Reject a quantified group that repeats a quantifier, e.g. `(a+)+`, or an
+// unbounded group whose alternatives share a first literal, e.g. `(a|aa)+`. A
+// user or imported regex like that backtracks for seconds and freezes the
+// page, and JavaScript gives no way to time out a running match. This is a
+// heuristic: it catches the common catastrophic forms, not every slow regex.
 function hasNestedQuantifier(source: string): boolean {
-  const groups: Array<{ quantified: boolean }> = [{ quantified: false }];
+  const groups: GroupState[] = [{ quantified: false, modifier: 'none', starts: [undefined] }];
   let escaped = false;
   let inClass = false;
   let groupStart = false;
 
   for (let i = 0; i < source.length; i += 1) {
     const char = source[i] ?? '';
+    const current = groups[groups.length - 1];
+    if (!current) break;
     if (escaped) {
       escaped = false;
+      continue;
+    }
+    if (current.modifier !== 'none') {
+      if (char === '\\') {
+        escaped = true;
+        continue;
+      }
+      advanceModifier(current, char);
       continue;
     }
     if (char === '\\') {
       escaped = true;
       groupStart = false;
+      markStart(current, null);
       continue;
     }
     if (inClass) {
@@ -93,19 +144,21 @@ function hasNestedQuantifier(source: string): boolean {
     if (char === '[') {
       inClass = true;
       groupStart = false;
+      markStart(current, null);
       continue;
     }
     if (char === '(') {
-      groups.push({ quantified: false });
+      markStart(current, null);
+      groups.push({ quantified: false, modifier: 'none', starts: [undefined] });
       groupStart = true;
       continue;
     }
     if (char === ')') {
-      const group = groups.pop() ?? { quantified: false };
+      const group = groups.pop() ?? { quantified: false, modifier: 'none', starts: [] };
       const next = source[i + 1];
       const outer =
         next === '*' || next === '+' || (next === '{' && isUnboundedBrace(source, i + 1));
-      if (outer && group.quantified) return true;
+      if (outer && (group.quantified || hasOverlappingAlternatives(group.starts))) return true;
       if (outer || group.quantified) {
         const parent = groups[groups.length - 1];
         if (parent) parent.quantified = true;
@@ -113,10 +166,16 @@ function hasNestedQuantifier(source: string): boolean {
       groupStart = false;
       continue;
     }
+    if (char === '|') {
+      current.starts.push(undefined);
+      groupStart = false;
+      continue;
+    }
     if (char === '*' || char === '+' || char === '?' || char === '{') {
       // `?` right after `(` marks a group modifier (`?:`, `?=`, `?<name>`), not
       // a quantifier.
       if (groupStart && char === '?') {
+        current.modifier = 'question';
         groupStart = false;
         continue;
       }
@@ -126,9 +185,16 @@ function hasNestedQuantifier(source: string): boolean {
         groupStart = false;
         continue;
       }
-      const current = groups[groups.length - 1];
-      if (current) current.quantified = true;
+      current.quantified = true;
+      groupStart = false;
+      continue;
     }
+    if (char === '^' || char === '$') {
+      groupStart = false;
+      continue;
+    }
+    if (char === '.') markStart(current, null);
+    else markStart(current, char.toLowerCase());
     groupStart = false;
   }
 
@@ -159,10 +225,18 @@ export function invalidPatterns(entries: string[]): string[] {
   return entries.filter((entry) => isActiveEntry(entry) && parsePattern(entry) === null);
 }
 
-export function compilePatterns(entries: string[]): RegExp[] {
-  const compiled: RegExp[] = [];
+export function compilePatterns(entries: string[]): CompiledPattern[] {
+  const compiled: CompiledPattern[] = [];
   for (const raw of entries) {
-    const regex = parsePattern(raw);
+    const trimmed = raw.trim();
+    if (!isActiveEntry(trimmed)) continue;
+    // Keyword entries are literal substring checks, so they can scan the full
+    // text; only user regexes are bounded at match time.
+    if (!isRegexEntry(trimmed)) {
+      compiled.push(trimmed.toLowerCase());
+      continue;
+    }
+    const regex = parsePattern(trimmed);
     if (regex) compiled.push(regex);
   }
   return compiled;
