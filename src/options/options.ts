@@ -2,7 +2,6 @@ import { defaultState } from '../shared/defaults';
 import { localizeDocument, t } from '../shared/i18n';
 import { normalizeState } from '../shared/normalize';
 import { hasYouTubeAccess } from '../shared/permissions';
-import { completeOnboarding } from '../shared/rules-service';
 import { requestMutation } from '../shared/runtime';
 import { onLocalStorageChanged, readStateConfirmed } from '../shared/state';
 import { applyTheme, isTheme } from '../shared/theme';
@@ -25,6 +24,7 @@ import {
   getDraft,
   handleExternalChange,
   isDirty,
+  isSaving,
   notify,
   reloadExternal,
   setDirty,
@@ -66,7 +66,7 @@ async function syncPermissionWarning(): Promise<void> {
 function dismissOnboarding(): void {
   getDraft().settings.onboardingComplete = true;
   syncOnboarding();
-  void completeOnboarding();
+  setDirty(true);
 }
 
 function selectPanelWithCounts(name: string): void {
@@ -85,7 +85,7 @@ function wireStatic(): void {
   document.querySelectorAll<HTMLButtonElement>('.theme-btn').forEach((button) => {
     button.addEventListener('click', () => {
       const theme = button.dataset.theme;
-      if (!isTheme(theme)) return;
+      if (!isTheme(theme) || getDraft().settings.theme === theme) return;
       getDraft().settings.theme = theme;
       applyTheme(theme);
       syncThemeButtons();
@@ -122,6 +122,7 @@ function wireStatic(): void {
 
   byId('save').addEventListener('click', () => {
     void (async () => {
+      if (isSaving() || !isDirty()) return;
       const normalized = normalizeState(getDraft());
       const saveButton = byId<HTMLButtonElement>('save');
       saveButton.disabled = true;

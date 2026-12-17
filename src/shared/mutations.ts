@@ -29,7 +29,6 @@ export type MetadataFix =
 
 export type Mutation =
   | { kind: 'setEnabled'; enabled: boolean }
-  | { kind: 'completeOnboarding' }
   | { kind: 'blockVideo'; entry: VideoEntry }
   | { kind: 'unblockVideo'; videoId: string }
   | { kind: 'blockChannel'; entry: ChannelEntry }
@@ -100,8 +99,6 @@ export function isMutation(value: unknown): value is Mutation {
   switch (value.kind) {
     case 'setEnabled':
       return typeof value.enabled === 'boolean';
-    case 'completeOnboarding':
-      return true;
     case 'blockVideo':
       return isVideoEntry(value.entry);
     case 'unblockVideo':
@@ -184,10 +181,6 @@ function applyInPlace(state: BlockerState, mutation: InPlaceMutation): boolean {
     case 'setEnabled':
       if (state.settings.enabled === mutation.enabled) return false;
       state.settings.enabled = mutation.enabled;
-      return true;
-    case 'completeOnboarding':
-      if (state.settings.onboardingComplete) return false;
-      state.settings.onboardingComplete = true;
       return true;
     case 'blockVideo':
       return addVideo(state.rules, mutation.entry);

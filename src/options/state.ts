@@ -12,6 +12,7 @@ let draft: BlockerState = defaultState();
 let savedSnapshot = '';
 let dirty = false;
 let external: BlockerState | null = null;
+let externalAtSaveStart: BlockerState | null = null;
 let saving = false;
 let revision = 0;
 
@@ -55,12 +56,12 @@ export function setDirty(value: boolean): void {
   }
   dirty = value;
   byId('dirty').hidden = !value;
-  save.disabled = !value;
-  byId<HTMLButtonElement>('discard').disabled = !value;
+  save.disabled = !value || saving;
+  byId<HTMLButtonElement>('discard').disabled = !value || saving;
 }
 
 export function discardChanges(): void {
-  if (!dirty) return;
+  if (!dirty || saving) return;
   // Keep whatever is actually stored, including a write from another tab.
   const target =
     external ?? (savedSnapshot === '' ? null : (JSON.parse(savedSnapshot) as BlockerState));
@@ -81,8 +82,8 @@ function adoptState(next: BlockerState): void {
   external = null;
   revision += 1;
   hideConflict();
-  notify();
   setDirty(false);
+  notify();
 }
 
 export function commit(next: BlockerState): void {
@@ -96,6 +97,7 @@ export function commit(next: BlockerState): void {
 // The page stays editable during the write; its echo is not a conflict.
 export function beginSave(): void {
   saving = true;
+  externalAtSaveStart = external;
   revision += 1;
 }
 
@@ -104,7 +106,11 @@ export function beginSave(): void {
 export function finishSave(saved: BlockerState): boolean {
   saving = false;
   savedSnapshot = JSON.stringify(saved);
-  if (external && JSON.stringify(external) === savedSnapshot) external = null;
+  const wasExternalAtSaveStart = external !== null && external === externalAtSaveStart;
+  externalAtSaveStart = null;
+  if (external && (wasExternalAtSaveStart || JSON.stringify(external) === savedSnapshot)) {
+    external = null;
+  }
   const clean = JSON.stringify(normalizeState(draft)) === savedSnapshot;
   if (clean) draft = saved;
   if (external) showConflict();
@@ -114,6 +120,7 @@ export function finishSave(saved: BlockerState): boolean {
 
 export function failSave(): void {
   saving = false;
+  externalAtSaveStart = null;
   if (external) showConflict();
 }
 
@@ -122,6 +129,10 @@ export function handleExternalChange(value: unknown): void {
   const action = classifyExternalChange(incoming, savedSnapshot, dirty, saving);
   switch (action.kind) {
     case 'ignore':
+      if (external) {
+        external = null;
+        hideConflict();
+      }
       return;
     case 'saving':
       external = incoming;
@@ -144,6 +155,7 @@ export function handleExternalChange(value: unknown): void {
 }
 
 export function reloadExternal(): void {
+  if (saving) return;
   if (external) adoptState(external);
   else hideConflict();
 }

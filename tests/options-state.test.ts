@@ -180,6 +180,69 @@ describe('options draft saving', () => {
     expect(getDraft()).toEqual(defaultState());
   });
 
+  it('keeps save and discard disabled when editing during a save', () => {
+    commit(defaultState());
+    getDraft().rules.videos.push({ id: 'aaaaaaaaaaa', title: '' });
+    setDirty(true);
+    const sent = structuredClone(getDraft());
+
+    beginSave();
+    getDraft().rules.videos.push({ id: 'bbbbbbbbbbb', title: '' });
+    setDirty(true);
+
+    expect(mocks.byId('save').disabled).toBe(true);
+    expect(mocks.byId('discard').disabled).toBe(true);
+    expect(finishSave(sent)).toBe(false);
+    setDirty(true);
+    expect(mocks.byId('save').disabled).toBe(false);
+    expect(mocks.byId('discard').disabled).toBe(false);
+  });
+
+  it('clears a conflict that existed before a successful save', () => {
+    commit(defaultState());
+    getDraft().rules.videos.push({ id: 'aaaaaaaaaaa', title: '' });
+    setDirty(true);
+    handleExternalChange(withVideo(defaultState(), 'zzzzzzzzzzz'));
+    expect(mocks.elements.get('conflict-warning')?.hidden).toBe(false);
+
+    const sent = structuredClone(getDraft());
+    beginSave();
+    expect(finishSave(sent)).toBe(true);
+
+    expect(mocks.elements.get('conflict-warning')?.hidden).toBe(true);
+    reloadExternal();
+    expect(getDraft().rules.videos).toEqual([{ id: 'aaaaaaaaaaa', title: '' }]);
+  });
+
+  it('clears a stale conflict when the saved echo arrives after the save', () => {
+    commit(defaultState());
+    getDraft().rules.videos.push({ id: 'aaaaaaaaaaa', title: '' });
+    setDirty(true);
+    const sent = structuredClone(getDraft());
+    beginSave();
+    handleExternalChange(withVideo(defaultState(), 'zzzzzzzzzzz'));
+
+    expect(finishSave(sent)).toBe(true);
+    expect(mocks.elements.get('conflict-warning')?.hidden).toBe(false);
+
+    handleExternalChange(structuredClone(sent));
+    expect(mocks.elements.get('conflict-warning')?.hidden).toBe(true);
+  });
+
+  it('clears dirty before notifying adopt listeners', () => {
+    commit(defaultState());
+    getDraft().rules.videos.push({ id: 'aaaaaaaaaaa', title: '' });
+    setDirty(true);
+    let dirtyDuringNotify: boolean | null = null;
+    subscribe(() => {
+      dirtyDuringNotify = isDirty();
+    });
+
+    discardChanges();
+
+    expect(dirtyDuringNotify).toBe(false);
+  });
+
   it('notifies subscribers', () => {
     const listener = vi.fn();
     subscribe(listener);

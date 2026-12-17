@@ -6,7 +6,6 @@ import {
   applyChannelMeta,
   blockChannel,
   blockVideo,
-  completeOnboarding,
   setEnabled,
   unblockChannel,
   unblockReason,
@@ -129,7 +128,7 @@ describe('requestMutation', () => {
         },
       },
     });
-    await expect(requestMutation({ kind: 'completeOnboarding' })).resolves.toBeNull();
+    await expect(requestMutation({ kind: 'setEnabled', enabled: false })).resolves.toBeNull();
   });
 });
 
@@ -143,11 +142,6 @@ describe('rules-service', () => {
       name: 'setEnabled',
       call: () => setEnabled(false),
       mutation: { kind: 'setEnabled', enabled: false },
-    },
-    {
-      name: 'completeOnboarding',
-      call: () => completeOnboarding(),
-      mutation: { kind: 'completeOnboarding' },
     },
     {
       name: 'blockVideo',
