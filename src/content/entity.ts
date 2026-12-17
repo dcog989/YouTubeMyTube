@@ -27,26 +27,26 @@ function firstText(element: ParentNode, selectors: string[]): string {
   return '';
 }
 
-const NON_CHANNEL_METADATA = /\bviews?\b|\bago\b|^[\d.,]+(?:\s*[KMB])?$/i;
+const NON_CHANNEL_METADATA =
+  /^(?:(?:no|\d[\d.,]*\s*[KMB]?)\s+views?|\d+\s*(?:second|minute|hour|day|week|month|year)s?\s+ago|[\d.,]+\s*[KMB]?)$/i;
 const CHANNEL_HREF = /\/(?:channel\/|@)/;
 
 // Identity of what a node or page currently shows; callers skip re-evaluating
-// when it is unchanged.
+// when it is unchanged. Keep empty slots so fields cannot shift into each other.
 export function entityKey(entity: Entity): string {
-  return [
-    entity.videoId,
-    entity.channelId,
-    entity.handle,
-    entity.channelName,
-    entity.title,
-    entity.commentAuthor,
-    entity.commentContent,
+  const parts = [
+    entity.videoId ?? '',
+    entity.channelId ?? '',
+    entity.handle ?? '',
+    entity.channelName ?? '',
+    entity.title ?? '',
+    entity.commentAuthor ?? '',
+    entity.commentContent ?? '',
     // The channel lookup only runs for Shorts cards, so a card whose link
     // changes to a Shorts link must not keep its old key.
     entity.isShorts ? '1' : '',
-  ]
-    .filter((part): part is string => Boolean(part))
-    .join('\u0000');
+  ];
+  return parts.some(Boolean) ? parts.join('\u0000') : '';
 }
 
 function firstChannelText(candidates: ArrayLike<Element>): string {
@@ -58,8 +58,8 @@ function firstChannelText(candidates: ArrayLike<Element>): string {
 }
 
 function metadataValue(root: ParentNode): string {
-  const direct = root.querySelectorAll(METADATA_SELECTOR);
-  if (direct.length > 0) return firstChannelText(direct);
+  const direct = firstChannelText(root.querySelectorAll(METADATA_SELECTOR));
+  if (direct) return direct;
 
   let found = '';
   forEachShadowRoot(root, (shadow) => {
@@ -87,10 +87,8 @@ function titleOf(card: Element, roots: () => ShadowRoot[]): string {
   const attr = titled?.getAttribute('title')?.trim();
   if (attr) return attr;
   for (const selector of TITLE_SELECTORS) {
-    const value = textOf(card.querySelector(selector));
-    if (value) return value;
-  }
-  for (const selector of TITLE_SELECTORS) {
+    const direct = textOf(card.querySelector(selector));
+    if (direct) return direct;
     for (const root of roots()) {
       const value = textOf(root.querySelector(selector));
       if (value) return value;
@@ -121,9 +119,13 @@ function applyPageMetadata(entity: Entity): void {
     ?.trim();
   if (name && !entity.channelName) entity.channelName = name;
 
-  // The first schema.org name is the video title; unlike document.title it does
-  // not briefly turn into the site name during YouTube's re-render.
-  const title = document.querySelector('meta[itemprop="name"]')?.getAttribute('content')?.trim();
+  // The first schema.org name outside the author block is the video title;
+  // unlike document.title it does not briefly turn into the site name during
+  // YouTube's re-render.
+  const titleMeta = Array.from(document.querySelectorAll('meta[itemprop="name"]')).find(
+    (meta) => !author?.contains(meta),
+  );
+  const title = titleMeta?.getAttribute('content')?.trim();
   if (title && !entity.title) entity.title = title;
 }
 
@@ -283,9 +285,8 @@ function channelNameForPage(page: ParsedUrl): string {
   if (!page.channelId && !page.handle) return '';
   for (const selector of CHANNEL_PAGE_NAME_SELECTORS) {
     const element = document.querySelector(selector);
-    if (!element) continue;
-    const header = element.closest(CHANNEL_HEADER_SCOPE_SELECTOR);
-    if (header && channelHeaderConflicts(header, page)) continue;
+    const header = element?.closest(CHANNEL_HEADER_SCOPE_SELECTOR);
+    if (!element || !header || channelHeaderConflicts(header, page)) continue;
     const name = textOf(element);
     if (name) return name;
   }
@@ -300,7 +301,7 @@ function channelIdentityForPage(page: ParsedUrl): ParsedUrl | null {
   for (const selector of CHANNEL_PAGE_NAME_SELECTORS) {
     const element = document.querySelector(selector);
     const header = element?.closest(CHANNEL_HEADER_SCOPE_SELECTOR);
-    if (header) return channelLinkIn(header);
+    if (header && !channelHeaderConflicts(header, page)) return channelLinkIn(header);
   }
   return null;
 }
@@ -335,8 +336,10 @@ export function currentContext(): Entity {
       const name = channelNameIn(owner);
       if (name) entity.channelName = name;
     }
-    const title = firstText(document, PAGE_TITLE_SELECTORS);
-    if (title) entity.title = title;
+    if (!entity.title) {
+      const title = firstText(document, PAGE_TITLE_SELECTORS);
+      if (title) entity.title = title;
+    }
     return entity;
   }
 

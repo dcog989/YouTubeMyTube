@@ -10,6 +10,7 @@ const ITEM_SELECTORS = [
   'ytd-grid-video-renderer',
   'ytd-compact-video-renderer',
   'ytd-playlist-video-renderer',
+  'ytd-playlist-panel-video-renderer',
   'ytd-playlist-renderer',
   'ytd-compact-playlist-renderer',
   'ytd-grid-playlist-renderer',

@@ -37,6 +37,7 @@ function stub({ selectors = {}, attributes = {}, text = '' }: StubOptions = {}):
     },
     getAttribute: (name: string) => attributes[name] ?? null,
     textContent: text,
+    contains: () => false,
   }) as unknown as Element;
 }
 
@@ -55,6 +56,10 @@ describe('cardEntity', () => {
     expect(PAGE_TITLE_SELECTORS.join(',')).toContain('ytd-reel-video-renderer-cow');
   });
 
+  it('covers watch-page playlist panel items in the card selector', () => {
+    expect(CARD_SELECTOR).toContain('ytd-playlist-panel-video-renderer');
+  });
+
   it('reads the video, channel and title from the card DOM', () => {
     const card = stub({
       selectors: {
@@ -69,6 +74,27 @@ describe('cardEntity', () => {
       channelName: 'Rick Astley',
       title: 'Never Gonna Give You Up',
     });
+  });
+
+  it('keeps selector order between the light DOM and shadow roots for the title', () => {
+    const lightWatchLink = anchor('/watch?v=abcdefghijk', '12:34');
+    const shadowTitle = stub({ text: 'Real title' });
+    const shadow = Object.assign(new FakeElement(), {
+      querySelector: (selector: string) =>
+        selector === '.yt-lockup-metadata-view-model__title' ? shadowTitle : null,
+      querySelectorAll: () => [] as Element[],
+    });
+    const card = Object.assign(
+      stub({
+        selectors: {
+          'a[href]': [lightWatchLink],
+          'a[href*="/watch"]': lightWatchLink,
+        },
+      }),
+      { shadowRoot: shadow },
+    ) as unknown as Element;
+
+    expect(cardEntity(card).title).toBe('Real title');
   });
 
   it('keeps scanning past the textless avatar link for the channel name', () => {
@@ -158,6 +184,53 @@ describe('cardEntity', () => {
 
     expect(cardEntity(card).channelName).toBe('Rick Astley');
   });
+
+  it('continues into shadow roots when light metadata is only noise', () => {
+    const shadowName = stub({ text: 'Rick Astley' });
+    const shadow = Object.assign(new FakeElement(), {
+      querySelector: () => null,
+      querySelectorAll: (selector: string) =>
+        selector === METADATA_SELECTOR ? [shadowName] : ([] as Element[]),
+    });
+    const metadata = Object.assign(
+      stub({
+        selectors: {
+          [METADATA_SELECTOR]: [stub({ text: '1.2M views' }), stub({ text: '3 days ago' })],
+        },
+      }),
+      { shadowRoot: shadow },
+    ) as unknown as Element;
+    const card = stub({
+      selectors: {
+        'a[href]': [anchor('/watch?v=abcdefghijk')],
+        '#video-title': stub({ text: 'A video' }),
+        'yt-content-metadata-view-model': metadata,
+      },
+    });
+
+    expect(cardEntity(card).channelName).toBe('Rick Astley');
+  });
+
+  it('keeps a channel name that only contains metadata words', () => {
+    const metadata = stub({
+      selectors: {
+        [METADATA_SELECTOR]: [
+          stub({ text: '1.2M views' }),
+          stub({ text: '3 days ago' }),
+          stub({ text: 'Ago' }),
+        ],
+      },
+    });
+    const card = stub({
+      selectors: {
+        'a[href]': [anchor('/watch?v=abcdefghijk')],
+        '#video-title': stub({ text: 'A video' }),
+        'yt-content-metadata-view-model': metadata,
+      },
+    });
+
+    expect(cardEntity(card).channelName).toBe('Ago');
+  });
 });
 
 describe('commentEntity', () => {
@@ -184,7 +257,7 @@ describe('currentContext', () => {
     vi.stubGlobal('Element', FakeElement);
   });
 
-  function page(identifier: string): Element {
+  function page(identifier: string, extraSelectors: Record<string, Element> = {}): Element {
     const author = stub({
       selectors: {
         'link[itemprop="url"]': stub({
@@ -202,6 +275,7 @@ describe('currentContext', () => {
           attributes: { content: 'Never Gonna Give You Up' },
         }),
         'span[itemprop="author"]': author,
+        ...extraSelectors,
       },
     });
     vi.stubGlobal('document', document);
@@ -224,6 +298,54 @@ describe('currentContext', () => {
   it('ignores head data left behind by a previous navigation', () => {
     page('aaaaaaaaaaa');
     expect(currentContext()).toEqual({ videoId: 'dQw4w9WgXcQ' });
+  });
+
+  it('does not take the author name meta for the video title', () => {
+    const authorMeta = stub({ attributes: { content: 'Rick Astley' } });
+    const videoMeta = stub({ attributes: { content: 'Never Gonna Give You Up' } });
+    const author = Object.assign(
+      stub({
+        selectors: {
+          'link[itemprop="url"]': stub({
+            attributes: { href: 'http://www.youtube.com/@RickAstleyYT' },
+          }),
+        },
+      }),
+      { contains: (node: Element) => node === authorMeta },
+    );
+    vi.stubGlobal(
+      'document',
+      stub({
+        selectors: {
+          'meta[itemprop="identifier"]': stub({ attributes: { content: 'dQw4w9WgXcQ' } }),
+          'meta[itemprop="name"]': [authorMeta, videoMeta],
+          'span[itemprop="author"]': author,
+        },
+      }),
+    );
+    vi.stubGlobal('window', {
+      location: { href: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' },
+    });
+
+    expect(currentContext()).toEqual({
+      videoId: 'dQw4w9WgXcQ',
+      handle: 'RickAstleyYT',
+      title: 'Never Gonna Give You Up',
+    });
+  });
+
+  it('keeps the validated head title over a stale DOM title', () => {
+    page('dQw4w9WgXcQ', {
+      'ytd-watch-metadata #title h1 yt-formatted-string': stub({ text: 'Old title' }),
+    });
+    expect(currentContext().title).toBe('Never Gonna Give You Up');
+  });
+
+  it('uses the DOM title when head metadata is stale', () => {
+    page('aaaaaaaaaaa', {
+      'ytd-watch-metadata #title h1 yt-formatted-string': stub({ text: 'Current title' }),
+    });
+    expect(currentContext()).toEqual({ videoId: 'dQw4w9WgXcQ', title: 'Current title' });
   });
 
   it('reads the channel from the active Shorts reel when head data is stale', () => {
@@ -292,6 +414,40 @@ describe('currentContext', () => {
     expect(currentContext()).toEqual({ handle: 'RickAstleyYT' });
   });
 
+  it('ignores a channel name element outside the channel header', () => {
+    const staleName = Object.assign(stub({ text: 'Stale Channel' }), {
+      closest: () => null,
+    });
+    vi.stubGlobal('document', stub({ selectors: { 'ytd-channel-name #text': staleName } }));
+    vi.stubGlobal('window', {
+      location: { href: 'https://www.youtube.com/@RickAstleyYT' },
+    });
+
+    expect(currentContext()).toEqual({ handle: 'RickAstleyYT' });
+  });
+
+  it('does not take an identity link from a conflicting channel header', () => {
+    const idLink = stub({ attributes: { href: '/channel/UCuAXFkgsw1L7xaCfnd5JJOw' } });
+    const handleLink = stub({ attributes: { href: '/@SomebodyElse' } });
+    const header = Object.assign(new FakeElement(), {
+      querySelectorAll: (selector: string) => {
+        if (selector === '#avatar-link[href]') return [idLink];
+        if (selector === 'a[href^="/@"]') return [handleLink];
+        if (selector === 'a[href^="/channel/"]') return [idLink];
+        return [] as Element[];
+      },
+    });
+    const name = Object.assign(stub({ text: 'Rick Astley' }), {
+      closest: () => header,
+    });
+    vi.stubGlobal('document', stub({ selectors: { 'ytd-channel-name #text': name } }));
+    vi.stubGlobal('window', {
+      location: { href: 'https://www.youtube.com/@RickAstleyYT' },
+    });
+
+    expect(currentContext()).toEqual({ handle: 'RickAstleyYT' });
+  });
+
   it('does not take a sidebar channel for the page channel', () => {
     vi.stubGlobal(
       'document',
@@ -313,7 +469,9 @@ describe('currentContext', () => {
 
 describe('entityKey', () => {
   it('joins the identity fields that decide a re-evaluation', () => {
-    expect(entityKey({ videoId: 'abc', channelId: 'UC1' })).toBe('abc\u0000UC1');
+    expect(entityKey({ videoId: 'abc', channelId: 'UC1' })).toBe(
+      ['abc', 'UC1', '', '', '', '', '', ''].join('\u0000'),
+    );
     expect(
       entityKey({
         videoId: 'abc',
@@ -324,17 +482,28 @@ describe('entityKey', () => {
         commentAuthor: 'A',
         commentContent: 'C',
       }),
-    ).toBe('abc\u0000UC1\u0000foo\u0000Foo\u0000T\u0000A\u0000C');
+    ).toBe(['abc', 'UC1', 'foo', 'Foo', 'T', 'A', 'C', ''].join('\u0000'));
   });
 
-  it('ignores empty fields so a card and its pending lookup share a key', () => {
-    expect(entityKey({ videoId: 'abc', channelId: '', title: '' })).toBe('abc');
+  it('returns an empty key for an empty entity', () => {
+    expect(entityKey({ videoId: 'abc', channelId: '', title: '' })).toBe(
+      ['abc', '', '', '', '', '', '', ''].join('\u0000'),
+    );
     expect(entityKey({})).toBe('');
   });
 
   it('keeps fields distinct when their contents would otherwise run together', () => {
     expect(entityKey({ channelId: 'ab', handle: 'c' })).not.toBe(
       entityKey({ channelId: 'a', handle: 'bc' }),
+    );
+  });
+
+  it('keeps empty slots so fields cannot shift into each other', () => {
+    expect(entityKey({ videoId: 'abc', channelName: 'Foo' })).not.toBe(
+      entityKey({ videoId: 'abc', title: 'Foo' }),
+    );
+    expect(entityKey({ videoId: 'abc', channelId: 'Foo' })).not.toBe(
+      entityKey({ videoId: 'abc', handle: 'Foo' }),
     );
   });
 
