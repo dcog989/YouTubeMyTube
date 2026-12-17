@@ -171,6 +171,16 @@ describe('channelMetaFromHtml', () => {
       resolveChannel({ handle: 'mychannel' }, { fetch: fetchStub('<html></html>') }),
     ).rejects.toThrow();
   });
+
+  it('rejects a 200 page that only carries an og:title', async () => {
+    const page = '<meta property="og:title" content="Before you continue to YouTube">';
+    await expect(
+      resolveChannel({ handle: 'mychannel' }, { fetch: fetchStub(page) }),
+    ).rejects.toThrow();
+    await expect(
+      resolveChannelMeta({ path: '/c/mychannel' }, { fetch: fetchStub(page) }),
+    ).rejects.toThrow();
+  });
 });
 
 const SEARCH_HTML = `<script>var ytInitialData = {"contents":{"channelRenderer":{"channelId":"UCCB1oLQY3XM86ACD05Lq4HQ","title":{"simpleText":"3 Minutes of Aviation"},"navigationEndpoint":{"browseEndpoint":{"canonicalBaseUrl":"/@3MinutesofAviation"}}}}};</script>`;
@@ -372,6 +382,31 @@ describe('resolveVideoChannel', () => {
 
     const meta = await resolveVideoChannel('dQw4w9WgXcQ', { fetch: fetchImpl });
     expect(meta).toEqual({ id: 'UCabc123', name: 'My Channel', handle: 'mychannel' });
+  });
+
+  it('keeps the oEmbed identity when the channel page is transiently unavailable', async () => {
+    const fetchImpl = (async (input: unknown) => {
+      const url = String(input);
+      const isChannelPage = url.includes('/@rickastleyyt');
+      return {
+        ok: !isChannelPage,
+        status: isChannelPage ? 503 : 200,
+        text: async () => (isChannelPage ? '' : '{}'),
+        json: async () =>
+          isChannelPage
+            ? {}
+            : {
+                author_name: 'Rick Astley',
+                author_url: 'https://www.youtube.com/@RickAstleyYT',
+              },
+      } as Response;
+    }) as unknown as typeof fetch;
+
+    await expect(resolveVideoChannel('dQw4w9WgXcQ', { fetch: fetchImpl })).resolves.toEqual({
+      id: '',
+      name: 'Rick Astley',
+      handle: 'rickastleyyt',
+    });
   });
 
   it('returns empty identity when the video is gone (404)', async () => {

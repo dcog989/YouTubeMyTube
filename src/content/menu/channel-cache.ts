@@ -58,10 +58,15 @@ export function createChannelCache(): ChannelCache {
   }
 
   function store(videoId: string, meta: ChannelMeta): void {
-    retryAfter.delete(videoId);
     cache.delete(videoId);
     cache.set(videoId, meta);
     evictExcess(cache);
+  }
+
+  // Keep a partial result usable, but retry after the backoff to fill the id.
+  function markPartial(videoId: string): void {
+    retryAfter.set(videoId, Date.now() + EMPTY_TTL_MS);
+    evictExcess(retryAfter);
   }
 
   function markEmpty(videoId: string): void {
@@ -90,7 +95,8 @@ export function createChannelCache(): ChannelCache {
       return meta;
     },
     request(videoId) {
-      if (cache.has(videoId) || isBackedOff(videoId)) return null;
+      const cached = cache.get(videoId);
+      if (cached?.id || isBackedOff(videoId)) return null;
       const inFlight = pending.get(videoId);
       if (inFlight) return inFlight;
       // Cards the user already scrolled past would otherwise pile up as queued
@@ -101,8 +107,13 @@ export function createChannelCache(): ChannelCache {
         startOrQueue(() => {
           resolveVideoChannel(videoId)
             .then((meta) => {
-              if (meta.id || meta.handle || meta.name) store(videoId, meta);
-              else markEmpty(videoId);
+              if (meta.id || meta.handle || meta.name) {
+                retryAfter.delete(videoId);
+                store(videoId, meta);
+                if (!meta.id) markPartial(videoId);
+              } else {
+                markEmpty(videoId);
+              }
             })
             .catch(() => {
               markEmpty(videoId);

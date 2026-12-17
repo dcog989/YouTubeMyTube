@@ -228,6 +228,8 @@ export async function resolveVideoChannel(
       handle: resolved.handle || meta.handle,
     };
   } catch {
+    // Keep the oEmbed identity so handle and name rules still work; the
+    // channel cache retries partial results to fill the missing id.
     return meta;
   }
 }
@@ -255,8 +257,8 @@ export async function resolveChannel(
   }
 
   const meta = channelMetaFromHtml(await response.text());
-  if (!meta.name && !meta.id && !meta.handle) {
-    // A 200 without any channel metadata is a consent/bot page or a layout
+  if (!meta.id && !meta.handle) {
+    // A 200 without a channel id or handle is a consent/bot page or a layout
     // change, not a missing channel; callers must retry later.
     throw new Error('Channel lookup returned no metadata');
   }
@@ -297,7 +299,7 @@ async function resolveLegacyChannel(
     throw new Error(`Channel lookup failed with status ${response.status}`);
   }
   const meta = channelMetaFromHtml(await response.text());
-  if (!meta.name && !meta.id && !meta.handle) {
+  if (!meta.id && !meta.handle) {
     throw new Error('Channel lookup returned no metadata');
   }
   return meta;

@@ -201,6 +201,30 @@ describe('createChannelCache', () => {
     expect(withCachedChannel(cache, existing)).toBe(existing);
   });
 
+  it('keeps a partial result usable but retries it for the missing id', async () => {
+    vi.useFakeTimers();
+    try {
+      resolveVideoChannel.mockResolvedValueOnce({ id: '', name: 'A', handle: 'a' });
+      const cache = createChannelCache();
+      await cache.request('video0');
+
+      expect(cache.get('video0')).toEqual({ id: '', name: 'A', handle: 'a' });
+      expect(cache.request('video0')).toBeNull();
+      expect(cache.retryDelay('video0')).toBeGreaterThan(0);
+
+      vi.advanceTimersByTime(60_000);
+      resolveVideoChannel.mockResolvedValueOnce({ id: 'UCa', name: 'A', handle: 'a' });
+      const retry = cache.request('video0');
+      expect(resolveVideoChannel).toHaveBeenCalledTimes(2);
+      await retry;
+
+      expect(cache.get('video0')).toEqual({ id: 'UCa', name: 'A', handle: 'a' });
+      expect(cache.request('video0')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('backs off a failed lookup and frees its slot', async () => {
     const resolvers = new Map<
       string,
