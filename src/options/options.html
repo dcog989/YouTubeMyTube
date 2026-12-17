@@ -259,12 +259,15 @@
             </div>
           </fieldset>
           <fieldset class="fieldset fieldset-scroll">
-            <legend class="row-title" data-i18n="channelFiltersLabel">Fuzzy filter channels</legend>
+            <legend class="row-title" id="channel-filters-title" data-i18n="channelFiltersLabel">
+              Fuzzy filter channels
+            </legend>
             <p class="help" data-i18n="channelFiltersHelp">
               Keywords or /regex/flags, one per line. Matched against channel names and handles.
             </p>
             <textarea
               id="input-channelFilters"
+              aria-labelledby="channel-filters-title"
               spellcheck="false"
               placeholder="Example Channel&#10;/\bdrama\b/i"
               data-i18n-attr="placeholder:channelFiltersPlaceholder"
@@ -312,12 +315,15 @@
             </div>
           </fieldset>
           <fieldset class="fieldset fieldset-scroll">
-            <legend class="row-title" data-i18n="titleFiltersLabel">Fuzzy filter videos</legend>
+            <legend class="row-title" id="title-filters-title" data-i18n="titleFiltersLabel">
+              Fuzzy filter videos
+            </legend>
             <p class="help" data-i18n="titleFiltersHelp">
               Keywords or /regex/flags, one per line. Matched against card titles.
             </p>
             <textarea
               id="input-titleFilters"
+              aria-labelledby="title-filters-title"
               spellcheck="false"
               placeholder="clickbait&#10;/\bspoilers?\b/i"
               data-i18n-attr="placeholder:titleFiltersPlaceholder"
@@ -328,13 +334,16 @@
 
         <section class="panel" id="panel-comments">
           <fieldset class="fieldset">
-            <legend class="row-title" data-i18n="commentFiltersLabel">Fuzzy filter comments</legend>
+            <legend class="row-title" id="comment-filters-title" data-i18n="commentFiltersLabel">
+              Fuzzy filter comments
+            </legend>
             <p class="help" data-i18n="commentFiltersHelp">
               Keywords or /regex/flags, one per line. Matched against comment authors and text.
             </p>
             <textarea
               id="input-commentFilters"
               class="textarea-fit"
+              aria-labelledby="comment-filters-title"
               spellcheck="false"
               placeholder="spammer&#10;/free\s+crypto/i"
               data-i18n-attr="placeholder:commentFiltersPlaceholder"
@@ -369,7 +378,7 @@
           <fieldset class="fieldset">
             <legend class="row-title" id="test-text-title" data-i18n="textLabel">Text</legend>
             <div class="test-row">
-              <select id="test-type" class="select">
+              <select id="test-type" class="select" aria-labelledby="test-text-title">
                 <option value="title" data-i18n="testTypeTitle">Video title</option>
                 <option value="channelName" data-i18n="testTypeChannelName">Channel name</option>
                 <option value="handle" data-i18n="testTypeHandle">Channel handle</option>

@@ -70,7 +70,7 @@ export async function restoreBackup(): Promise<void> {
   }
   // readBackup already normalized the snapshot; it restores as a draft so the
   // user can inspect it before saving.
-  if (isDirty() && !(await confirmAction(t('confirmImport')))) return;
+  if (isDirty() && !(await confirmAction(t('restoreBackupTooltip')))) return;
   setDraft(backup.state);
   notify();
   setDirty(true);
