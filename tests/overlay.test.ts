@@ -1,7 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { blockSurface, decidePage, type PageFacts } from '../src/content/evaluate';
+import {
+  blockSurface,
+  decidePage,
+  hasRequiredIdentity,
+  needsIdentity,
+  type PageFacts,
+} from '../src/content/evaluate';
 import { defaultAreas } from '../src/shared/defaults';
+import type { CompiledRules } from '../src/shared/types';
 
 describe('blockSurface', () => {
   it('blanks the player on every video page, whatever the reason', () => {
@@ -148,6 +155,60 @@ describe('decidePage', () => {
 
   it('clears an allowed page without resetting the identity', () => {
     expect(decidePage(facts())).toEqual({ action: 'clear', resetIdentity: false });
+  });
+});
+
+describe('page identity requirements', () => {
+  function rules(overrides: Partial<CompiledRules> = {}): CompiledRules {
+    return {
+      videoIds: new Set(),
+      channelIds: new Set(),
+      handles: new Set(),
+      channelNames: new Set(),
+      weakChannelNames: new Set(),
+      titleFilters: [],
+      channelFilters: [],
+      commentFilters: [],
+      ...overrides,
+    };
+  }
+
+  it('requires the field each rule reads instead of any identity', () => {
+    const channelId = rules({ channelIds: new Set(['UCuAXFkgsw1L7xaCfnd5JJOw']) });
+    expect(needsIdentity(channelId)).toBe(true);
+    expect(hasRequiredIdentity({ title: 'A video' }, channelId)).toBe(false);
+    expect(hasRequiredIdentity({ channelId: 'UCuAXFkgsw1L7xaCfnd5JJOw' }, channelId)).toBe(true);
+
+    const title = rules({ titleFilters: ['spoiler'] });
+    expect(hasRequiredIdentity({ channelId: 'UCuAXFkgsw1L7xaCfnd5JJOw' }, title)).toBe(false);
+    expect(hasRequiredIdentity({ title: 'Spoiler ending' }, title)).toBe(true);
+
+    const channelFilter = rules({ channelFilters: ['news'] });
+    expect(hasRequiredIdentity({ channelName: 'News' }, channelFilter)).toBe(true);
+    expect(hasRequiredIdentity({ handle: 'news' }, channelFilter)).toBe(true);
+    expect(hasRequiredIdentity({ title: 'News' }, channelFilter)).toBe(false);
+  });
+
+  it('accepts a strong id without a display name unless a weak name rule exists', () => {
+    const strong = rules({
+      channelIds: new Set(['UCuAXFkgsw1L7xaCfnd5JJOw']),
+      channelNames: new Set(['blocked channel']),
+    });
+    expect(hasRequiredIdentity({ channelId: 'UCuAXFkgsw1L7xaCfnd5JJOw' }, strong)).toBe(true);
+    expect(hasRequiredIdentity({ channelName: 'Blocked channel' }, strong)).toBe(false);
+
+    const weak = rules({
+      channelIds: strong.channelIds,
+      channelNames: strong.channelNames,
+      weakChannelNames: new Set(['blocked channel']),
+    });
+    expect(hasRequiredIdentity({ channelId: 'UCuAXFkgsw1L7xaCfnd5JJOw' }, weak)).toBe(false);
+  });
+
+  it('does not wait for identity when only video ids or comment filters block', () => {
+    expect(needsIdentity(rules({ videoIds: new Set(['abcdefghijk']) }))).toBe(false);
+    expect(needsIdentity(rules({ commentFilters: ['spam'] }))).toBe(false);
+    expect(needsIdentity(rules())).toBe(false);
   });
 });
 
