@@ -190,6 +190,14 @@ function mergeChannelEntry(stored: ChannelEntry, meta: ChannelEntry): void {
   else if (meta.lookupFailed) stored.lookupFailed = true;
 }
 
+// Conflict rows keep their existing identity and only fill missing metadata.
+function fillMissingChannelMeta(entry: ChannelEntry, meta: ChannelLookup): void {
+  if (meta.id && !entry.id) entry.id = meta.id.trim();
+  if (meta.name && !entry.name) entry.name = meta.name.trim();
+  if (meta.handle && !entry.handle) entry.handle = normalizeHandle(meta.handle);
+  if (entry.id && entry.name) delete entry.lookupFailed;
+}
+
 // Batch add with the same merge rules as `addChannel`, but indexed so importing
 // or normalizing thousands of rows stays linear instead of scanning per row.
 export function mergeChannelEntries(
@@ -229,6 +237,23 @@ export function mergeChannelEntries(
     const oldKeys = channelKeys(stored);
     mergeChannelEntry(stored, meta);
     unindexChannel(index, stored, oldKeys);
+
+    // A merge can give `stored` an id or handle that another row already owns
+    // (one row matched by id, another by handle). Fold them into the owner so
+    // the batch merge matches `addChannel`'s conflict rule.
+    const keys = channelKeys(stored);
+    const duplicate =
+      (keys.id ? index.byId.get(keys.id) : undefined) ??
+      (keys.handle ? index.byHandle.get(keys.handle) : undefined);
+    if (duplicate && duplicate !== stored) {
+      const storedIndex = channels.indexOf(stored);
+      if (storedIndex !== -1) channels.splice(storedIndex, 1);
+      const duplicateKeys = channelKeys(duplicate);
+      unindexChannel(index, duplicate, duplicateKeys);
+      fillMissingChannelMeta(duplicate, meta);
+      indexChannel(index, duplicate);
+      continue;
+    }
     indexChannel(index, stored);
   }
 
@@ -254,13 +279,12 @@ export function applyResolvedMeta(
     if (meta.id) stored.id = meta.id.trim();
     if (meta.name && !stored.name) stored.name = meta.name.trim();
     if (meta.handle) stored.handle = normalizeHandle(meta.handle);
+    if (stored.id && stored.name) delete stored.lookupFailed;
     return 'merged';
   }
   const index = rules.channels.indexOf(stored);
   if (index !== -1) rules.channels.splice(index, 1);
-  if (meta.id && !conflict.id) conflict.id = meta.id.trim();
-  if (meta.name && !conflict.name) conflict.name = meta.name.trim();
-  if (meta.handle && !conflict.handle) conflict.handle = normalizeHandle(meta.handle);
+  fillMissingChannelMeta(conflict, meta);
   return 'conflict';
 }
 

@@ -157,6 +157,13 @@ describe('add / remove', () => {
     expect(rules.channels).toEqual([{ id: 'UC1', name: 'Rick Astley', handle: 'rickastley' }]);
   });
 
+  it('clears lookupFailed when a failed entry becomes complete', () => {
+    const rules = defaultRules();
+    rules.channels = [{ id: '', name: '', handle: 'foo', lookupFailed: true }];
+    expect(addChannel(rules, { id: 'UC1', name: 'Music', handle: 'foo' })).toBe(true);
+    expect(rules.channels).toEqual([{ id: 'UC1', name: 'Music', handle: 'foo' }]);
+  });
+
   it('does not rewrite an already-resolved duplicate', () => {
     const rules = defaultRules();
     expect(addChannel(rules, { id: 'UC1', name: 'Rick', handle: '' })).toBe(true);
@@ -246,6 +253,27 @@ describe('applyResolvedMeta', () => {
     ).toBe('merged');
     expect(stored.handle).toBe('somehandle');
   });
+
+  it('clears lookupFailed when a merge completes the entry', () => {
+    const rules = defaultRules();
+    const stored = { id: '', name: '', handle: 'foo', lookupFailed: true };
+    rules.channels = [stored];
+    expect(applyResolvedMeta(rules, stored, { id: 'UC1', name: 'Music', handle: 'foo' })).toBe(
+      'merged',
+    );
+    expect(stored).toEqual({ id: 'UC1', name: 'Music', handle: 'foo' });
+  });
+
+  it('clears lookupFailed on the surviving conflict row', () => {
+    const rules = defaultRules();
+    const stored = { id: '', name: '', handle: 'old' };
+    const conflict = { id: 'UC1', name: '', handle: 'new', lookupFailed: true };
+    rules.channels = [stored, conflict];
+    expect(applyResolvedMeta(rules, stored, { id: 'UC1', name: 'Music', handle: 'new' })).toBe(
+      'conflict',
+    );
+    expect(rules.channels).toEqual([{ id: 'UC1', name: 'Music', handle: 'new' }]);
+  });
 });
 
 describe('mergeChannelEntries', () => {
@@ -269,6 +297,16 @@ describe('mergeChannelEntries', () => {
     ]);
     expect(merged.added).toBe(1);
     expect(merged.channels).toEqual([{ id: 'UC1', name: 'Music', handle: 'music' }]);
+  });
+
+  it('folds rows that collide on a merged id or handle', () => {
+    const merged = mergeChannelEntries([
+      { id: 'UC1', name: '', handle: 'old' },
+      { id: '', name: '', handle: 'new' },
+      { id: 'UC1', name: 'Music', handle: 'new' },
+    ]);
+    expect(merged.added).toBe(2);
+    expect(merged.channels).toEqual([{ id: 'UC1', name: 'Music', handle: 'new' }]);
   });
 });
 
