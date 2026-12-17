@@ -154,6 +154,9 @@ describe('service worker', () => {
     });
 
     expect(mock.stateWrites).toEqual([['backup'], ['state']]);
+    expect(mock.set).toHaveBeenNthCalledWith(1, {
+      backup: { state: stateWith([VIDEO_A]), savedAt: expect.any(Number) },
+    });
     expect(saved).toMatchObject({ rules: { videos: [{ id: VIDEO_A }, { id: VIDEO_B }] } });
     expect(JSON.stringify(mock.dynamicRules)).toContain(VIDEO_B);
   });

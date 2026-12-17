@@ -79,7 +79,9 @@ async function handleMutation(mutation: unknown): Promise<BlockerState | null> {
   try {
     return await queueWrite(async () => {
       const current = await currentState();
-      const next = applyMutation(current, mutation);
+      // applyMutation mutates in place; keep `current` as the pre-write state
+      // for the backup snapshot.
+      const next = applyMutation(structuredClone(current), mutation);
       if (!next) return null;
       const normalized = normalizeState(next);
       // Keep the last state that still had rules so an accidental or buggy
