@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createBlankCover, VIDEO_BLANK_CLASS } from '../src/content/blank-cover';
 import { createChannelOverlay } from '../src/content/channel-overlay';
 import { buildActions } from '../src/content/overlay-actions';
+import { OPEN_OPTIONS_REQUEST } from '../src/shared/constants';
 import { defaultState } from '../src/shared/defaults';
 import type { Reason } from '../src/shared/reason';
 
@@ -398,6 +399,23 @@ describe('channel overlay', () => {
 });
 
 describe('overlay actions', () => {
+  it('asks the worker to open settings from a filter block', async () => {
+    const { sendMessage } = setupDom();
+    sendMessage.mockResolvedValue(undefined);
+    const feedback = { clear: vi.fn(), apply: vi.fn() };
+    const actions = buildActions(
+      { kind: 'title', value: 'x', filter: '/x/i' },
+      feedback,
+    ) as unknown as FakeElement;
+    const settings = byClass(actions, 'ytb-block-settings');
+    expect(settings).toBeDefined();
+
+    settings?.dispatchClick();
+    await flush();
+
+    expect(sendMessage).toHaveBeenCalledWith({ type: OPEN_OPTIONS_REQUEST });
+  });
+
   it('applies the saved state only after a successful unblock', async () => {
     const { sendMessage } = setupDom();
     const feedback = { clear: vi.fn(), apply: vi.fn() };

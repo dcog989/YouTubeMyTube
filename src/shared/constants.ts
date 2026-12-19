@@ -27,3 +27,4 @@ export const MAX_DNR_RULES = 5000;
 
 export const CONTEXT_REQUEST = 'ytb:context';
 export const MUTATE_REQUEST = 'ytb:mutate';
+export const OPEN_OPTIONS_REQUEST = 'ytb:open-options';

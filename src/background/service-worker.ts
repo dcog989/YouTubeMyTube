@@ -5,7 +5,7 @@ import {
   shouldSnapshot,
   writeBackup,
 } from '../shared/backup';
-import { MUTATE_REQUEST } from '../shared/constants';
+import { MUTATE_REQUEST, OPEN_OPTIONS_REQUEST } from '../shared/constants';
 import { defaultState } from '../shared/defaults';
 import { applyDnrRules, buildDnrRules, ruleContentKey, sameRules } from '../shared/dnr';
 import { applyMutation, isMutation } from '../shared/mutations';
@@ -115,6 +115,10 @@ onRuntimeMessage((message, sender, sendResponse) => {
       sendResponse(state),
     );
     return true;
+  }
+  if (type === OPEN_OPTIONS_REQUEST) {
+    openOptionsPage();
+    return;
   }
 });
 

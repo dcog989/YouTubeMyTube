@@ -3,7 +3,7 @@ import { t } from '../shared/i18n';
 import { entityUrlForReason } from '../shared/navigation';
 import type { Reason } from '../shared/reason';
 import { unblockReason } from '../shared/rules-service';
-import { getRuntimeUrl, openOptionsPage } from '../shared/runtime';
+import { getRuntimeUrl, requestOpenOptionsPage } from '../shared/runtime';
 import type { BlockerState } from '../shared/types';
 import { h } from '../shared/ui';
 import { ruleRefForReason } from '../shared/unblock';
@@ -71,7 +71,7 @@ export function buildActions(reason: Reason, feedback: Feedback): HTMLElement {
       className: 'ytb-block-btn ytb-block-settings',
       text: t('popupSettings'),
     });
-    settings.addEventListener('click', openOptionsPage);
+    settings.addEventListener('click', requestOpenOptionsPage);
     actions.append(h('p', { className: 'ytb-block-hint', text: t('filterBlockedHint') }), settings);
   }
 

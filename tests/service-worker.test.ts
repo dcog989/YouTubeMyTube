@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { MUTATE_REQUEST } from '../src/shared/constants';
+import { MUTATE_REQUEST, OPEN_OPTIONS_REQUEST } from '../src/shared/constants';
 import { defaultState } from '../src/shared/defaults';
 import type { BlockerState } from '../src/shared/types';
 
@@ -28,6 +28,7 @@ interface MockBrowser {
   installedListeners: InstalledListener[];
   set: ReturnType<typeof vi.fn>;
   updateDynamicRules: ReturnType<typeof vi.fn>;
+  openOptionsPage: ReturnType<typeof vi.fn>;
 }
 
 function installBrowser(options: {
@@ -67,6 +68,7 @@ function installBrowser(options: {
     },
   );
 
+  const openOptionsPage = vi.fn();
   vi.stubGlobal('browser', {
     storage: { local: { get, set } },
     declarativeNetRequest: { getDynamicRules, updateDynamicRules },
@@ -76,7 +78,7 @@ function installBrowser(options: {
       onInstalled: {
         addListener: (listener: InstalledListener) => installedListeners.push(listener),
       },
-      openOptionsPage: vi.fn(),
+      openOptionsPage,
     },
   });
 
@@ -88,6 +90,7 @@ function installBrowser(options: {
     installedListeners,
     set,
     updateDynamicRules,
+    openOptionsPage,
   };
 }
 
@@ -220,6 +223,19 @@ describe('service worker', () => {
     expect(respond).not.toHaveBeenCalled();
     expect(mock.set).not.toHaveBeenCalled();
     expect(JSON.stringify(mock.dynamicRules)).not.toContain(VIDEO_B);
+  });
+
+  it('opens the options page when an extension page asks', async () => {
+    const mock = installBrowser({ state: stateWith([VIDEO_A]) });
+
+    await startWorker();
+    await waitFor(() => expect(mock.updateDynamicRules).toHaveBeenCalled());
+    const listener = mock.listeners[0];
+    if (!listener) throw new Error('worker did not register a message listener');
+
+    listener({ type: OPEN_OPTIONS_REQUEST }, { id: 'test-extension' }, vi.fn());
+
+    expect(mock.openOptionsPage).toHaveBeenCalledTimes(1);
   });
 
   it('does not seed defaults on update', async () => {

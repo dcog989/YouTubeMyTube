@@ -1,4 +1,4 @@
-import { MUTATE_REQUEST } from './constants';
+import { MUTATE_REQUEST, OPEN_OPTIONS_REQUEST } from './constants';
 import type { Mutation } from './mutations';
 import type { BlockerState } from './types';
 
@@ -8,6 +8,12 @@ export function getRuntimeUrl(path: string): string {
 
 export function openOptionsPage(): void {
   void browser.runtime.openOptionsPage();
+}
+
+// Content scripts do not expose runtime.openOptionsPage, so route the request
+// through the service worker.
+export function requestOpenOptionsPage(): void {
+  void browser.runtime.sendMessage({ type: OPEN_OPTIONS_REQUEST }).catch(() => undefined);
 }
 
 // Routes a mutation to the service worker, the single writer of stored state.
