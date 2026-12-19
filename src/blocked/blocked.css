@@ -1,28 +1,3 @@
-:root {
-  /* Follow the OS until the stored theme is applied, so there is no flash. */
-  color-scheme: light dark;
-  --bg: light-dark(#f4f5f7, #16181d);
-  --text: light-dark(#1a1a1f, #eceef2);
-  --muted: light-dark(#575b66, #d0d3d9);
-  --border: light-dark(#e0e2e7, #333844);
-  --accent: #d10028;
-  --accent-text: light-dark(#b70024, #ff7b8a);
-  --accent-hover: light-dark(#b80024, #e6002b);
-  --panel: light-dark(#ffffff, #1f2229);
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-}
-
-* {
-  box-sizing: border-box;
-}
-
 html {
   height: 100%;
   margin: 0;
@@ -35,7 +10,7 @@ body {
   place-items: center;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font);
 }
 
 .blocked {
@@ -67,42 +42,4 @@ h1 {
   justify-content: center;
   flex-wrap: wrap;
   margin-top: 20px;
-}
-
-.btn {
-  --btn-hover-border: var(--accent-text);
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border);
-  background: var(--panel);
-  color: var(--text);
-  border-radius: 8px;
-  padding: 9px 16px;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-/* The `hidden` attribute loses to `display` in the .btn rule above. */
-.btn[hidden] {
-  display: none;
-}
-
-/* Variants override the hover border, never the base rule. */
-.btn:hover:not(:disabled) {
-  border-color: var(--btn-hover-border);
-}
-
-.btn-primary {
-  --btn-hover-border: var(--accent-hover);
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
 }

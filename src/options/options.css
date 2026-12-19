@@ -1,38 +1,10 @@
 :root {
-  --radius: 10px;
-  --radius-sm: 6px;
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-
-  /* Follow the OS until the stored theme is applied, so there is no flash. */
-  color-scheme: light dark;
-  --bg: light-dark(#f4f5f7, #16181d);
-  --panel: light-dark(#ffffff, #1f2229);
-  --panel-alt: light-dark(#f0f1f4, #262a32);
-  --text: light-dark(#1a1a1f, #eceef2);
-  --muted: light-dark(#575b66, #d0d3d9);
-  --border: light-dark(#e0e2e7, #333844);
-  --accent: #d10028;
-  --accent-text: light-dark(#b70024, #ff7b8a);
-  --accent-hover: light-dark(#b80024, #e6002b);
   --danger: light-dark(#a92117, #ff6b6b);
   --ok-bg: light-dark(#e7f6ec, #14301f);
   --ok-text: light-dark(#136941, #8de4b0);
   --bad-bg: light-dark(#fdecea, #3a1a18);
   --bad-text: light-dark(#a52016, #ff7b72);
   --input-bg: light-dark(#ffffff, #171a20);
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-}
-
-* {
-  box-sizing: border-box;
 }
 
 html,
@@ -153,7 +125,7 @@ body {
 
 .nav-item.is-active {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .sidebar-footer {
@@ -213,10 +185,6 @@ body {
   font-size: 13px;
 }
 
-.notice[hidden] {
-  display: none;
-}
-
 .onboarding {
   display: flex;
   align-items: center;
@@ -227,10 +195,6 @@ body {
   border: 1px solid var(--accent);
   border-radius: var(--radius);
   background: var(--panel);
-}
-
-.onboarding[hidden] {
-  display: none;
 }
 
 .onboarding-heading {
@@ -262,8 +226,6 @@ h2 {
 
 .panel-sub,
 .row-sub {
-  color: var(--muted);
-  font-size: 13px;
   margin: 2px 0 0;
 }
 
@@ -280,24 +242,11 @@ h2 {
 }
 
 .row {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
   padding: 10px 0;
 }
 
 .card > .row + .row {
   border-top: 1px solid var(--border);
-}
-
-.row-between {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.row-title {
-  font-weight: 600;
 }
 
 .input,
@@ -322,44 +271,6 @@ textarea:focus {
 
 .select {
   width: auto;
-}
-
-.btn {
-  --btn-hover-border: var(--accent-text);
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border);
-  background: var(--panel-alt);
-  color: var(--text);
-  border-radius: var(--radius-sm);
-  padding: 8px 14px;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-/* Variants override the hover border, never the base rule. */
-.btn:hover:not(:disabled) {
-  border-color: var(--btn-hover-border);
-}
-
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.btn-primary {
-  --btn-hover-border: var(--accent-hover);
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
 }
 
 @keyframes save-attention {
@@ -424,61 +335,12 @@ textarea:focus {
 
 .theme-btn.is-active {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .theme-btn svg {
   width: 16px;
   height: 16px;
-}
-
-.switch {
-  position: relative;
-  display: inline-block;
-  width: 44px;
-  height: 24px;
-  flex: 0 0 auto;
-}
-
-.switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.slider {
-  position: absolute;
-  inset: 0;
-  background: var(--panel-alt);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  transition: 0.2s;
-}
-
-.slider::before {
-  content: "";
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  left: 2px;
-  top: 2px;
-  background: #fff;
-  border-radius: 50%;
-  transition: 0.2s;
-}
-
-.switch input:checked + .slider {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.switch input:checked + .slider::before {
-  transform: translateX(20px);
-}
-
-.switch input:focus-visible + .slider {
-  outline: 2px solid var(--accent-text);
-  outline-offset: 2px;
 }
 
 .count {
@@ -684,7 +546,7 @@ th.is-sorted {
 }
 
 .confirm-dialog::backdrop {
-  background: rgb(0 0 0 / 45%);
+  background: var(--backdrop);
 }
 
 .confirm-message {
