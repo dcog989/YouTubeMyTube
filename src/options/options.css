@@ -647,6 +647,8 @@ th.is-sorted {
   padding: 12px 14px;
   border-radius: var(--radius);
   font-weight: 600;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .test-result.is-blocked {

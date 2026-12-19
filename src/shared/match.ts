@@ -12,16 +12,27 @@ import { normalizeChannelName, normalizeHandle } from './url';
 
 const MAX_MATCH_LENGTH = 4096;
 
-function matchesAny(patterns: CompiledPattern[], value: string): boolean {
+function matchingPattern(patterns: CompiledPattern[], value: string): string | null {
   const bounded = value.slice(0, MAX_MATCH_LENGTH);
   let lower: string | null = null;
-  return patterns.some((pattern) => {
-    if (typeof pattern === 'string') {
+  for (const pattern of patterns) {
+    if (typeof pattern.matcher === 'string') {
       lower ??= value.toLowerCase();
-      return lower.includes(pattern);
+      if (lower.includes(pattern.matcher)) return pattern.raw;
+    } else if (pattern.matcher.test(bounded)) {
+      return pattern.raw;
     }
-    return pattern.test(bounded);
-  });
+  }
+  return null;
+}
+
+function filteredBlock(
+  kind: 'title' | 'channelName' | 'comment',
+  value: string,
+  filters: CompiledPattern[],
+): MatchResult | null {
+  const filter = matchingPattern(filters, value);
+  return filter === null ? null : { blocked: true, reason: { kind, value, filter } };
 }
 
 export function matchEntity(entity: Entity, rules: CompiledRules): MatchResult {
@@ -60,23 +71,27 @@ export function matchEntity(entity: Entity, rules: CompiledRules): MatchResult {
       return { blocked: true, reason: { kind: 'channelNameRule', value: entity.commentAuthor } };
     }
   }
-  if (entity.title && matchesAny(rules.titleFilters, entity.title)) {
-    return { blocked: true, reason: { kind: 'title', value: entity.title } };
+  if (entity.title) {
+    const blocked = filteredBlock('title', entity.title, rules.titleFilters);
+    if (blocked) return blocked;
   }
-  if (entity.channelName && matchesAny(rules.channelFilters, entity.channelName)) {
-    return { blocked: true, reason: { kind: 'channelName', value: entity.channelName } };
+  if (entity.channelName) {
+    const blocked = filteredBlock('channelName', entity.channelName, rules.channelFilters);
+    if (blocked) return blocked;
   }
-  if (entity.handle && matchesAny(rules.channelFilters, entity.handle)) {
-    return { blocked: true, reason: { kind: 'channelName', value: entity.handle } };
+  if (entity.handle) {
+    const blocked = filteredBlock('channelName', entity.handle, rules.channelFilters);
+    if (blocked) return blocked;
   }
-  if (entity.commentAuthor && matchesAny(rules.channelFilters, entity.commentAuthor)) {
-    return { blocked: true, reason: { kind: 'channelName', value: entity.commentAuthor } };
+  if (entity.commentAuthor) {
+    const byChannel = filteredBlock('channelName', entity.commentAuthor, rules.channelFilters);
+    if (byChannel) return byChannel;
+    const byComment = filteredBlock('comment', entity.commentAuthor, rules.commentFilters);
+    if (byComment) return byComment;
   }
-  if (entity.commentAuthor && matchesAny(rules.commentFilters, entity.commentAuthor)) {
-    return { blocked: true, reason: { kind: 'comment', value: entity.commentAuthor } };
-  }
-  if (entity.commentContent && matchesAny(rules.commentFilters, entity.commentContent)) {
-    return { blocked: true, reason: { kind: 'comment', value: entity.commentContent } };
+  if (entity.commentContent) {
+    const blocked = filteredBlock('comment', entity.commentContent, rules.commentFilters);
+    if (blocked) return blocked;
   }
   return { blocked: false };
 }

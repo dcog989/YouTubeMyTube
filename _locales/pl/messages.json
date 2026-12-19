@@ -157,13 +157,14 @@
   "reasonDetailChannelNameEmpty": { "message": "Zablokowano przez filtr kanałów." },
   "reasonDetailComment": { "message": "Zablokowany komentarz: $1" },
   "reasonDetailCommentEmpty": { "message": "Zablokowano przez filtr komentarzy." },
+  "reasonDetailFilter": { "message": "Zablokowano przez filtr: $1" },
   "reasonDetailArea": { "message": "Zablokowana strona: $1" },
   "reasonDetailMix": { "message": "Ten film został otwarty z automatycznie generowanego miksu." },
   "blockedFallback": { "message": "Ta treść jest zablokowana." },
 
   "overlayTitle": { "message": "Zablokowane przez YouTubeMyTube" },
   "filterBlockedHint": {
-    "message": "Zablokowane przez filtr. Edytuj lub usuń filtr w Ustawieniach."
+    "message": "Edytuj lub usuń filtr w Ustawieniach."
   },
   "removeFromBlocklist": { "message": "Usuń z listy blokowanych" },
   "playWithoutMix": { "message": "Odtwórz film bez miksu" },

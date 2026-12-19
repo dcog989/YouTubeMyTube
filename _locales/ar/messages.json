@@ -155,13 +155,14 @@
   "reasonDetailChannelNameEmpty": { "message": "محظور بواسطة فلتر قنوات." },
   "reasonDetailComment": { "message": "التعليق المحظور: $1" },
   "reasonDetailCommentEmpty": { "message": "محظور بواسطة فلتر تعليقات." },
+  "reasonDetailFilter": { "message": "محظور بواسطة الفلتر: $1" },
   "reasonDetailArea": { "message": "الصفحة المحظورة: $1" },
   "reasonDetailMix": { "message": "تم فتح هذا الفيديو من قائمة Mix تم إنشاؤها تلقائيًا." },
   "blockedFallback": { "message": "هذا المحتوى محظور." },
 
   "overlayTitle": { "message": "محظور بواسطة YouTubeMyTube" },
   "filterBlockedHint": {
-    "message": "محظور بواسطة عامل تصفية. عدّل عامل التصفية أو احذفه في الإعدادات."
+    "message": "عدّل عامل التصفية أو احذفه في الإعدادات."
   },
   "removeFromBlocklist": { "message": "إزالة من قائمة الحظر" },
   "playWithoutMix": { "message": "تشغيل الفيديو بدون Mix" },

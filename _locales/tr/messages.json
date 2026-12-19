@@ -155,13 +155,14 @@
   "reasonDetailChannelNameEmpty": { "message": "Bir kanal filtresiyle engellendi." },
   "reasonDetailComment": { "message": "Engellenen yorum: $1" },
   "reasonDetailCommentEmpty": { "message": "Bir yorum filtresiyle engellendi." },
+  "reasonDetailFilter": { "message": "Filtreyle engellendi: $1" },
   "reasonDetailArea": { "message": "Engellenen sayfa: $1" },
   "reasonDetailMix": { "message": "Bu video otomatik oluşturulan bir mixten açıldı." },
   "blockedFallback": { "message": "Bu içerik engellendi." },
 
   "overlayTitle": { "message": "YouTubeMyTube tarafından engellendi" },
   "filterBlockedHint": {
-    "message": "Bir filtre tarafından engellendi. Filtreyi Ayarlar'dan düzenleyin veya kaldırın."
+    "message": "Filtreyi Ayarlar'dan düzenleyin veya kaldırın."
   },
   "removeFromBlocklist": { "message": "Engel listesinden kaldır" },
   "playWithoutMix": { "message": "Videoyu mix olmadan oynat" },

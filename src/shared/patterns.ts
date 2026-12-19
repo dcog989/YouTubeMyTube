@@ -233,11 +233,11 @@ export function compilePatterns(entries: string[]): CompiledPattern[] {
     // Keyword entries are literal substring checks, so they can scan the full
     // text; only user regexes are bounded at match time.
     if (!isRegexEntry(trimmed)) {
-      compiled.push(trimmed.toLowerCase());
+      compiled.push({ raw: trimmed, matcher: trimmed.toLowerCase() });
       continue;
     }
     const regex = parsePattern(trimmed);
-    if (regex) compiled.push(regex);
+    if (regex) compiled.push({ raw: trimmed, matcher: regex });
   }
   return compiled;
 }

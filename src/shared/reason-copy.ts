@@ -62,16 +62,21 @@ export function reasonLabel(reason: Reason | null, fallback: string): string {
 }
 
 export function reasonDetail(reason: Reason): string {
+  let detail: string;
   if (reason.kind === 'area') {
     // `value` is an AreaKey; show its title instead of the raw key.
     const label = Object.hasOwn(AREA_LABEL_KEYS, reason.value)
       ? AREA_LABEL_KEYS[reason.value as AreaKey]
       : undefined;
-    if (label) return t('reasonDetailArea', t(label));
+    detail = label ? t('reasonDetailArea', t(label)) : t('reasonDetailArea', reason.value);
+  } else {
+    const spec = DETAILS[reason.kind];
+    const substituted = spec.substitute(reason.value);
+    const empty = EMPTY_DETAILS[reason.kind];
+    if (substituted) detail = t(spec.key, substituted);
+    else if (empty) detail = t(empty);
+    else detail = t(spec.key);
   }
-  const detail = DETAILS[reason.kind];
-  const substituted = detail.substitute(reason.value);
-  if (substituted) return t(detail.key, substituted);
-  const empty = EMPTY_DETAILS[reason.kind];
-  return empty ? t(empty) : t(detail.key);
+  if (!reason.filter) return detail;
+  return `${detail}\n${t('reasonDetailFilter', reason.filter)}`;
 }

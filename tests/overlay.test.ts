@@ -8,6 +8,7 @@ import {
   type PageFacts,
 } from '../src/content/evaluate';
 import { defaultAreas } from '../src/shared/defaults';
+import { compilePatterns } from '../src/shared/patterns';
 import type { CompiledRules } from '../src/shared/types';
 
 describe('blockSurface', () => {
@@ -201,11 +202,11 @@ describe('page identity requirements', () => {
     expect(hasRequiredIdentity({ channelId: 'UCuAXFkgsw1L7xaCfnd5JJOw' }, eitherForm)).toBe(true);
     expect(hasRequiredIdentity({ title: 'A video' }, eitherForm)).toBe(false);
 
-    const title = rules({ titleFilters: ['spoiler'] });
+    const title = rules({ titleFilters: compilePatterns(['spoiler']) });
     expect(hasRequiredIdentity({ channelId: 'UCuAXFkgsw1L7xaCfnd5JJOw' }, title)).toBe(false);
     expect(hasRequiredIdentity({ title: 'Spoiler ending' }, title)).toBe(true);
 
-    const channelFilter = rules({ channelFilters: ['news'] });
+    const channelFilter = rules({ channelFilters: compilePatterns(['news']) });
     expect(hasRequiredIdentity({ channelName: 'News' }, channelFilter)).toBe(true);
     expect(hasRequiredIdentity({ handle: 'news' }, channelFilter)).toBe(true);
     expect(hasRequiredIdentity({ title: 'News' }, channelFilter)).toBe(false);
@@ -229,7 +230,7 @@ describe('page identity requirements', () => {
 
   it('does not wait for identity when only video ids or comment filters block', () => {
     expect(needsIdentity(rules({ videoIds: new Set(['abcdefghijk']) }))).toBe(false);
-    expect(needsIdentity(rules({ commentFilters: ['spam'] }))).toBe(false);
+    expect(needsIdentity(rules({ commentFilters: compilePatterns(['spam']) }))).toBe(false);
     expect(needsIdentity(rules())).toBe(false);
   });
 });

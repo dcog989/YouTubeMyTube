@@ -90,9 +90,12 @@ describe('parsePattern', () => {
 });
 
 describe('compilePatterns', () => {
-  it('drops malformed patterns and keeps keywords as lowercase literals', () => {
-    expect(compilePatterns(['/[unclosed/', 'ok'])).toEqual(['ok']);
-    expect(compilePatterns(['Drama', '/Spoiler/i', '// note'])).toEqual(['drama', /Spoiler/i]);
+  it('drops malformed patterns and keeps keywords as lowercase matchers', () => {
+    expect(compilePatterns(['/[unclosed/', 'ok'])).toEqual([{ raw: 'ok', matcher: 'ok' }]);
+    expect(compilePatterns(['Drama', '/Spoiler/i', '// note'])).toEqual([
+      { raw: 'Drama', matcher: 'drama' },
+      { raw: '/Spoiler/i', matcher: /Spoiler/i },
+    ]);
   });
 });
 

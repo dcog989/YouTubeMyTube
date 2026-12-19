@@ -145,13 +145,14 @@
   "reasonDetailChannelNameEmpty": { "message": "被频道过滤器屏蔽。" },
   "reasonDetailComment": { "message": "已屏蔽的评论：$1" },
   "reasonDetailCommentEmpty": { "message": "被评论过滤器屏蔽。" },
+  "reasonDetailFilter": { "message": "被过滤器屏蔽：$1" },
   "reasonDetailArea": { "message": "已屏蔽的页面：$1" },
   "reasonDetailMix": { "message": "此视频是从自动生成的 Mix 打开的。" },
   "blockedFallback": { "message": "此内容已被屏蔽。" },
 
   "overlayTitle": { "message": "已被 YouTubeMyTube 屏蔽" },
   "filterBlockedHint": {
-    "message": "已被筛选条件屏蔽。请在设置中编辑或删除该筛选条件。"
+    "message": "请在设置中编辑或删除该筛选条件。"
   },
   "removeFromBlocklist": { "message": "从屏蔽列表中移除" },
   "playWithoutMix": { "message": "在不播放 Mix 的情况下播放视频" },

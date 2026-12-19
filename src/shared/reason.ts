@@ -4,6 +4,8 @@ import { normalizeHandle } from './url';
 export interface Reason {
   kind: ReasonKind;
   value: string;
+  // The filter line that matched a title, channel or comment, when applicable.
+  filter?: string;
 }
 
 export type RuleRefKind = 'video' | 'channel' | 'handle' | 'name';
@@ -16,9 +18,25 @@ export interface RuleRef {
 export interface ReasonSpec {
   // Values may contain newlines (titles, comments), so capture with `[\s\S]`.
   pattern: RegExp;
-  format: (value: string) => string;
+  format: (value: string, filter?: string) => string;
+  parse?: (match: RegExpExecArray) => { value: string; filter?: string } | null;
   ref?: (value: string) => RuleRef | null;
   url?: (value: string) => string;
+}
+
+function formatFiltered(label: string, value: string, filter?: string): string {
+  return filter ? `${label} ${encodeURIComponent(filter)} "${value}"` : `${label} "${value}"`;
+}
+
+function parseFiltered(match: RegExpExecArray): { value: string; filter?: string } | null {
+  const encoded = match[1];
+  const value = match[2] ?? '';
+  if (encoded === undefined) return { value };
+  try {
+    return { value, filter: decodeURIComponent(encoded) };
+  } catch {
+    return null;
+  }
 }
 
 const REASONS = {
@@ -44,12 +62,14 @@ const REASONS = {
     url: (value) => `${YOUTUBE_ORIGIN}/@${encodeURIComponent(normalizeHandle(value))}`,
   },
   title: {
-    pattern: /^title filter "([\s\S]*)"$/,
-    format: (value) => `title filter "${value}"`,
+    pattern: /^title filter (?:([^\s"]+) )?"([\s\S]*)"$/,
+    format: (value, filter) => formatFiltered('title filter', value, filter),
+    parse: parseFiltered,
   },
   channelName: {
-    pattern: /^channel filter "([\s\S]*)"$/,
-    format: (value) => `channel filter "${value}"`,
+    pattern: /^channel filter (?:([^\s"]+) )?"([\s\S]*)"$/,
+    format: (value, filter) => formatFiltered('channel filter', value, filter),
+    parse: parseFiltered,
   },
   channelNameRule: {
     pattern: /^blocked channel name ([\s\S]+)$/,
@@ -57,8 +77,9 @@ const REASONS = {
     ref: (value) => ({ kind: 'name', value }),
   },
   comment: {
-    pattern: /^comment filter "([\s\S]*)"$/,
-    format: (value) => `comment filter "${value}"`,
+    pattern: /^comment filter (?:([^\s"]+) )?"([\s\S]*)"$/,
+    format: (value, filter) => formatFiltered('comment filter', value, filter),
+    parse: parseFiltered,
   },
   area: {
     pattern: /^area ([\s\S]+)$/,
@@ -91,14 +112,20 @@ export function reasonSpec(kind: ReasonKind): ReasonSpec {
 }
 
 export function formatReason(reason: Reason): string {
-  return reasonSpec(reason.kind).format(reason.value);
+  return reasonSpec(reason.kind).format(reason.value, reason.filter);
 }
 
 export function parseReason(raw: string): Reason | null {
   for (const kind of Object.keys(REASONS) as ReasonKind[]) {
-    const value = reasonSpec(kind).pattern.exec(raw)?.[1];
-    if (value === undefined) continue;
-    return { kind, value: kind === 'handle' ? value.replace(/^@/, '') : value };
+    const spec = reasonSpec(kind);
+    const match = spec.pattern.exec(raw);
+    if (!match) continue;
+    const parsed = spec.parse ? spec.parse(match) : { value: match[1] ?? '' };
+    if (!parsed) return null;
+    const value = kind === 'handle' ? parsed.value.replace(/^@/, '') : parsed.value;
+    const reason: Reason = { kind, value };
+    if (parsed.filter !== undefined) reason.filter = parsed.filter;
+    return reason;
   }
   return null;
 }

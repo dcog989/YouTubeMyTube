@@ -155,13 +155,14 @@
   "reasonDetailChannelNameEmpty": { "message": "채널 필터로 차단됨." },
   "reasonDetailComment": { "message": "차단된 댓글: $1" },
   "reasonDetailCommentEmpty": { "message": "댓글 필터로 차단됨." },
+  "reasonDetailFilter": { "message": "필터로 차단됨: $1" },
   "reasonDetailArea": { "message": "차단된 페이지: $1" },
   "reasonDetailMix": { "message": "이 동영상은 자동 생성된 믹스에서 열렸습니다." },
   "blockedFallback": { "message": "이 콘텐츠는 차단되었습니다." },
 
   "overlayTitle": { "message": "YouTubeMyTube에 의해 차단됨" },
   "filterBlockedHint": {
-    "message": "필터에 의해 차단되었습니다. 설정에서 필터를 편집하거나 삭제하세요."
+    "message": "설정에서 필터를 편집하거나 삭제하세요."
   },
   "removeFromBlocklist": { "message": "차단 목록에서 제거" },
   "playWithoutMix": { "message": "믹스 없이 동영상 재생" },

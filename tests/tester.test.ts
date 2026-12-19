@@ -94,7 +94,7 @@ describe('evaluateText', () => {
 
     expect(evaluateText('A clickbait title', 'title', state)).toEqual({
       blocked: true,
-      reason: { kind: 'title', value: 'A clickbait title' },
+      reason: { kind: 'title', value: 'A clickbait title', filter: 'clickbait' },
     });
   });
 

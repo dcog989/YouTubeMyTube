@@ -57,6 +57,8 @@ h1 {
   color: var(--muted);
   font-size: 13px;
   min-height: 18px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .blocked-actions {

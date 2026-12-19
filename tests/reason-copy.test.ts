@@ -34,6 +34,15 @@ describe('reasonDetail', () => {
     expect(reasonDetail({ kind: 'channelName', value: 'x' })).toBe('Blocked channel name: x');
     expect(reasonDetail({ kind: 'channelNameRule', value: 'x' })).toBe('Blocked channel name: x');
     expect(reasonDetail({ kind: 'comment', value: 'x' })).toBe('Blocked comment: x');
+    expect(reasonDetail({ kind: 'title', value: 'x', filter: '/x/i' })).toBe(
+      'Blocked title: x\nBlocked by filter: /x/i',
+    );
+    expect(reasonDetail({ kind: 'channelName', value: 'x', filter: 'drama' })).toBe(
+      'Blocked channel name: x\nBlocked by filter: drama',
+    );
+    expect(reasonDetail({ kind: 'comment', value: 'x', filter: 'spam' })).toBe(
+      'Blocked comment: x\nBlocked by filter: spam',
+    );
     expect(reasonDetail({ kind: 'area', value: 'shortsPage' })).toBe('Blocked page: Shorts pages');
     expect(reasonDetail({ kind: 'area', value: 'mixPlaylists' })).toBe('Blocked page: Mix content');
     expect(reasonDetail({ kind: 'area', value: 'notAnArea' })).toBe('Blocked page: notAnArea');

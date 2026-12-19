@@ -153,13 +153,14 @@
   "reasonDetailChannelNameEmpty": { "message": "Diblokir oleh filter saluran." },
   "reasonDetailComment": { "message": "Komentar yang diblokir: $1" },
   "reasonDetailCommentEmpty": { "message": "Diblokir oleh filter komentar." },
+  "reasonDetailFilter": { "message": "Diblokir oleh filter: $1" },
   "reasonDetailArea": { "message": "Halaman yang diblokir: $1" },
   "reasonDetailMix": { "message": "Video ini dibuka dari mix yang dibuat otomatis." },
   "blockedFallback": { "message": "Konten ini diblokir." },
 
   "overlayTitle": { "message": "Diblokir oleh YouTubeMyTube" },
   "filterBlockedHint": {
-    "message": "Diblokir oleh filter. Edit atau hapus filter di Pengaturan."
+    "message": "Edit atau hapus filter di Pengaturan."
   },
   "removeFromBlocklist": { "message": "Hapus dari daftar blokir" },
   "playWithoutMix": { "message": "Putar video tanpa mix" },

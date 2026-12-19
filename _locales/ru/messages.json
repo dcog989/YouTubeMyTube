@@ -161,13 +161,14 @@
   "reasonDetailChannelNameEmpty": { "message": "Заблокировано фильтром каналов." },
   "reasonDetailComment": { "message": "Заблокированный комментарий: $1" },
   "reasonDetailCommentEmpty": { "message": "Заблокировано фильтром комментариев." },
+  "reasonDetailFilter": { "message": "Заблокировано фильтром: $1" },
   "reasonDetailArea": { "message": "Заблокированная страница: $1" },
   "reasonDetailMix": { "message": "Это видео открыто из автоматически созданного микса." },
   "blockedFallback": { "message": "Этот контент заблокирован." },
 
   "overlayTitle": { "message": "Заблокировано YouTubeMyTube" },
   "filterBlockedHint": {
-    "message": "Заблокировано фильтром. Измените или удалите фильтр в Настройках."
+    "message": "Измените или удалите фильтр в Настройках."
   },
   "removeFromBlocklist": { "message": "Удалить из списка блокировки" },
   "playWithoutMix": { "message": "Воспроизвести видео без микса" },

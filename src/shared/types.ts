@@ -63,8 +63,12 @@ export interface ParsedUrl {
 }
 
 // Keyword filters compile to a lowercase string for a full-text substring
-// check; regex filters keep a bounded RegExp match.
-export type CompiledPattern = string | RegExp;
+// check; regex filters keep a bounded RegExp match. `raw` is the trimmed filter
+// line shown when it blocks content.
+export interface CompiledPattern {
+  raw: string;
+  matcher: string | RegExp;
+}
 
 export interface CompiledRules {
   videoIds: Set<string>;

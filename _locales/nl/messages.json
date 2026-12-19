@@ -163,6 +163,7 @@
   "reasonDetailChannelNameEmpty": { "message": "Geblokkeerd door een kanaalfilter." },
   "reasonDetailComment": { "message": "Geblokkeerde reactie: $1" },
   "reasonDetailCommentEmpty": { "message": "Geblokkeerd door een reactiefilter." },
+  "reasonDetailFilter": { "message": "Geblokkeerd door filter: $1" },
   "reasonDetailArea": { "message": "Geblokkeerde pagina: $1" },
   "reasonDetailMix": {
     "message": "Deze video is geopend vanuit een automatisch gegenereerde mix."
@@ -171,7 +172,7 @@
 
   "overlayTitle": { "message": "Geblokkeerd door YouTubeMyTube" },
   "filterBlockedHint": {
-    "message": "Geblokkeerd door een filter. Bewerk of verwijder het filter in Instellingen."
+    "message": "Bewerk of verwijder het filter in Instellingen."
   },
   "removeFromBlocklist": { "message": "Uit blokkeerlijst verwijderen" },
   "playWithoutMix": { "message": "Video zonder mix afspelen" },

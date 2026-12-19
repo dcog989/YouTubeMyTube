@@ -153,13 +153,14 @@
   "reasonDetailChannelNameEmpty": { "message": "चैनल फ़िल्टर से ब्लॉक।" },
   "reasonDetailComment": { "message": "ब्लॉक की गई टिप्पणी: $1" },
   "reasonDetailCommentEmpty": { "message": "टिप्पणी फ़िल्टर से ब्लॉक।" },
+  "reasonDetailFilter": { "message": "फ़िल्टर से ब्लॉक: $1" },
   "reasonDetailArea": { "message": "ब्लॉक किया गया पेज: $1" },
   "reasonDetailMix": { "message": "यह वीडियो एक स्वचालित रूप से बनाए गए मिक्स से खोला गया था।" },
   "blockedFallback": { "message": "यह सामग्री ब्लॉक है।" },
 
   "overlayTitle": { "message": "YouTubeMyTube द्वारा ब्लॉक" },
   "filterBlockedHint": {
-    "message": "किसी फ़िल्टर ने ब्लॉक किया है। फ़िल्टर को सेटिंग्स में बदलें या हटाएँ।"
+    "message": "फ़िल्टर को सेटिंग्स में बदलें या हटाएँ।"
   },
   "removeFromBlocklist": { "message": "ब्लॉकलिस्ट से हटाएँ" },
   "playWithoutMix": { "message": "मिक्स के बिना वीडियो चलाएँ" },

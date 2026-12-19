@@ -157,13 +157,14 @@
   "reasonDetailChannelNameEmpty": { "message": "Blocked by a channel filter." },
   "reasonDetailComment": { "message": "Blocked comment: $1" },
   "reasonDetailCommentEmpty": { "message": "Blocked by a comment filter." },
+  "reasonDetailFilter": { "message": "Blocked by filter: $1" },
   "reasonDetailArea": { "message": "Blocked page: $1" },
   "reasonDetailMix": { "message": "This video was opened from an auto-generated mix." },
   "blockedFallback": { "message": "This content is blocked." },
 
   "overlayTitle": { "message": "Blocked by YouTubeMyTube" },
   "filterBlockedHint": {
-    "message": "Blocked by a filter. Edit or remove the filter in Settings."
+    "message": "Edit or remove the filter in Settings."
   },
   "removeFromBlocklist": { "message": "Remove from blocklist" },
   "playWithoutMix": { "message": "Play video without mix" },

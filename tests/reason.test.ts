@@ -7,10 +7,10 @@ describe('formatReason / parseReason', () => {
       { kind: 'video', value: 'dQw4w9WgXcQ' },
       { kind: 'channel', value: 'UCabc' },
       { kind: 'handle', value: 'somechannel' },
-      { kind: 'title', value: 'clickbait' },
-      { kind: 'channelName', value: 'Drama Daily' },
+      { kind: 'title', value: 'clickbait', filter: 'clickbait' },
+      { kind: 'channelName', value: 'Drama Daily', filter: '/Drama/' },
       { kind: 'channelNameRule', value: 'Drama Daily' },
-      { kind: 'comment', value: 'free crypto' },
+      { kind: 'comment', value: 'free crypto', filter: '/free crypto/i' },
       { kind: 'area', value: 'shortsPage' },
       { kind: 'mix', value: 'dQw4w9WgXcQ' },
     ];
@@ -36,6 +36,9 @@ describe('formatReason / parseReason', () => {
       'channel handle @somechannel',
     );
     expect(formatReason({ kind: 'title', value: 'x' })).toBe('title filter "x"');
+    expect(formatReason({ kind: 'title', value: 'x', filter: '/example/i' })).toBe(
+      'title filter %2Fexample%2Fi "x"',
+    );
     expect(formatReason({ kind: 'area', value: 'shortsPage' })).toBe('area shortsPage');
     expect(formatReason({ kind: 'mix', value: 'abc' })).toBe('mix video abc');
   });

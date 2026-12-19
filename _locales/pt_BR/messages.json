@@ -165,6 +165,7 @@
   "reasonDetailChannelNameEmpty": { "message": "Bloqueado por um filtro de canal." },
   "reasonDetailComment": { "message": "Comentário bloqueado: $1" },
   "reasonDetailCommentEmpty": { "message": "Bloqueado por um filtro de comentários." },
+  "reasonDetailFilter": { "message": "Bloqueado por filtro: $1" },
   "reasonDetailArea": { "message": "Página bloqueada: $1" },
   "reasonDetailMix": {
     "message": "Este vídeo foi aberto a partir de um mix gerado automaticamente."
@@ -173,7 +174,7 @@
 
   "overlayTitle": { "message": "Bloqueado pelo YouTubeMyTube" },
   "filterBlockedHint": {
-    "message": "Bloqueado por um filtro. Edite ou remova o filtro nas Configurações."
+    "message": "Edite ou remova o filtro nas Configurações."
   },
   "removeFromBlocklist": { "message": "Remover da lista de bloqueio" },
   "playWithoutMix": { "message": "Reproduzir o vídeo sem o mix" },

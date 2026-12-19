@@ -22,7 +22,7 @@ export interface Feedback {
 }
 
 export function reasonKey(reason: Reason): string {
-  return `${reason.kind}\u0000${reason.value}`;
+  return `${reason.kind}\u0000${reason.value}\u0000${reason.filter ?? ''}`;
 }
 
 export function buildLogo(className: string): HTMLImageElement {

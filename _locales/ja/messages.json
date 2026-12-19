@@ -161,13 +161,14 @@
   "reasonDetailChannelNameEmpty": { "message": "チャンネルフィルターによりブロック。" },
   "reasonDetailComment": { "message": "ブロックされたコメント: $1" },
   "reasonDetailCommentEmpty": { "message": "コメントフィルターによりブロック。" },
+  "reasonDetailFilter": { "message": "フィルターによりブロック: $1" },
   "reasonDetailArea": { "message": "ブロックされたページ: $1" },
   "reasonDetailMix": { "message": "この動画は自動生成されたミックスから開かれました。" },
   "blockedFallback": { "message": "このコンテンツはブロックされています。" },
 
   "overlayTitle": { "message": "YouTubeMyTube によりブロック" },
   "filterBlockedHint": {
-    "message": "フィルターによってブロックされています。設定でフィルターを編集または削除してください。"
+    "message": "設定でフィルターを編集または削除してください。"
   },
   "removeFromBlocklist": { "message": "ブロックリストから削除" },
   "playWithoutMix": { "message": "ミックスなしで動画を再生" },

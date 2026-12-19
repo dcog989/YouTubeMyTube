@@ -106,6 +106,30 @@ describe('matchEntity', () => {
     expect(matchEntity({ commentAuthor: 'Comedy Central' }, rules).blocked).toBe(false);
   });
 
+  it('reports the filter line that matched', () => {
+    const rules = rulesWith({
+      titleFilters: ['spoiler', '/\\bclickbait\\b/i'],
+      channelFilters: ['Drama'],
+      commentFilters: ['/free crypto/i'],
+    });
+    expect(matchEntity({ title: 'A spoiler' }, rules)).toEqual({
+      blocked: true,
+      reason: { kind: 'title', value: 'A spoiler', filter: 'spoiler' },
+    });
+    expect(matchEntity({ title: 'Total CLICKBAIT' }, rules)).toEqual({
+      blocked: true,
+      reason: { kind: 'title', value: 'Total CLICKBAIT', filter: '/\\bclickbait\\b/i' },
+    });
+    expect(matchEntity({ channelName: 'Daily DRAMA Recap' }, rules)).toEqual({
+      blocked: true,
+      reason: { kind: 'channelName', value: 'Daily DRAMA Recap', filter: 'Drama' },
+    });
+    expect(matchEntity({ commentContent: 'Get FREE CRYPTO now' }, rules)).toEqual({
+      blocked: true,
+      reason: { kind: 'comment', value: 'Get FREE CRYPTO now', filter: '/free crypto/i' },
+    });
+  });
+
   it('scans keywords on the full text but caps regex scans', () => {
     const keywordRules = rulesWith({ commentFilters: ['needle'] });
     expect(matchEntity({ commentContent: 'needle' }, keywordRules).blocked).toBe(true);
