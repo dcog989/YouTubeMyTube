@@ -142,6 +142,10 @@
   },
   "areaLiveChatTitle": { "message": "Chat dal vivo" },
   "areaLiveChatSub": { "message": "Nasconde il riquadro della chat dal vivo." },
+  "areaLiveStreamsTitle": { "message": "Dirette" },
+  "areaLiveStreamsSub": {
+    "message": "Nasconde le schede dei video in diretta in feed, ricerca e video correlati."
+  },
   "areaRelatedVideosTitle": { "message": "Video correlati" },
   "areaRelatedVideosSub": {
     "message": "Nasconde la barra laterale della pagina di visualizzazione."

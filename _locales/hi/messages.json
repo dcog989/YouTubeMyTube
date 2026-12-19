@@ -130,6 +130,8 @@
   "areaCommentsSectionSub": { "message": "वॉच पेजों पर टिप्पणी क्षेत्र छिपाएँ।" },
   "areaLiveChatTitle": { "message": "लाइव चैट" },
   "areaLiveChatSub": { "message": "लाइव चैट फ़्रेम छिपाएँ।" },
+  "areaLiveStreamsTitle": { "message": "लाइव स्ट्रीम" },
+  "areaLiveStreamsSub": { "message": "फ़ीड, खोज और संबंधित वीडियो में लाइव वीडियो कार्ड छिपाएँ।" },
   "areaRelatedVideosTitle": { "message": "संबंधित वीडियो" },
   "areaRelatedVideosSub": { "message": "वॉच पेज का साइडबार छिपाएँ।" },
   "areaPromoSectionsTitle": { "message": "प्रोमो बैनर" },

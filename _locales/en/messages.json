@@ -132,6 +132,10 @@
   "areaCommentsSectionSub": { "message": "Hide the comments area on watch pages." },
   "areaLiveChatTitle": { "message": "Live chat" },
   "areaLiveChatSub": { "message": "Hide the live chat frame." },
+  "areaLiveStreamsTitle": { "message": "Live streams" },
+  "areaLiveStreamsSub": {
+    "message": "Hide live video cards in feeds, search and related videos."
+  },
   "areaRelatedVideosTitle": { "message": "Related videos" },
   "areaRelatedVideosSub": { "message": "Hide the watch-page sidebar." },
   "areaPromoSectionsTitle": { "message": "Promo banners" },

@@ -130,6 +130,10 @@
   "areaCommentsSectionSub": { "message": "Sembunyikan area komentar di halaman tonton." },
   "areaLiveChatTitle": { "message": "Obrolan langsung" },
   "areaLiveChatSub": { "message": "Sembunyikan bingkai obrolan langsung." },
+  "areaLiveStreamsTitle": { "message": "Siaran langsung" },
+  "areaLiveStreamsSub": {
+    "message": "Sembunyikan kartu video langsung di feed, penelusuran, dan video terkait."
+  },
   "areaRelatedVideosTitle": { "message": "Video terkait" },
   "areaRelatedVideosSub": { "message": "Sembunyikan bilah samping halaman tonton." },
   "areaPromoSectionsTitle": { "message": "Spanduk promosi" },

@@ -271,3 +271,37 @@ html.ytb-hide-promos ytd-chips-shelf-with-video-shelf-renderer {
 html.ytb-hide-paid :is(ytd-movie-renderer, ytd-compact-movie-renderer):has(#offer-buttons button) {
   display: none !important;
 }
+
+/* Live cards mark themselves with the thumbnail attribute or a live badge
+   class, in both the legacy renderers and the newer lockup/grid view models. */
+html.ytb-hide-live-streams
+  :is(
+    ytd-rich-item-renderer,
+    ytd-video-renderer,
+    ytd-grid-video-renderer,
+    ytd-compact-video-renderer,
+    ytd-playlist-video-renderer,
+    ytd-playlist-panel-video-renderer,
+    ytd-radio-renderer,
+    ytd-compact-radio-renderer,
+    ytd-reel-item-renderer,
+    ytd-reel-video-renderer,
+    ytd-reel-video-renderer-cow,
+    ytd-movie-renderer,
+    ytd-compact-movie-renderer,
+    ytd-grid-movie-renderer,
+    yt-lockup-view-model,
+    ytm-video-with-context-renderer,
+    ytm-compact-video-renderer,
+    ytm-video-renderer,
+    ytm-reel-item-renderer,
+    ytm-compact-playlist-renderer
+  ):has(
+    ytd-thumbnail[is-live-video],
+    yt-thumbnail-view-model[is-live-video],
+    ytd-thumbnail-overlay-time-status-renderer[overlay-style="LIVE"],
+    badge-shape.ytBadgeShapeLive,
+    badge-shape.ytBadgeShapeThumbnailLive
+  ) {
+  display: none !important;
+}

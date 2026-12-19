@@ -13,6 +13,7 @@ const AREA_LABEL_KEYS: Record<AreaKey, MessageKey> = {
   mixPlaylists: 'areaMixPlaylistsTitle',
   commentsSection: 'areaCommentsSectionTitle',
   liveChat: 'areaLiveChatTitle',
+  liveStreams: 'areaLiveStreamsTitle',
   relatedVideos: 'areaRelatedVideosTitle',
   promoSections: 'areaPromoSectionsTitle',
   paidVideos: 'areaPaidVideosTitle',

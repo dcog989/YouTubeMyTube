@@ -132,6 +132,10 @@
   "areaCommentsSectionSub": { "message": "إخفاء منطقة التعليقات في صفحات المشاهدة." },
   "areaLiveChatTitle": { "message": "الدردشة المباشرة" },
   "areaLiveChatSub": { "message": "إخفاء إطار الدردشة المباشرة." },
+  "areaLiveStreamsTitle": { "message": "البث المباشر" },
+  "areaLiveStreamsSub": {
+    "message": "إخفاء بطاقات الفيديو المباشر في التغذية والبحث والفيديوهات ذات الصلة."
+  },
   "areaRelatedVideosTitle": { "message": "فيديوهات ذات صلة" },
   "areaRelatedVideosSub": { "message": "إخفاء الشريط الجانبي لصفحة المشاهدة." },
   "areaPromoSectionsTitle": { "message": "لافتات ترويجية" },

@@ -138,6 +138,10 @@
   "areaCommentsSectionSub": { "message": "視聴ページのコメント欄を非表示にします。" },
   "areaLiveChatTitle": { "message": "ライブチャット" },
   "areaLiveChatSub": { "message": "ライブチャットのフレームを非表示にします。" },
+  "areaLiveStreamsTitle": { "message": "ライブ配信" },
+  "areaLiveStreamsSub": {
+    "message": "フィード、検索、関連動画でライブ動画カードを非表示にします。"
+  },
   "areaRelatedVideosTitle": { "message": "関連動画" },
   "areaRelatedVideosSub": { "message": "視聴ページのサイドバーを非表示にします。" },
   "areaPromoSectionsTitle": { "message": "プロモバナー" },

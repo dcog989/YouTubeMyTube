@@ -142,6 +142,10 @@
   },
   "areaLiveChatTitle": { "message": "Chat ao vivo" },
   "areaLiveChatSub": { "message": "Oculta o quadro do chat ao vivo." },
+  "areaLiveStreamsTitle": { "message": "Transmissões ao vivo" },
+  "areaLiveStreamsSub": {
+    "message": "Oculte cartões de vídeos ao vivo em feeds, pesquisas e vídeos relacionados."
+  },
   "areaRelatedVideosTitle": { "message": "Vídeos relacionados" },
   "areaRelatedVideosSub": { "message": "Oculta a barra lateral da página de exibição." },
   "areaPromoSectionsTitle": { "message": "Banners promocionais" },

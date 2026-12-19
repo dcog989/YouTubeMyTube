@@ -20,6 +20,7 @@ export const AREA_COPY: Record<AreaKey, AreaCopy> = {
   mixPlaylists: areaCopy('areaMixPlaylistsTitle', 'areaMixPlaylistsSub'),
   commentsSection: areaCopy('areaCommentsSectionTitle', 'areaCommentsSectionSub'),
   liveChat: areaCopy('areaLiveChatTitle', 'areaLiveChatSub'),
+  liveStreams: areaCopy('areaLiveStreamsTitle', 'areaLiveStreamsSub'),
   relatedVideos: areaCopy('areaRelatedVideosTitle', 'areaRelatedVideosSub'),
   promoSections: areaCopy('areaPromoSectionsTitle', 'areaPromoSectionsSub'),
   paidVideos: areaCopy('areaPaidVideosTitle', 'areaPaidVideosSub'),

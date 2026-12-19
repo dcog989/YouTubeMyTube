@@ -9,7 +9,7 @@ A browser extension to block YouTube videos, channels, users, Shorts, comments. 
 - Block channels by ID, handle or name.
 - Block videos by ID or title.
 - Block comments by author or content.
-- Block content-areas: home feed, Shorts, Trending, Explore, Subscriptions, Mix content, comments, live chat, paid videos.
+- Block content-areas: home feed, Shorts, Trending, Explore, Subscriptions, Mix content, comments, live chat, live streams, paid videos.
 - Block/Unblock entries via YouTube `...` menus or browser toolbar popup.
 - Instant filter for channel and video lists.
 - Import/export settings; supports import of *BlockTube* backups.

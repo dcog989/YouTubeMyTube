@@ -138,6 +138,10 @@
   "areaCommentsSectionSub": { "message": "Blendet den Kommentarbereich auf Watch-Seiten aus." },
   "areaLiveChatTitle": { "message": "Livechat" },
   "areaLiveChatSub": { "message": "Blendet den Livechat-Rahmen aus." },
+  "areaLiveStreamsTitle": { "message": "Livestreams" },
+  "areaLiveStreamsSub": {
+    "message": "Blendet Live-Videokarten in Feeds, Suche und ähnlichen Videos aus."
+  },
   "areaRelatedVideosTitle": { "message": "Ähnliche Videos" },
   "areaRelatedVideosSub": { "message": "Blendet die Seitenleiste der Watch-Seite aus." },
   "areaPromoSectionsTitle": { "message": "Werbebanner" },

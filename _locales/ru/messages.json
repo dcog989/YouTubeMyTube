@@ -138,6 +138,10 @@
   "areaCommentsSectionSub": { "message": "Скрывает область комментариев на страницах просмотра." },
   "areaLiveChatTitle": { "message": "Прямой эфир" },
   "areaLiveChatSub": { "message": "Скрывает рамку чата прямого эфира." },
+  "areaLiveStreamsTitle": { "message": "Прямые трансляции" },
+  "areaLiveStreamsSub": {
+    "message": "Скрывать карточки прямых трансляций в лентах, поиске и похожих видео."
+  },
   "areaRelatedVideosTitle": { "message": "Похожие видео" },
   "areaRelatedVideosSub": { "message": "Скрывает боковую панель страницы просмотра." },
   "areaPromoSectionsTitle": { "message": "Рекламные баннеры" },

@@ -122,6 +122,8 @@
   "areaCommentsSectionSub": { "message": "隐藏观看页面的评论区。" },
   "areaLiveChatTitle": { "message": "实时聊天" },
   "areaLiveChatSub": { "message": "隐藏实时聊天框架。" },
+  "areaLiveStreamsTitle": { "message": "直播" },
+  "areaLiveStreamsSub": { "message": "隐藏动态、搜索和相关视频中的直播视频卡片。" },
   "areaRelatedVideosTitle": { "message": "相关视频" },
   "areaRelatedVideosSub": { "message": "隐藏观看页面的侧边栏。" },
   "areaPromoSectionsTitle": { "message": "推广横幅" },

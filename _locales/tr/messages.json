@@ -132,6 +132,10 @@
   "areaCommentsSectionSub": { "message": "İzleme sayfalarındaki yorum alanını gizle." },
   "areaLiveChatTitle": { "message": "Canlı sohbet" },
   "areaLiveChatSub": { "message": "Canlı sohbet çerçevesini gizle." },
+  "areaLiveStreamsTitle": { "message": "Canlı yayınlar" },
+  "areaLiveStreamsSub": {
+    "message": "Akışlarda, aramada ve benzer videolarda canlı video kartlarını gizle."
+  },
   "areaRelatedVideosTitle": { "message": "İlgili videolar" },
   "areaRelatedVideosSub": { "message": "İzleme sayfası kenar çubuğunu gizle." },
   "areaPromoSectionsTitle": { "message": "Promosyon banner'ları" },

@@ -134,6 +134,10 @@
   "areaCommentsSectionSub": { "message": "Ukryj obszar komentarzy na stronach oglądania." },
   "areaLiveChatTitle": { "message": "Czat na żywo" },
   "areaLiveChatSub": { "message": "Ukryj ramkę czatu na żywo." },
+  "areaLiveStreamsTitle": { "message": "Transmisje na żywo" },
+  "areaLiveStreamsSub": {
+    "message": "Ukryj karty filmów na żywo w feedach, wyszukiwaniu i powiązanych filmach."
+  },
   "areaRelatedVideosTitle": { "message": "Powiązane filmy" },
   "areaRelatedVideosSub": { "message": "Ukryj pasek boczny strony oglądania." },
   "areaPromoSectionsTitle": { "message": "Banery promocyjne" },

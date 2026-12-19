@@ -144,6 +144,10 @@
   },
   "areaLiveChatTitle": { "message": "Chat en direct" },
   "areaLiveChatSub": { "message": "Masque le cadre du chat en direct." },
+  "areaLiveStreamsTitle": { "message": "Diffusions en direct" },
+  "areaLiveStreamsSub": {
+    "message": "Masque les cartes de vidéos en direct dans les fils, la recherche et les vidéos associées."
+  },
   "areaRelatedVideosTitle": { "message": "Vidéos associées" },
   "areaRelatedVideosSub": { "message": "Masque la barre latérale des pages de visionnage." },
   "areaPromoSectionsTitle": { "message": "Bannières promotionnelles" },

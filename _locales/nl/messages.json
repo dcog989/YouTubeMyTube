@@ -140,6 +140,10 @@
   "areaCommentsSectionSub": { "message": "Verberg het reactiegebied op watchpagina's." },
   "areaLiveChatTitle": { "message": "Livechat" },
   "areaLiveChatSub": { "message": "Verberg het livechatkader." },
+  "areaLiveStreamsTitle": { "message": "Livestreams" },
+  "areaLiveStreamsSub": {
+    "message": "Verberg live-videokaarten in feeds, zoekresultaten en gerelateerde video's."
+  },
   "areaRelatedVideosTitle": { "message": "Gerelateerde video's" },
   "areaRelatedVideosSub": { "message": "Verberg de zijbalk van de watchpagina." },
   "areaPromoSectionsTitle": { "message": "Promobanners" },

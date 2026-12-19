@@ -132,6 +132,8 @@
   "areaCommentsSectionSub": { "message": "시청 페이지의 댓글 영역을 숨깁니다." },
   "areaLiveChatTitle": { "message": "실시간 채팅" },
   "areaLiveChatSub": { "message": "실시간 채팅 프레임을 숨깁니다." },
+  "areaLiveStreamsTitle": { "message": "실시간 스트림" },
+  "areaLiveStreamsSub": { "message": "피드, 검색, 관련 동영상에서 실시간 동영상 카드를 숨깁니다." },
   "areaRelatedVideosTitle": { "message": "관련 동영상" },
   "areaRelatedVideosSub": { "message": "시청 페이지 사이드바를 숨깁니다." },
   "areaPromoSectionsTitle": { "message": "프로모 배너" },
