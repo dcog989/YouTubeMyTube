@@ -3,6 +3,21 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.24.0 - 2026-12-19
+#### Features
+- (**areas**) add option to hide live stream cards - (3a99b92) - dcog989
+- (**content**) show matched filter in block details - (d0b5e74) - dcog989
+#### Bug Fixes
+- (**content**) open settings via service worker from overlays - (d78f6f3) - dcog989
+#### Continuous Integration
+- (**deps**) bump taiki-e/install-action - (f4c6f4d) - dependabot[bot]
+#### Refactoring
+- (**ui**) share base tokens and controls - (2a4b34a) - dcog989
+#### Miscellaneous Chores
+- updates, TS 7.1 - (76ce4d0) - dcog989
+
+- - -
+
 ## v0.23.5 - 2026-12-17
 #### Bug Fixes
 - (**content**) stop covering allowed videos while identity is pending - (a5285e3) - dcog989
