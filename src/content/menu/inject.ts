@@ -126,12 +126,14 @@ export function createInjector(deps: {
     return withCachedChannel(channelCache, entity);
   }
 
-  function requestChannel(videoId: string, owner: Element, container: MenuContainer): void {
+  // Refreshing the menu must not re-run the filter: if the resolved channel is
+  // already blocked, hiding the card here takes the menu and its Block video
+  // action down with it before the user can pick anything.
+  function requestChannel(videoId: string, container: MenuContainer): void {
     const pending = channelCache.request(videoId);
     if (!pending) return;
     void pending.finally(() => {
       if (container.isConnected) inject(container);
-      if (owner.isConnected && owner.matches(CARD_SELECTOR)) deps.filter.schedule(owner);
     });
   }
 
@@ -273,7 +275,7 @@ export function createInjector(deps: {
 
     const entity = entityFor(owner);
     if (entity.videoId && !entity.channelId && !entity.handle) {
-      requestChannel(entity.videoId, owner, container);
+      requestChannel(entity.videoId, container);
     }
 
     const actions = pendingActions(entity);
