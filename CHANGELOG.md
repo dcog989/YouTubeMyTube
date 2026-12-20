@@ -3,6 +3,15 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.24.1 - 2026-12-20
+#### Bug Fixes
+- (**menu**) keep card visible while channel lookup refreshes menu - (2c88210) - dcog989
+- (**patterns**) match keyword filters on whole words only - (895eaf2) - dcog989
+#### Miscellaneous Chores
+- updates - (aa94321) - dcog989
+
+- - -
+
 ## v0.24.0 - 2026-12-19
 #### Features
 - (**areas**) add option to hide live stream cards - (3a99b92) - dcog989
