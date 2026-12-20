@@ -1,5 +1,5 @@
 import type { MessageKey } from './i18n';
-import { escapeRegExp, isActiveEntry, isRegexEntry, patternKey } from './patterns';
+import { isActiveEntry, patternKey } from './patterns';
 import { mergeChannelEntries } from './rules';
 import type { AreaFlags, AreaKey, BlockerState, ChannelEntry } from './types';
 import { CHANNEL_ID, HANDLE, normalizeHandle, splitChannelLabel, VIDEO_ID } from './url';
@@ -21,15 +21,6 @@ const UNSUPPORTED_OPTIONS: ReadonlyArray<readonly [string, MessageKey]> = [
   ['disable_you_there', 'importSkipYouThere'],
   ['block_feedback', 'importSkipBlockFeedback'],
 ];
-
-// BlockTube matches a plain keyword only as a whole word, while the app matches
-// keywords anywhere in the text. Converting an imported keyword to a
-// whole-word expression keeps the filters behaving as they did there; regex
-// entries already mean the same in both tools.
-function keywordPattern(entry: string): string {
-  if (isRegexEntry(entry)) return entry;
-  return `/(?<![\\p{L}\\p{N}])${escapeRegExp(entry)}(?![\\p{L}\\p{N}])/iu`;
-}
 
 export interface BlockTubeImport {
   videoIds: string[];
@@ -181,11 +172,9 @@ export function parseBlockTubeBackup(value: unknown): BlockTubeImport | null {
     videoIds: videoIds.entries,
     channelIds: channelIds.entries,
     channelRefs,
-    channelNameFilters: channelNameFilters.map(keywordPattern),
-    titleFilters: sanitizeList(filterData.title, undefined, patternKey).entries.map(keywordPattern),
-    commentFilters: sanitizeList(filterData.comment, undefined, patternKey).entries.map(
-      keywordPattern,
-    ),
+    channelNameFilters,
+    titleFilters: sanitizeList(filterData.title, undefined, patternKey).entries,
+    commentFilters: sanitizeList(filterData.comment, undefined, patternKey).entries,
     areas,
     skipped: [...skipped],
   };

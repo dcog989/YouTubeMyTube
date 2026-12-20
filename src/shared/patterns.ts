@@ -15,6 +15,43 @@ export function countActiveEntries(entries: string[]): number {
 
 const REGEX_ENTRY = /^\/(.*)\/([a-z]*)$/i;
 
+const WORD_CHAR_CLASS = '\\p{L}\\p{N}';
+const WORD_CHAR = new RegExp(`[${WORD_CHAR_CLASS}]`, 'u');
+
+function charBefore(text: string, index: number): string | undefined {
+  if (index <= 0) return undefined;
+  const last = text.charCodeAt(index - 1);
+  if (last >= 0xdc00 && last <= 0xdfff && index >= 2) {
+    const first = text.charCodeAt(index - 2);
+    if (first >= 0xd800 && first <= 0xdbff) return text.slice(index - 2, index);
+  }
+  return text.slice(index - 1, index);
+}
+
+function charAt(text: string, index: number): string | undefined {
+  if (index >= text.length) return undefined;
+  const code = text.codePointAt(index);
+  return code === undefined ? undefined : String.fromCodePoint(code);
+}
+
+function isWordChar(char: string | undefined): boolean {
+  return char !== undefined && WORD_CHAR.test(char);
+}
+
+// Keywords match whole words case-insensitively (`ai` matches `AI clip`, not
+// `plain`). The caller passes lower-cased text and keyword.
+export function matchesKeyword(lowerText: string, lowerKeyword: string): boolean {
+  let index = lowerText.indexOf(lowerKeyword);
+  while (index !== -1) {
+    const end = index + lowerKeyword.length;
+    if (!isWordChar(charBefore(lowerText, index)) && !isWordChar(charAt(lowerText, end))) {
+      return true;
+    }
+    index = lowerText.indexOf(lowerKeyword, index + 1);
+  }
+  return false;
+}
+
 export function isRegexEntry(value: string): boolean {
   return REGEX_ENTRY.test(value.trim());
 }
@@ -218,7 +255,10 @@ export function parsePattern(raw: string): RegExp | null {
     }
   }
 
-  return new RegExp(escapeRegExp(trimmed), 'i');
+  return new RegExp(
+    `(?<![${WORD_CHAR_CLASS}])${escapeRegExp(trimmed)}(?![${WORD_CHAR_CLASS}])`,
+    'iu',
+  );
 }
 
 export function invalidPatterns(entries: string[]): string[] {
@@ -230,7 +270,7 @@ export function compilePatterns(entries: string[]): CompiledPattern[] {
   for (const raw of entries) {
     const trimmed = raw.trim();
     if (!isActiveEntry(trimmed)) continue;
-    // Keyword entries are literal substring checks, so they can scan the full
+    // Keyword entries stay literal whole-word checks, so they can scan the full
     // text; only user regexes are bounded at match time.
     if (!isRegexEntry(trimmed)) {
       compiled.push({ raw: trimmed, matcher: trimmed.toLowerCase() });

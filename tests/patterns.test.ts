@@ -37,10 +37,12 @@ describe('sortEntries', () => {
 });
 
 describe('parsePattern', () => {
-  it('compiles keyword entries case-insensitively', () => {
+  it('compiles keyword entries as case-insensitive whole words', () => {
     const pattern = parsePattern('Drama');
     expect(pattern?.test('daily DRAMA recap')).toBe(true);
     expect(pattern?.test('comedy')).toBe(false);
+    expect(parsePattern('ai')?.test('plain')).toBe(false);
+    expect(parsePattern('ai')?.test('AI video')).toBe(true);
   });
 
   it('compiles /pattern/flags entries as regular expressions', () => {

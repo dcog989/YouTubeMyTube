@@ -62,7 +62,7 @@ export interface ParsedUrl {
   handle?: string;
 }
 
-// Keyword filters compile to a lowercase string for a full-text substring
+// Keyword filters compile to a lowercase string for a full-text whole-word
 // check; regex filters keep a bounded RegExp match. `raw` is the trimmed filter
 // line shown when it blocks content.
 export interface CompiledPattern {

@@ -228,10 +228,10 @@ describe('mergeBlockTubeImport', () => {
     expect(parsed.titleFilters).toContain('/Spoiler/');
 
     const { state: merged, added } = mergeBlockTubeImport(state, parsed);
-    // The imported whole-word filter is not the same rule as the existing
-    // substring one, so it adds; the repeated regex does not.
-    expect(added).toBe(2);
-    expect(merged.rules.titleFilters).toHaveLength(4);
+    // The existing keyword already matches the same whole word, so only the
+    // new case-sensitive regex adds; the repeated regex does not.
+    expect(added).toBe(1);
+    expect(merged.rules.titleFilters).toHaveLength(3);
   });
 
   it('adds channel handles and names as channel rows', () => {

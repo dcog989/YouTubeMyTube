@@ -21,9 +21,11 @@ describe('matchEntity', () => {
     expect(matchEntity({ handle: '@SomeChannel' }, rules).blocked).toBe(true);
   });
 
-  it('matches channel names as case-insensitive substrings', () => {
-    const rules = rulesWith({ channelFilters: ['drama'] });
+  it('matches channel names as case-insensitive whole words', () => {
+    const rules = rulesWith({ channelFilters: ['drama', 'ai'] });
     expect(matchEntity({ channelName: 'Daily Drama Recap' }, rules).blocked).toBe(true);
+    expect(matchEntity({ channelName: 'plain' }, rules).blocked).toBe(false);
+    expect(matchEntity({ channelName: 'plain AI' }, rules).blocked).toBe(true);
     expect(matchEntity({ channelName: 'Comedy Central' }, rules).blocked).toBe(false);
   });
 
@@ -71,7 +73,8 @@ describe('matchEntity', () => {
 
   it('matches comment filters against authors and content', () => {
     const rules = rulesWith({ commentFilters: ['spammer', '/free crypto/i'] });
-    expect(matchEntity({ commentAuthor: 'Spammer99' }, rules).blocked).toBe(true);
+    expect(matchEntity({ commentAuthor: 'Spammer' }, rules).blocked).toBe(true);
+    expect(matchEntity({ commentAuthor: 'Spammer99' }, rules).blocked).toBe(false);
     expect(matchEntity({ commentContent: 'Get FREE CRYPTO now' }, rules).blocked).toBe(true);
     expect(matchEntity({ commentContent: 'Nice video' }, rules).blocked).toBe(false);
   });
@@ -133,9 +136,9 @@ describe('matchEntity', () => {
   it('scans keywords on the full text but caps regex scans', () => {
     const keywordRules = rulesWith({ commentFilters: ['needle'] });
     expect(matchEntity({ commentContent: 'needle' }, keywordRules).blocked).toBe(true);
-    expect(matchEntity({ commentContent: `${'x'.repeat(5000)}needle` }, keywordRules).blocked).toBe(
-      true,
-    );
+    expect(
+      matchEntity({ commentContent: `${'x '.repeat(2500)}needle` }, keywordRules).blocked,
+    ).toBe(true);
 
     const regexRules = rulesWith({ commentFilters: ['/needle/'] });
     expect(matchEntity({ commentContent: `${'x'.repeat(5000)}needle` }, regexRules).blocked).toBe(

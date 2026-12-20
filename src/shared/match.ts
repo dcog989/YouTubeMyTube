@@ -1,4 +1,5 @@
 import { AREA_DEFINITIONS } from './areas';
+import { matchesKeyword } from './patterns';
 import type {
   AreaFlags,
   AreaKey,
@@ -18,7 +19,7 @@ function matchingPattern(patterns: CompiledPattern[], value: string): string | n
   for (const pattern of patterns) {
     if (typeof pattern.matcher === 'string') {
       lower ??= value.toLowerCase();
-      if (lower.includes(pattern.matcher)) return pattern.raw;
+      if (matchesKeyword(lower, pattern.matcher)) return pattern.raw;
     } else if (pattern.matcher.test(bounded)) {
       return pattern.raw;
     }
