@@ -267,8 +267,36 @@ html.ytb-hide-promos ytd-chips-shelf-with-video-shelf-renderer {
   display: none !important;
 }
 
-/* Paid movie cards signal a purchase through #offer-buttons. */
-html.ytb-hide-paid :is(ytd-movie-renderer, ytd-compact-movie-renderer):has(#offer-buttons button) {
+/* Paid movies signal a purchase through #offer-buttons; members-only and paid
+   cards share YouTube's commerce/membership badge. */
+html.ytb-hide-paid
+  :is(
+    ytd-rich-item-renderer,
+    ytd-video-renderer,
+    ytd-grid-video-renderer,
+    ytd-compact-video-renderer,
+    ytd-playlist-video-renderer,
+    ytd-playlist-panel-video-renderer,
+    ytd-reel-item-renderer,
+    ytd-reel-video-renderer,
+    ytd-reel-video-renderer-cow,
+    ytd-movie-renderer,
+    ytd-compact-movie-renderer,
+    ytd-grid-movie-renderer,
+    yt-lockup-view-model,
+    ytm-video-with-context-renderer,
+    ytm-compact-video-renderer,
+    ytm-video-renderer,
+    ytm-reel-item-renderer,
+    ytm-compact-playlist-renderer
+  ):has(
+    #offer-buttons button,
+    badge-shape.ytBadgeShapeCommerce,
+    badge-shape.ytBadgeShapeMembership,
+    badge-shape.yt-badge-shape--commerce,
+    badge-shape.badge-shape-wiz--commerce,
+    .badge-style-type-members-only
+  ) {
   display: none !important;
 }
 
