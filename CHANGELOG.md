@@ -3,6 +3,16 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.24.2 - 2026-12-26
+#### Bug Fixes
+- (**content**) hide members-only videos under paid videos - (0ddbd4d) - dcog989
+#### Continuous Integration
+- (**deps**) bump taiki-e/install-action - (26ee882) - dependabot[bot]
+#### Miscellaneous Chores
+- updates - (1ee11da) - dcog989
+
+- - -
+
 ## v0.24.1 - 2026-12-20
 #### Bug Fixes
 - (**menu**) keep card visible while channel lookup refreshes menu - (2c88210) - dcog989
