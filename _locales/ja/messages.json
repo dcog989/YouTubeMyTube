@@ -10,6 +10,15 @@
   "blocking": { "message": "ブロック" },
   "enableBlocking": { "message": "ブロックを有効にする" },
   "enableBlockingTooltip": { "message": "ブロックをオンまたはオフにします。" },
+  "auditComments": { "message": "コメントを監査" },
+  "auditCommentsTooltip": {
+    "message": "シャドウバンされる可能性があるコメントを送信する前に警告します。"
+  },
+  "auditWarning": { "message": "このコメントはシャドウバンされる可能性があります: $1。" },
+  "auditReasonWords": { "message": "検出された単語 ($1)" },
+  "auditReasonLink": { "message": "リンク" },
+  "auditReasonEmail": { "message": "メールアドレス" },
+  "auditReasonPhone": { "message": "電話番号" },
   "theme": { "message": "テーマ" },
   "themeSystem": { "message": "システムテーマ" },
   "themeLight": { "message": "ライトテーマ" },

@@ -333,3 +333,22 @@ html.ytb-hide-live-streams
   ) {
   display: none !important;
 }
+
+/* Pre-submit comment audit warning, inserted beside the comment box. */
+.ytb-audit-warning {
+  margin: 8px 16px;
+  padding: 8px 12px;
+  border: 1px solid #e0b64c;
+  border-radius: 8px;
+  background: #fff4ce;
+  color: #4a3600;
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+html[dark] .ytb-audit-warning {
+  border-color: #8a6d1f;
+  background: #332b12;
+  color: #f7e6b0;
+}

@@ -35,6 +35,7 @@ const ENTRIES = {
 /** @type {Array<[string, string]>} */
 const STATIC_ASSETS = [
   ['LICENSE', 'LICENSE'],
+  ['THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md'],
   ['src/shared/ui.css', 'ui.css'],
   ['src/content/content.css', 'content.css'],
   ['src/popup/popup.html', 'popup.html'],

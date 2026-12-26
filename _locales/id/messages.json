@@ -10,6 +10,15 @@
   "blocking": { "message": "Pemblokiran" },
   "enableBlocking": { "message": "Aktifkan pemblokiran" },
   "enableBlockingTooltip": { "message": "Nyalakan atau matikan pemblokiran." },
+  "auditComments": { "message": "Audit komentar" },
+  "auditCommentsTooltip": {
+    "message": "Peringatkan sebelum mengirim komentar yang mungkin kena shadow ban."
+  },
+  "auditWarning": { "message": "Komentar ini mungkin kena shadow ban: $1." },
+  "auditReasonWords": { "message": "kata yang ditandai ($1)" },
+  "auditReasonLink": { "message": "tautan" },
+  "auditReasonEmail": { "message": "alamat email" },
+  "auditReasonPhone": { "message": "nomor telepon" },
   "theme": { "message": "Tema" },
   "themeSystem": { "message": "Tema sistem" },
   "themeLight": { "message": "Tema terang" },

@@ -10,6 +10,15 @@
   "blocking": { "message": "Engelleme" },
   "enableBlocking": { "message": "Engellemeyi etkinleştir" },
   "enableBlockingTooltip": { "message": "Engellemeyi aç veya kapat." },
+  "auditComments": { "message": "Yorumları denetle" },
+  "auditCommentsTooltip": {
+    "message": "Gölge ban alabilecek bir yorumu göndermeden önce uyar."
+  },
+  "auditWarning": { "message": "Bu yorum gölge ban alabilir: $1." },
+  "auditReasonWords": { "message": "işaretlenen kelimeler ($1)" },
+  "auditReasonLink": { "message": "bir bağlantı" },
+  "auditReasonEmail": { "message": "bir e-posta adresi" },
+  "auditReasonPhone": { "message": "bir telefon numarası" },
   "theme": { "message": "Tema" },
   "themeSystem": { "message": "Sistem teması" },
   "themeLight": { "message": "Açık tema" },

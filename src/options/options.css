@@ -61,6 +61,13 @@ body {
   white-space: nowrap;
 }
 
+.header-toggles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
 .blocking-row {
   display: flex;
   align-items: center;

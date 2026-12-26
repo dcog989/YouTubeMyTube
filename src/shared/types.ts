@@ -28,6 +28,7 @@ export type Theme = 'system' | 'light' | 'dark';
 
 export interface Settings {
   enabled: boolean;
+  auditComments: boolean;
   theme: Theme;
   onboardingComplete: boolean;
 }

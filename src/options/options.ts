@@ -48,6 +48,7 @@ function populate(): void {
   syncThemeButtons();
   syncOnboarding();
   byId<HTMLInputElement>('enabled').checked = getDraft().settings.enabled;
+  byId<HTMLInputElement>('audit-comments').checked = getDraft().settings.auditComments;
   syncPatternEditors();
   syncAreas();
   renderChannels();
@@ -97,6 +98,11 @@ function wireStatic(): void {
     getDraft().settings.enabled = (event.target as HTMLInputElement).checked;
     setDirty(true);
     updateCounts();
+  });
+
+  byId<HTMLInputElement>('audit-comments').addEventListener('change', (event) => {
+    getDraft().settings.auditComments = (event.target as HTMLInputElement).checked;
+    setDirty(true);
   });
 
   byId('onboarding-dismiss').addEventListener('click', dismissOnboarding);

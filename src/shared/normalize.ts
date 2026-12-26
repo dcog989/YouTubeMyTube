@@ -102,9 +102,11 @@ function mergeSettings(value: unknown): Settings {
   if (!isRecord(value)) return base;
   const theme = value.theme;
   const enabled = pickBoolean(value.enabled);
+  const auditComments = pickBoolean(value.auditComments);
   const onboardingComplete = pickBoolean(value.onboardingComplete);
   return {
     enabled: enabled ?? base.enabled,
+    auditComments: auditComments ?? base.auditComments,
     theme: isTheme(theme) ? theme : base.theme,
     onboardingComplete: onboardingComplete ?? base.onboardingComplete,
   };

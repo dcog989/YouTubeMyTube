@@ -6,6 +6,7 @@
   "type": "module",
   "description": "YouTube content blocker",
   "scripts": {
+    "badwords": "node scripts/gen-badwords.mjs",
     "build": "node esbuild.config.mjs all",
     "build:chrome": "node esbuild.config.mjs chrome",
     "build:firefox": "node esbuild.config.mjs firefox",

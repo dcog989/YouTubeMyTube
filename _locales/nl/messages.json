@@ -10,6 +10,15 @@
   "blocking": { "message": "Blokkering" },
   "enableBlocking": { "message": "Blokkering inschakelen" },
   "enableBlockingTooltip": { "message": "Zet het blokkeren aan of uit." },
+  "auditComments": { "message": "Reacties controleren" },
+  "auditCommentsTooltip": {
+    "message": "Waarschuwen voordat je een reactie plaatst die mogelijk een shadowban krijgt."
+  },
+  "auditWarning": { "message": "Deze reactie kan een shadowban krijgen: $1." },
+  "auditReasonWords": { "message": "gemarkeerde woorden ($1)" },
+  "auditReasonLink": { "message": "een link" },
+  "auditReasonEmail": { "message": "een e-mailadres" },
+  "auditReasonPhone": { "message": "een telefoonnummer" },
   "theme": { "message": "Thema" },
   "themeSystem": { "message": "Systeemthema" },
   "themeLight": { "message": "Licht thema" },

@@ -10,6 +10,15 @@
   "blocking": { "message": "차단" },
   "enableBlocking": { "message": "차단 사용" },
   "enableBlockingTooltip": { "message": "차단을 켜거나 끕니다." },
+  "auditComments": { "message": "댓글 감사" },
+  "auditCommentsTooltip": {
+    "message": "섀도우 밴될 수 있는 댓글을 게시하기 전에 경고합니다."
+  },
+  "auditWarning": { "message": "이 댓글은 섀도우 밴될 수 있습니다: $1." },
+  "auditReasonWords": { "message": "감지된 단어($1)" },
+  "auditReasonLink": { "message": "링크" },
+  "auditReasonEmail": { "message": "이메일 주소" },
+  "auditReasonPhone": { "message": "전화번호" },
   "theme": { "message": "테마" },
   "themeSystem": { "message": "시스템 테마" },
   "themeLight": { "message": "라이트 테마" },

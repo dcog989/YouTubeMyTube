@@ -1,0 +1,311 @@
+# Curated trigger terms for the comment audit, by audit category.
+# These cover content the profanity sources do not enumerate (violence, threats,
+# self-harm, regulated goods, scams, spam/solicitation). One term or phrase per line.
+
+# Violence / threats
+blood
+bloody
+bloodbath
+murder
+murdered
+murderer
+murdering
+mass murder
+serial killer
+kill
+kills
+killed
+killing
+kill you
+kill yourself
+kill list
+kill count
+stab
+stabbed
+stabbing
+shoot
+shoots
+shooting
+shooter
+shoot up
+school shooting
+mass shooting
+gun
+guns
+firearm
+rifle
+pistol
+shotgun
+ammo
+ammunition
+bullet
+bullets
+bomb
+bombs
+bombing
+pipe bomb
+homemade bomb
+explosives
+terrorist
+terrorism
+behead
+beheaded
+beheading
+decapitate
+decapitated
+decapitation
+massacre
+slaughter
+torture
+tortured
+torture you
+death threat
+corpse
+body bag
+harm you
+hurt you
+i will kill
+ill kill
+neck snap
+poison
+poisoned
+arson
+kidnap
+kidnapped
+kidnapping
+abduct
+abduction
+hostage
+assault
+attack you
+genocide
+ethnic cleansing
+lynch
+lynching
+noose
+gruesome
+mutilate
+mutilated
+dismember
+cannibal
+cannibalism
+
+# Self-harm
+suicide
+suicidal
+self harm
+self-harm
+selfharm
+self harming
+cut myself
+cutting myself
+slit wrists
+slit your wrists
+hang myself
+hanging myself
+overdose
+kms
+kys
+kill ur self
+end it all
+end your life
+end my life
+unalive
+unalive myself
+unaliving
+proana
+pro ana
+thinspo
+want to die
+wanna die
+better off dead
+
+# Illegal / regulated goods
+cocaine
+heroin
+meth
+methamphetamine
+fentanyl
+crack cocaine
+opium
+ecstasy
+mdma
+lsd
+ketamine
+xanax
+oxycodone
+drug dealer
+buy drugs
+sell drugs
+drugs for sale
+buy weed
+gun for sale
+guns for sale
+buy gun
+buy guns
+ammo for sale
+weapons for sale
+buy weapons
+fake id
+fake ids
+fake passport
+counterfeit
+stolen credit card
+stolen cards
+cvv
+fullz
+carding
+carder
+gambling
+online gambling
+online casino
+casino bonus
+sports betting
+betting site
+poker site
+slot machine
+bookmaker
+
+# Fraud / financial scams / crypto
+scam
+scams
+scammer
+scammers
+scamming
+fraud
+fraudulent
+ponzi
+pyramid scheme
+loan offer
+loans
+quick loan
+cash advance
+payday loan
+guaranteed returns
+guaranteed profit
+get rich quick
+make money fast
+make money online
+earn money online
+earn cash
+passive income
+financial freedom
+investment opportunity
+trading signals
+pump and dump
+free crypto
+free bitcoin
+wallet address
+seed phrase
+recovery phrase
+double your money
+wire transfer
+western union
+moneygram
+zelle
+cash app
+paypal me
+gift card
+gift cards
+steam cards
+itunes cards
+claim your prize
+you have won
+you've won
+claim prize
+free money
+cash prize
+lucky winner
+congratulations you won
+
+# Spam / solicitation / adult solicitation
+dm me
+dm for
+message me
+inbox me
+contact me
+whatsapp
+telegram
+discord.gg
+t.me
+wa.me
+link in bio
+link in description
+check my channel
+check out my channel
+check my video
+check out my video
+subscribe to my channel
+subscribe to me
+sub4sub
+sub for sub
+subscribe for subscribe
+follow me
+follow me on
+follow my
+like and subscribe
+hit the bell
+smash that like
+turn on notifications
+onlyfans
+fansly
+pornhub
+patreon
+kofi
+ko-fi
+buy now
+shop now
+order now
+click here
+click the link
+click my link
+visit my
+visit my profile
+visit my website
+check the link
+free giveaway
+giveaway
+free gift
+free trial
+limited offer
+limited time offer
+best price
+cheapest price
+discount code
+promo code
+coupon code
+affiliate
+referral code
+referral link
+paid promotion
+shoutout
+shout out
+marketing services
+seo services
+cheap followers
+buy followers
+buy views
+buy subscribers
+buy likes
+grow your channel
+increase views
+boost engagement
+guaranteed views
+adult content
+hot singles
+hot girls
+hot guys
+sex cam
+camgirl
+escort service
+nudes
+send nudes
+nude pics
+sext
+sexting
+porn
+porno
+pornography
+xxx
+hentai
+sexual

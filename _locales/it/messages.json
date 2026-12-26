@@ -10,6 +10,15 @@
   "blocking": { "message": "Blocco" },
   "enableBlocking": { "message": "Attiva il blocco" },
   "enableBlockingTooltip": { "message": "Attiva o disattiva il blocco." },
+  "auditComments": { "message": "Verifica commenti" },
+  "auditCommentsTooltip": {
+    "message": "Avvisa prima di inviare un commento che potrebbe ricevere uno shadow ban."
+  },
+  "auditWarning": { "message": "Questo commento potrebbe ricevere uno shadow ban: $1." },
+  "auditReasonWords": { "message": "parole segnalate ($1)" },
+  "auditReasonLink": { "message": "un link" },
+  "auditReasonEmail": { "message": "un indirizzo email" },
+  "auditReasonPhone": { "message": "un numero di telefono" },
   "theme": { "message": "Tema" },
   "themeSystem": { "message": "Tema di sistema" },
   "themeLight": { "message": "Tema chiaro" },

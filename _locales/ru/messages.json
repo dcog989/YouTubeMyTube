@@ -10,6 +10,15 @@
   "blocking": { "message": "Блокировка" },
   "enableBlocking": { "message": "Включить блокировку" },
   "enableBlockingTooltip": { "message": "Включите или выключите блокировку." },
+  "auditComments": { "message": "Проверять комментарии" },
+  "auditCommentsTooltip": {
+    "message": "Предупреждать перед отправкой комментария, который может попасть в теневой бан."
+  },
+  "auditWarning": { "message": "Этот комментарий может попасть в теневой бан: $1." },
+  "auditReasonWords": { "message": "отмеченные слова ($1)" },
+  "auditReasonLink": { "message": "ссылка" },
+  "auditReasonEmail": { "message": "адрес электронной почты" },
+  "auditReasonPhone": { "message": "номер телефона" },
   "theme": { "message": "Тема" },
   "themeSystem": { "message": "Системная тема" },
   "themeLight": { "message": "Светлая тема" },

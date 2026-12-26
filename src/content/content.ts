@@ -5,6 +5,7 @@ import { onRuntimeMessage } from '../shared/runtime';
 import { onLocalStorageChanged, readState, readStateConfirmed } from '../shared/state';
 import type { BlockerState } from '../shared/types';
 import { applyAreas } from './apply-areas';
+import { createCommentAudit } from './comment-audit';
 import { forEachShadowRoot, hasAncestorIn } from './dom';
 import { currentContext } from './entity';
 import { createEvaluator } from './evaluate';
@@ -23,6 +24,7 @@ const SETTLE_REFRESH_MS = [3000, 10000];
 
 async function init(): Promise<void> {
   const guard = createPlaybackGuard();
+  const commentAudit = createCommentAudit({ store });
   const overlay = createOverlayFeedback(guard, (state) => applyState(state));
   const channelCache = createChannelCache();
   const evaluator = createEvaluator({ store, overlay });
@@ -34,11 +36,16 @@ async function init(): Promise<void> {
   function applyState(next: BlockerState): void {
     const previous = store.getSnapshot();
     const decision = applyDecision(previous?.state ?? null, next);
-    if (previous && !decision.rescans) return;
+    const auditChanged =
+      previous !== null && previous.state.settings.auditComments !== next.settings.auditComments;
+    if (previous && !decision.rescans && !auditChanged) return;
     store.setState(next, previous && decision.rulesEqual ? previous.compiled : undefined);
-    applyAreas(store);
-    if (decision.refilter) filter.rescan();
-    else evaluator.schedule();
+    if (!previous || decision.rescans) {
+      applyAreas(store);
+      if (decision.refilter) filter.rescan();
+      else evaluator.schedule();
+    }
+    commentAudit.refresh();
   }
 
   // Re-read state from storage so a transiently empty startup read cannot leave

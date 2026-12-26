@@ -17,19 +17,34 @@
           <span class="brand-name">YouTubeMyTube</span>
         </div>
         <div class="header-actions">
-          <div class="blocking-row">
-            <span class="theme-label" data-i18n="blocking">Blocking</span>
-            <label
-              class="switch"
-              for="enabled"
-              aria-label="Enable blocking"
-              title="Turn the blocker on or off."
-              data-i18n-attr="aria-label:enableBlocking;title:enableBlockingTooltip"
-            >
-              <input type="checkbox" id="enabled">
-              <span class="slider"></span>
-            </label>
-            <span id="total-count" class="count"></span>
+          <div class="header-toggles">
+            <div class="blocking-row">
+              <span class="theme-label" data-i18n="blocking">Blocking</span>
+              <label
+                class="switch"
+                for="enabled"
+                aria-label="Enable blocking"
+                title="Turn the blocker on or off."
+                data-i18n-attr="aria-label:enableBlocking;title:enableBlockingTooltip"
+              >
+                <input type="checkbox" id="enabled">
+                <span class="slider"></span>
+              </label>
+              <span id="total-count" class="count"></span>
+            </div>
+            <div class="blocking-row">
+              <span class="theme-label" data-i18n="auditComments">Audit comments</span>
+              <label
+                class="switch"
+                for="audit-comments"
+                aria-label="Audit comments"
+                title="Warn before submitting a comment that may be shadow-banned."
+                data-i18n-attr="aria-label:auditComments;title:auditCommentsTooltip"
+              >
+                <input type="checkbox" id="audit-comments">
+                <span class="slider"></span>
+              </label>
+            </div>
           </div>
           <fieldset class="theme-switch" aria-label="Theme" data-i18n-attr="aria-label:theme">
             <button

@@ -10,6 +10,15 @@
   "blocking": { "message": "ब्लॉकिंग" },
   "enableBlocking": { "message": "ब्लॉकिंग चालू करें" },
   "enableBlockingTooltip": { "message": "ब्लॉकिंग चालू या बंद करें।" },
+  "auditComments": { "message": "टिप्पणियों की जाँच" },
+  "auditCommentsTooltip": {
+    "message": "ऐसी टिप्पणी भेजने से पहले चेतावनी दें जिसे शैडो बैन किया जा सकता है।"
+  },
+  "auditWarning": { "message": "इस टिप्पणी को शैडो बैन किया जा सकता है: $1।" },
+  "auditReasonWords": { "message": "चिह्नित शब्द ($1)" },
+  "auditReasonLink": { "message": "एक लिंक" },
+  "auditReasonEmail": { "message": "एक ईमेल पता" },
+  "auditReasonPhone": { "message": "एक फ़ोन नंबर" },
   "theme": { "message": "थीम" },
   "themeSystem": { "message": "सिस्टम थीम" },
   "themeLight": { "message": "लाइट थीम" },

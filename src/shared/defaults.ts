@@ -22,6 +22,7 @@ export function defaultAreas(): AreaFlags {
 export function defaultSettings(): Settings {
   return {
     enabled: true,
+    auditComments: false,
     theme: 'system',
     onboardingComplete: false,
   };
