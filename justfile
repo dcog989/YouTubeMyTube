@@ -157,6 +157,11 @@ release:
     cog bump --auto
 
 #----------------------------------------------------------------------
+# Open the built Firefox extension in a temporary profile (pair with `just dev` to reload on change).
+run: build
+    bun run run:firefox
+
+#----------------------------------------------------------------------
 # Test suite with the coverage thresholds CI enforces.
 test:
     bun run test:coverage

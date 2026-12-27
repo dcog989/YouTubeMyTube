@@ -58,6 +58,7 @@ Manifest V3, DOM/CSS-first, with `declarativeNetRequest` for direct navigation. 
 ```sh
 just                # verify the repo: lint, format check and tests CI runs.
 just dev            # rebuild JS and copy static assets on change
+just run            # load the Firefox build in a temporary profile
 just format         # Biome lint + format, writing fixes
 just release        # bump version and push
 just update         # latest allowed versions; bun outdated to preview
