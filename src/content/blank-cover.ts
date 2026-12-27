@@ -67,6 +67,11 @@ export function createBlankCover(options: {
   let currentKey: string | null = null;
   let lease: PlaybackLease | null = null;
   let retryReason: Reason | undefined;
+  let bypassVideo: string | null = null;
+
+  function currentVideoKey(): string {
+    return parseYouTubeUrl(window.location.href).videoId ?? window.location.href;
+  }
 
   function thumbnailForPage(): string {
     const videoId = parseYouTubeUrl(window.location.href).videoId;
@@ -156,7 +161,7 @@ export function createBlankCover(options: {
     observer.observe(target);
   }
 
-  function clear(): void {
+  function resetCover(): void {
     document.documentElement.classList.remove(VIDEO_BLANK_CLASS);
     lease?.release();
     lease = null;
@@ -180,12 +185,24 @@ export function createBlankCover(options: {
     cover = null;
   }
 
+  function clear(): void {
+    bypassVideo = null;
+    resetCover();
+  }
+
+  // Dismisses the cover for this video without editing the block rules; the
+  // evaluator can request the blank again on later mutations and it stays off.
+  function watchAnyway(): void {
+    bypassVideo = currentVideoKey();
+    resetCover();
+  }
+
   function renderContent(reason: Reason): void {
     cover?.replaceChildren(
       buildLogo('ytb-blank-logo'),
       h('h2', { className: 'ytb-blank-title', text: t('overlayTitle') }),
       h('p', { className: 'ytb-blank-detail', text: reasonDetail(reason) }),
-      buildActions(reason, feedback),
+      buildActions(reason, feedback, { onWatchAnyway: watchAnyway }),
     );
   }
 
@@ -202,12 +219,17 @@ export function createBlankCover(options: {
   }
 
   function set(blanked: boolean, reason?: Reason): void {
-    document.documentElement.classList.toggle(VIDEO_BLANK_CLASS, blanked);
-
     if (!blanked) {
       clear();
       return;
     }
+
+    if (bypassVideo !== null && bypassVideo === currentVideoKey()) {
+      resetCover();
+      return;
+    }
+    bypassVideo = null;
+    document.documentElement.classList.add(VIDEO_BLANK_CLASS);
 
     // Re-resolve on every decision: in-page navigation can swap the active
     // player while the old element stays connected.

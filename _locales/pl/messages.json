@@ -180,6 +180,7 @@
     "message": "Edytuj lub usuń filtr w Ustawieniach."
   },
   "removeFromBlocklist": { "message": "Usuń z listy blokowanych" },
+  "watchAnyway": { "message": "Obejrzyj mimo to" },
   "playWithoutMix": { "message": "Odtwórz film bez miksu" },
   "youtubeHome": { "message": "Strona główna YouTube" },
   "manageBlocklist": { "message": "Zarządzaj listą blokowanych" },

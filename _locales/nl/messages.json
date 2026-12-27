@@ -188,6 +188,7 @@
     "message": "Bewerk of verwijder het filter in Instellingen."
   },
   "removeFromBlocklist": { "message": "Uit blokkeerlijst verwijderen" },
+  "watchAnyway": { "message": "Toch bekijken" },
   "playWithoutMix": { "message": "Video zonder mix afspelen" },
   "youtubeHome": { "message": "YouTube-startpagina" },
   "manageBlocklist": { "message": "Blokkeerlijst beheren" },

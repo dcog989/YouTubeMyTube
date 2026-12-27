@@ -233,7 +233,11 @@ class FakeResizeObserver {
   unobserve = vi.fn();
 }
 
-function setupDom(): { doc: FakeDocument; sendMessage: ReturnType<typeof vi.fn> } {
+function setupDom(): {
+  doc: FakeDocument;
+  sendMessage: ReturnType<typeof vi.fn>;
+  win: { location: { href: string } };
+} {
   FakeMutationObserver.instances = [];
   const doc = new FakeDocument();
   const sendMessage = vi.fn();
@@ -242,14 +246,15 @@ function setupDom(): { doc: FakeDocument; sendMessage: ReturnType<typeof vi.fn> 
     getURL: (path: string) => `moz-extension://test/${path}`,
     sendMessage,
   };
-  vi.stubGlobal('document', doc);
-  vi.stubGlobal('window', {
+  const win = {
     location: { href: 'https://www.youtube.com/watch?v=abcdefghijk' },
     scrollX: 0,
     scrollY: 0,
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
-  });
+  };
+  vi.stubGlobal('document', doc);
+  vi.stubGlobal('window', win);
   vi.stubGlobal('Element', FakeElement);
   vi.stubGlobal('MutationObserver', FakeMutationObserver);
   vi.stubGlobal('ResizeObserver', FakeResizeObserver);
@@ -258,7 +263,7 @@ function setupDom(): { doc: FakeDocument; sendMessage: ReturnType<typeof vi.fn> 
     vi.fn(() => 1),
   );
   vi.stubGlobal('cancelAnimationFrame', vi.fn());
-  return { doc, sendMessage };
+  return { doc, sendMessage, win };
 }
 
 function guardMock() {
@@ -356,6 +361,39 @@ describe('blank cover', () => {
     expect(element?.style.left).toBe('5px');
     expect(element?.style.width).toBe('320px');
   });
+
+  it('dismisses the cover for the current video when watching anyway', () => {
+    const { doc, win } = setupDom();
+    const player = doc.createElement('div');
+    player.isConnected = true;
+    player.rect = { left: 0, top: 0, width: 640, height: 360 };
+    doc.queryResults.set('#movie_player', player);
+    const { guard, acquire, release } = guardMock();
+    const feedback = { clear: vi.fn(), apply: vi.fn() };
+    const cover = createBlankCover({ guard, feedback });
+
+    cover.set(true, VIDEO_REASON);
+    const element = doc.body.children[0];
+    const watch = element && byClass(element, 'ytb-block-anyway');
+    expect(watch).toBeDefined();
+
+    watch?.dispatchClick();
+    expect(doc.documentElement.classList.contains(VIDEO_BLANK_CLASS)).toBe(false);
+    expect(doc.body.children).toHaveLength(0);
+    expect(release).toHaveBeenCalledTimes(1);
+    expect(feedback.clear).not.toHaveBeenCalled();
+
+    // Re-evaluating the same video must not bring the cover back.
+    cover.set(true, VIDEO_REASON);
+    expect(doc.body.children).toHaveLength(0);
+    expect(acquire).toHaveBeenCalledTimes(1);
+
+    // Leaving for another blocked video restores the cover.
+    win.location.href = 'https://www.youtube.com/watch?v=lmnopqrstuv';
+    cover.set(true, VIDEO_REASON);
+    expect(doc.body.children).toHaveLength(1);
+    expect(acquire).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe('channel overlay', () => {
@@ -380,6 +418,7 @@ describe('channel overlay', () => {
       true,
     );
     expect(root && byClass(root, 'ytb-block-remove')?.focused).toBe(true);
+    expect(root && byClass(root, 'ytb-block-anyway')).toBeUndefined();
 
     overlay.show({ reason: CHANNEL_REASON, name: 'Blocked', id: CHANNEL_REASON.value });
     expect(doc.body.children).toHaveLength(1);
@@ -399,6 +438,20 @@ describe('channel overlay', () => {
 });
 
 describe('overlay actions', () => {
+  it('adds watch anyway only for a caller that supplies the action', () => {
+    setupDom();
+    const feedback = { clear: vi.fn(), apply: vi.fn() };
+    const onWatchAnyway = vi.fn();
+    const withWatch = buildActions(VIDEO_REASON, feedback, {
+      onWatchAnyway,
+    }) as unknown as FakeElement;
+    byClass(withWatch, 'ytb-block-anyway')?.dispatchClick();
+    expect(onWatchAnyway).toHaveBeenCalledTimes(1);
+
+    const withoutWatch = buildActions(VIDEO_REASON, feedback) as unknown as FakeElement;
+    expect(byClass(withoutWatch, 'ytb-block-anyway')).toBeUndefined();
+  });
+
   it('asks the worker to open settings from a filter block', async () => {
     const { sendMessage } = setupDom();
     sendMessage.mockResolvedValue(undefined);

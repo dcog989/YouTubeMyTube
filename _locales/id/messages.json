@@ -176,6 +176,7 @@
     "message": "Edit atau hapus filter di Pengaturan."
   },
   "removeFromBlocklist": { "message": "Hapus dari daftar blokir" },
+  "watchAnyway": { "message": "Tetap tonton" },
   "playWithoutMix": { "message": "Putar video tanpa mix" },
   "youtubeHome": { "message": "Beranda YouTube" },
   "manageBlocklist": { "message": "Kelola daftar blokir" },

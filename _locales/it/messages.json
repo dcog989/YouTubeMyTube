@@ -192,6 +192,7 @@
     "message": "Modifica o rimuovi il filtro nelle Impostazioni."
   },
   "removeFromBlocklist": { "message": "Rimuovi dall'elenco dei bloccati" },
+  "watchAnyway": { "message": "Guarda comunque" },
   "playWithoutMix": { "message": "Riproduci il video senza il mix" },
   "youtubeHome": { "message": "Home di YouTube" },
   "manageBlocklist": { "message": "Gestisci l'elenco dei bloccati" },

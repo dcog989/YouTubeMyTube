@@ -184,6 +184,7 @@
     "message": "Измените или удалите фильтр в Настройках."
   },
   "removeFromBlocklist": { "message": "Удалить из списка блокировки" },
+  "watchAnyway": { "message": "Всё равно смотреть" },
   "playWithoutMix": { "message": "Воспроизвести видео без микса" },
   "youtubeHome": { "message": "Главная YouTube" },
   "manageBlocklist": { "message": "Управлять списком блокировки" },

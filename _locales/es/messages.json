@@ -188,6 +188,7 @@
     "message": "Edita o elimina el filtro en Ajustes."
   },
   "removeFromBlocklist": { "message": "Quitar de la lista de bloqueo" },
+  "watchAnyway": { "message": "Ver de todos modos" },
   "playWithoutMix": { "message": "Reproducir el vídeo sin el mix" },
   "youtubeHome": { "message": "Inicio de YouTube" },
   "manageBlocklist": { "message": "Gestionar la lista de bloqueo" },

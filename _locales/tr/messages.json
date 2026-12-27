@@ -178,6 +178,7 @@
     "message": "Filtreyi Ayarlar'dan düzenleyin veya kaldırın."
   },
   "removeFromBlocklist": { "message": "Engel listesinden kaldır" },
+  "watchAnyway": { "message": "Yine de izle" },
   "playWithoutMix": { "message": "Videoyu mix olmadan oynat" },
   "youtubeHome": { "message": "YouTube ana sayfası" },
   "manageBlocklist": { "message": "Engel listesini yönet" },

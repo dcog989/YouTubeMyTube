@@ -164,6 +164,7 @@
     "message": "请在设置中编辑或删除该筛选条件。"
   },
   "removeFromBlocklist": { "message": "从屏蔽列表中移除" },
+  "watchAnyway": { "message": "仍然观看" },
   "playWithoutMix": { "message": "在不播放 Mix 的情况下播放视频" },
   "youtubeHome": { "message": "YouTube 首页" },
   "manageBlocklist": { "message": "管理屏蔽列表" },

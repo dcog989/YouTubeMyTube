@@ -21,6 +21,10 @@ export interface Feedback {
   apply(state: BlockerState): void;
 }
 
+export interface ActionOptions {
+  onWatchAnyway?: () => void;
+}
+
 export function reasonKey(reason: Reason): string {
   return `${reason.kind}\u0000${reason.value}\u0000${reason.filter ?? ''}`;
 }
@@ -29,7 +33,11 @@ export function buildLogo(className: string): HTMLImageElement {
   return h('img', { className, src: getRuntimeUrl(LOGO_PATH), alt: '' });
 }
 
-export function buildActions(reason: Reason, feedback: Feedback): HTMLElement {
+export function buildActions(
+  reason: Reason,
+  feedback: Feedback,
+  options: ActionOptions = {},
+): HTMLElement {
   const actions = h('div', { className: 'ytb-block-actions' });
 
   const ref = ruleRefForReason(reason);
@@ -73,6 +81,16 @@ export function buildActions(reason: Reason, feedback: Feedback): HTMLElement {
     });
     settings.addEventListener('click', requestOpenOptionsPage);
     actions.append(h('p', { className: 'ytb-block-hint', text: t('filterBlockedHint') }), settings);
+  }
+
+  if (options.onWatchAnyway) {
+    const watch = h('button', {
+      type: 'button',
+      className: 'ytb-block-btn ytb-block-anyway',
+      text: t('watchAnyway'),
+    });
+    watch.addEventListener('click', options.onWatchAnyway);
+    actions.append(watch);
   }
 
   const home = h('button', {

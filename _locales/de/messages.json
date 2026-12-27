@@ -188,6 +188,7 @@
     "message": "Bearbeite oder entferne den Filter in den Einstellungen."
   },
   "removeFromBlocklist": { "message": "Aus der Blockliste entfernen" },
+  "watchAnyway": { "message": "Trotzdem ansehen" },
   "playWithoutMix": { "message": "Video ohne Mix abspielen" },
   "youtubeHome": { "message": "YouTube-Startseite" },
   "manageBlocklist": { "message": "Blockliste verwalten" },

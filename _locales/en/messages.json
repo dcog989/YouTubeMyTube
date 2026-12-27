@@ -180,6 +180,7 @@
     "message": "Edit or remove the filter in Settings."
   },
   "removeFromBlocklist": { "message": "Remove from blocklist" },
+  "watchAnyway": { "message": "Watch anyway" },
   "playWithoutMix": { "message": "Play video without mix" },
   "youtubeHome": { "message": "YouTube home" },
   "manageBlocklist": { "message": "Manage blocklist" },

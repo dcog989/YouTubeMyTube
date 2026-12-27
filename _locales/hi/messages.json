@@ -174,6 +174,7 @@
     "message": "फ़िल्टर को सेटिंग्स में बदलें या हटाएँ।"
   },
   "removeFromBlocklist": { "message": "ब्लॉकलिस्ट से हटाएँ" },
+  "watchAnyway": { "message": "फिर भी देखें" },
   "playWithoutMix": { "message": "मिक्स के बिना वीडियो चलाएँ" },
   "youtubeHome": { "message": "YouTube होम" },
   "manageBlocklist": { "message": "ब्लॉकलिस्ट प्रबंधित करें" },

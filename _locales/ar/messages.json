@@ -176,6 +176,7 @@
     "message": "عدّل عامل التصفية أو احذفه في الإعدادات."
   },
   "removeFromBlocklist": { "message": "إزالة من قائمة الحظر" },
+  "watchAnyway": { "message": "المشاهدة على أي حال" },
   "playWithoutMix": { "message": "تشغيل الفيديو بدون Mix" },
   "youtubeHome": { "message": "الصفحة الرئيسية لـ YouTube" },
   "manageBlocklist": { "message": "إدارة قائمة الحظر" },

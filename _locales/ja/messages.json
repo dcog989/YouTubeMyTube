@@ -184,6 +184,7 @@
     "message": "設定でフィルターを編集または削除してください。"
   },
   "removeFromBlocklist": { "message": "ブロックリストから削除" },
+  "watchAnyway": { "message": "このまま視聴" },
   "playWithoutMix": { "message": "ミックスなしで動画を再生" },
   "youtubeHome": { "message": "YouTube ホーム" },
   "manageBlocklist": { "message": "ブロックリストを管理" },
