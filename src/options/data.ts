@@ -31,7 +31,10 @@ export function exportSettings(): void {
   releaseExportUrl();
   const url = URL.createObjectURL(blob);
   exportUrl = url;
-  h('a', { href: url, download: 'YouTubeMyTube-settings.json' }).click();
+  h('a', {
+    href: url,
+    download: `YouTubeMyTube-backup-${new Date().toISOString().replace(/\D/g, '').slice(0, 14)}.json`,
+  }).click();
 }
 
 window.addEventListener('pagehide', releaseExportUrl);
