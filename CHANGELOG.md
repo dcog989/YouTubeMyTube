@@ -3,6 +3,17 @@
 Version history of notable project changes, using [conventional commits](https://www.conventionalcommits.org/):
 
 - - -
+## v0.25.0 - 2026-12-28
+#### Features
+- (**comments**) add pre-submit comment audit warning - (7b04aca) - dcog989
+- (**content**) add watch anyway action to blocked video overlay - (5027cfb) - dcog989
+- (**options**) timestamp the exported backup filename - (7e39184) - dcog989
+- add just run recipe to launch the built extension in Firefox - (fc4153b) - dcog989
+#### Miscellaneous Chores
+- updates, bun 1.5 - (9671079) - dcog989
+
+- - -
+
 ## v0.24.2 - 2026-12-26
 #### Bug Fixes
 - (**content**) hide members-only videos under paid videos - (0ddbd4d) - dcog989
